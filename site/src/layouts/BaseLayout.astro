@@ -18,7 +18,7 @@ const {
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
-const siteUrl = import.meta.env.SITE || 'https://allienna.github.io';
+const siteUrl = import.meta.env.SITE || 'https://allienne.fr';
 const pageTitle = title === 'Le Veilleur' ? title : `${title} — Le Veilleur`;
 const ogImage = new URL(image ? `${base}/images/${image}` : `${base}/placeholder-veilleur.svg`, siteUrl).href;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;

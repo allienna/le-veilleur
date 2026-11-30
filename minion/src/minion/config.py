@@ -472,7 +472,7 @@ MAX_FICHE_WORDS: int = 6000
 
 # The public site — site/astro.config.mjs `site` + `base` — and the article route,
 # site/src/pages/articles/[date].astro (slug = the date-keyed filename).
-SITE_BASE_URL: str = "https://allienna.github.io/le-veilleur"
+SITE_BASE_URL: str = "https://allienne.fr/le-veilleur"
 ARTICLE_URL_TEMPLATE: str = f"{SITE_BASE_URL}/articles/{{date}}/"
 
 # Fixed, not a secret: this is a solo personal project, and the address isn't sensitive.

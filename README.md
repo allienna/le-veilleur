@@ -7,7 +7,7 @@ inbox, scrapes what they link to, hands the lot to Claude with a versioned spec,
 illustration, and commits the article, its hero image and a ready-to-post LinkedIn draft into this
 repo. The commit trips GitHub Pages, and the article is live.
 
-**Read it: <https://allienna.github.io/le-veilleur>**
+**Read it: <https://allienne.fr/le-veilleur>**
 
 ## How it fits together
 
