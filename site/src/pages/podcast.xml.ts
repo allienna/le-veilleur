@@ -19,8 +19,10 @@ export async function GET(context: APIContext) {
     .filter((episode) => withinRetentionWindow(episode.data.date))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-  const siteUrl = context.site ?? new URL('https://allienna.github.io');
-  const channelLink = new URL('podcasts/', siteUrl).toString();
+  const siteUrl = context.site ?? new URL('https://allienne.fr');
+  // siteUrl is the origin only; the site lives under `base` (/le-veilleur).
+  const root = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/`, siteUrl);
+  const channelLink = new URL('podcasts/', root).toString();
 
   const items = episodes
     .map((episode) => {
