@@ -32,10 +32,16 @@ class AudioUploadError(RuntimeError):
 
 @dataclass(frozen=True)
 class ScriptTurn:
-    """One line of the two-speaker dialogue script."""
+    """One line of the two-speaker dialogue script.
+
+    `sources` holds the 0-based indices, into the `sources` list given to `write_script`, of the
+    sources this line discusses. Best-effort metadata for the notify email only: never spoken,
+    and empty whenever the model omitted or garbled it.
+    """
 
     speaker: Literal["A", "B"]
     text: str
+    sources: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)

@@ -106,6 +106,28 @@ def test_source_count_capped_before_script_writer(monkeypatch: pytest.MonkeyPatc
     assert len(sources) == config.PODCAST_MAX_SOURCES
 
 
+def test_cited_urls_follow_first_mention_and_drop_bad_ids(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv(config.PODCAST_ENABLED_ENV_VAR, raising=False)
+    turns = [
+        ScriptTurn(speaker="A", text="Bonjour."),
+        ScriptTurn(speaker="B", text="Un.", sources=(2, 0)),
+        ScriptTurn(speaker="A", text="Deux.", sources=(0, 99)),
+    ]
+    writer = FakeScriptWriter(outcomes=[turns])
+    synth = FakeAudioSynthesizer(outcomes=[_result()])
+    storage = FakeAudioStorage(outcomes=[f"https://storage.googleapis.com/bucket/{DATE}.mp3"])
+    repo = FakeContentRepository()
+    result = _step(writer, synth, storage, repo).run(_ctx(sources=_sources(3)))
+
+    episode = result.payload["podcast"]
+    assert isinstance(episode, PodcastArtifact)
+    assert episode.cited_urls == ["https://a.example/2", "https://a.example/0"]
+    committed = next(iter(repo.calls[0].path_content().values()))
+    assert b"a.example" not in committed  # citations never reach the site content
+
+
 def test_disabled_via_env_var_skips_entirely(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(config.PODCAST_ENABLED_ENV_VAR, "false")
     writer = FakeScriptWriter(outcomes=[_turns()])

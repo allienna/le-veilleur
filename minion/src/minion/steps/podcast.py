@@ -20,7 +20,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from minion import config
-from minion.ingest.models import SourceSet
+from minion.ingest.models import ScrapedSource, SourceSet
 from minion.models import StepName
 from minion.podcast.models import PodcastArtifact
 from minion.podcast.ports import (
@@ -29,6 +29,7 @@ from minion.podcast.ports import (
     AudioSynthesizer,
     AudioUploadError,
     PodcastGenerationError,
+    ScriptTurn,
     ScriptWriter,
 )
 from minion.publish.ports import ContentRepoError, ContentRepository
@@ -43,6 +44,17 @@ def _podcast_enabled() -> bool:
 def _target_words() -> int:
     minutes = config.PODCAST_TARGET_DURATION.total_seconds() / 60
     return round(minutes * config.PODCAST_WORDS_PER_MINUTE)
+
+
+def _cited_urls(turns: list[ScriptTurn], script_sources: list[ScrapedSource]) -> list[str]:
+    """The URLs the script's turns cite, deduplicated in first-mention order. Out-of-range ids
+    (a model hallucination) are dropped silently: citations are best-effort email metadata."""
+    cited: dict[str, None] = {}
+    for turn in turns:
+        for index in turn.sources:
+            if index < len(script_sources):
+                cited.setdefault(script_sources[index].url, None)
+    return list(cited)
 
 
 @dataclass
@@ -108,6 +120,7 @@ class PodcastStep:
             title=f"Le Veilleur — {ctx.date}",
             audio_url=audio_url,
             duration_seconds=result.duration_seconds,
+            cited_urls=_cited_urls(turns, script_sources),
         )
 
         try:

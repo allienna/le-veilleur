@@ -32,8 +32,8 @@ from minion.podcast.ports import PodcastGenerationError, ScriptTurn
 
 _INSTRUCTION = """\
 Read the file at {context_path} using your Read tool. It is a JSON array of objects, each \
-with "url", "title" and "excerpt" (a short excerpt of the source's extracted content — not \
-the full article).
+with "id", "url", "title" and "excerpt" (a short excerpt of the source's extracted content — \
+not the full article).
 
 You are writing a French two-host "deep dive" podcast script summarizing today's tech-watch \
 sources, based on those excerpts. Write a natural, conversational French dialogue between two \
@@ -42,9 +42,12 @@ these sources — synthesizing across sources, not reading them one by one. Aim 
 {target_words} words total, split naturally between both speakers.
 
 Reply with ONLY a JSON array, no preamble or code fences, of objects shaped exactly like:
-[{{"speaker": "A", "text": "..."}}, {{"speaker": "B", "text": "..."}}, ...]
+[{{"speaker": "A", "text": "...", "sources": [0]}}, {{"speaker": "B", "text": "...", \
+"sources": []}}, ...]
 Each element is one line of dialogue. Keep individual lines conversational (one or two \
-sentences), not monologues.
+sentences), not monologues. "sources" lists the "id" of every source that line discusses \
+(an empty list when it discusses none, e.g. a greeting or a transition); never mention ids \
+or URLs in "text" itself.
 """
 
 
@@ -61,6 +64,18 @@ def _parse_result_text(stdout: str) -> str:
     if isinstance(envelope, dict) and "result" in envelope:
         return str(envelope["result"])
     return stdout
+
+
+def _parse_source_ids(raw: object) -> tuple[int, ...]:
+    """A turn's cited source ids, or `()` when absent or malformed.
+
+    Citations only feed the notify email, so a garbled list degrades to "no citation" rather
+    than raising: it must never cost the episode. Range-checking against the actual source list
+    is the caller's job (`steps/podcast.py`), which knows its length.
+    """
+    if not isinstance(raw, list):
+        return ()
+    return tuple(i for i in raw if isinstance(i, int) and not isinstance(i, bool) and i >= 0)
 
 
 def _parse_turns(text: str) -> list[ScriptTurn]:
@@ -85,7 +100,13 @@ def _parse_turns(text: str) -> list[ScriptTurn]:
         line = entry.get("text")
         if speaker not in ("A", "B") or not isinstance(line, str) or not line.strip():
             raise PodcastGenerationError(f"malformed script turn: {entry!r}")
-        turns.append(ScriptTurn(speaker=speaker, text=line.strip()))
+        turns.append(
+            ScriptTurn(
+                speaker=speaker,
+                text=line.strip(),
+                sources=_parse_source_ids(entry.get("sources")),
+            )
+        )
     return turns
 
 
@@ -99,11 +120,12 @@ def _build_env() -> dict[str, str]:
 def _write_sources(sources: list[ScrapedSource]) -> str:
     payload = [
         {
+            "id": i,
             "url": s.url,
             "title": s.title or s.url,
             "excerpt": (s.markdown or "")[: config.PODCAST_SOURCE_EXCERPT_CHARS],
         }
-        for s in sources
+        for i, s in enumerate(sources)
     ]
     with tempfile.NamedTemporaryFile(
         "w", suffix=".json", prefix="podcast-sources-", delete=False, encoding="utf-8"

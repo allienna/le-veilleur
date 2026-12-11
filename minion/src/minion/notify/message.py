@@ -87,11 +87,18 @@ def _logs_url(run: Run) -> str:
     )
 
 
+def _target_url(url: str) -> str:
+    """The real destination: the tracked target's when it decodes to an http(s) URL, else `url`."""
+    match = _TRACKED_TARGET.search(url)
+    if match is None:
+        return url
+    target = unquote(match.group(1))
+    return target if urlparse(target).scheme in ("http", "https") else url
+
+
 def _target_host(url: str) -> str:
     """The host a reader would recognise: the tracked target's, else the URL's own."""
-    match = _TRACKED_TARGET.search(url)
-    target = unquote(match.group(1)) if match else url
-    return urlparse(target).netloc.removeprefix("www.") or url
+    return urlparse(_target_url(url)).netloc.removeprefix("www.") or url
 
 
 def _source_item_html(url: str, title: str, note: str) -> str:
@@ -118,8 +125,41 @@ def _source_group_html(heading: str, items: list[str]) -> str:
         </ul>"""
 
 
+def _copy_block_html(urls: list[str]) -> str:
+    """Every readable link, one real destination per line, to paste into a Gemini notebook.
+
+    An email can't run JavaScript, so a true copy-to-clipboard button is impossible here: this
+    is a plain monospace block, easy to select whole. Tracking wrappers are unwrapped so the
+    notebook fetches the article, not a redirector.
+    """
+    targets = list(dict.fromkeys(_target_url(u) for u in urls))
+    if not targets:
+        return ""
+    lines = "<br>".join(html.escape(t) for t in targets)
+    return f"""
+        <div style="font-size:13px;font-weight:700;color:{_NAVY};margin:18px 0 6px;">
+          Pour un notebook Gemini ({len(targets)} liens)
+        </div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:6px;">
+          Sélectionner tout le bloc, copier, puis coller comme sources « sites Web » du notebook.
+        </div>
+        <div style="background:{_CREAM};border:1px solid #e5e5e0;border-radius:8px;
+                    padding:12px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;
+                    font-size:11px;line-height:1.5;color:#1e293b;word-break:break-all;">{lines}</div>"""
+
+
+def _podcast_cited(data: Mapping[str, object], source_set: SourceSet) -> list[tuple[str, str]]:
+    """`(url, title)` of each source the podcast script said it discussed."""
+    episode = data.get("podcast")
+    if not isinstance(episode, PodcastArtifact) or not episode.available:
+        return []
+    titles = {s.url: s.title or "" for s in source_set.sources}
+    return [(url, titles.get(url, "")) for url in episode.cited_urls]
+
+
 def _sources_section_html(data: Mapping[str, object], article: GeneratedArticle | None) -> str:
-    """The run's readable sources: cited, read but not cited, and dropped before /generate."""
+    """The run's readable sources: cited by the article, cited by the podcast, read but not
+    cited, and dropped before /generate — then every readable link in one block to copy."""
     source_set = data.get("sources")
     context = data.get("context")
     if not isinstance(source_set, SourceSet):
@@ -128,6 +168,7 @@ def _sources_section_html(data: Mapping[str, object], article: GeneratedArticle 
     cited = extract_cited_sources(article.body, read) if article is not None else []
     cited_urls = {s.url for s in cited}
     read_urls = {s.url for s in read}
+    podcast_cited = _podcast_cited(data, source_set)
 
     excluded = sorted(
         (
@@ -141,6 +182,13 @@ def _sources_section_html(data: Mapping[str, object], article: GeneratedArticle 
         _source_group_html(
             "Citées dans l'article",
             [_source_item_html(s.url, s.title, s.theme_hint) for s in cited],
+        ),
+        _source_group_html(
+            "Citées dans le podcast",
+            [
+                _source_item_html(url, title, "aussi dans l'article" if url in cited_urls else "")
+                for url, title in podcast_cited
+            ],
         ),
         _source_group_html(
             "Lues par Claude, non citées",
@@ -158,6 +206,13 @@ def _sources_section_html(data: Mapping[str, object], article: GeneratedArticle 
             ],
         ),
     ]
+    # Excluded sources stay out: paywalled ones won't load in a notebook, and the rest are
+    # duplicates or IA overflow the day's selection already set aside.
+    copy_urls = [
+        *(s.url for s in cited),
+        *(url for url, _ in podcast_cited),
+        *(s.url for s in read),
+    ]
     return f"""
       <tr><td style="padding:24px 32px 0;">
         <div style="font-size:12px;font-weight:700;text-transform:uppercase;
@@ -165,6 +220,7 @@ def _sources_section_html(data: Mapping[str, object], article: GeneratedArticle 
           Sources du jour
         </div>
         {"".join(groups)}
+        {_copy_block_html(copy_urls)}
       </td></tr>"""
 
 

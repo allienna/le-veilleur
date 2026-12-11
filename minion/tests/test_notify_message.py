@@ -280,6 +280,80 @@ def test_sources_section_lists_cited_read_and_excluded_sources() -> None:
     assert "down.io" not in body  # failed scrapes are not worth picking from
 
 
+def _podcast(cited_urls: list[str]) -> PodcastArtifact:
+    return PodcastArtifact(
+        date=DATE, title="Ep", audio_url="https://x.io/ep.mp3", cited_urls=cited_urls
+    )
+
+
+def test_podcast_citations_follow_the_article_ones() -> None:
+    sources = SourceSet(
+        sources=[
+            ScrapedSource(
+                url="https://a.io/1", outcome=SourceOutcome.ok, title="Art", markdown="m"
+            ),
+            ScrapedSource(
+                url="https://p.io/2", outcome=SourceOutcome.ok, title="Pod", markdown="m"
+            ),
+        ]
+    )
+    context = AssembledContext(
+        sources=[ContextSource(url="https://a.io/1", title="Art", markdown="m", theme_hint="IA")]
+    )
+    article = _ARTICLE.model_copy(update={"body": "Texte [[1](https://a.io/1)]"})
+    _, body = build_message(
+        _run(RunStatus.success, steps=[_github_success()]),
+        {
+            "article": article,
+            "sources": sources,
+            "context": context,
+            "podcast": _podcast(["https://p.io/2", "https://a.io/1"]),
+        },
+    )
+    article_group = body.index("Citées dans l&#x27;article (1)")
+    podcast_group = body.index("Citées dans le podcast (2)")
+    assert article_group < podcast_group < body.index(">Pod<")
+    assert "aussi dans l&#x27;article" in body
+
+
+def test_no_podcast_group_without_citations() -> None:
+    sources = SourceSet(
+        sources=[ScrapedSource(url="https://a.io/1", outcome=SourceOutcome.ok, title="A")]
+    )
+    _, body = build_message(_run(RunStatus.success), {"sources": sources, "podcast": _podcast([])})
+    assert "Citées dans le podcast" not in body
+
+
+def test_copy_block_lists_unwrapped_unique_links_without_excluded_ones() -> None:
+    tracked = "https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fpola.rs%2Fposts%2Fpolars-2/1/abc"
+    sources = SourceSet(
+        sources=[
+            ScrapedSource(url=tracked, outcome=SourceOutcome.ok, title="Polars", markdown="m"),
+            ScrapedSource(
+                url="https://p.io/2", outcome=SourceOutcome.ok, title="Pod", markdown="m"
+            ),
+            ScrapedSource(url="https://pay.io/p", outcome=SourceOutcome.paywalled),
+        ]
+    )
+    context = AssembledContext(
+        sources=[ContextSource(url=tracked, title="Polars", markdown="m", theme_hint="Data")]
+    )
+    article = _ARTICLE.model_copy(update={"body": f"Texte [[1]({tracked})]"})
+    _, body = build_message(
+        _run(RunStatus.success, steps=[_github_success()]),
+        {
+            "article": article,
+            "sources": sources,
+            "context": context,
+            "podcast": _podcast(["https://p.io/2", tracked]),
+        },
+    )
+    block = body[body.index("Pour un notebook Gemini (2 liens)") :]
+    assert "https://pola.rs/posts/polars-2<br>https://p.io/2</div>" in block
+    assert "tracking.tldrnewsletter.com" not in block
+    assert "pay.io" not in block
+
+
 def test_no_sources_section_without_a_source_set() -> None:
     _, body = build_message(_run(RunStatus.failure), {})
     assert "Sources du jour" not in body
