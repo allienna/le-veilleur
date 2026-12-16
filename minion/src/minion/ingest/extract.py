@@ -3,7 +3,8 @@
 No I/O, no dependencies beyond the stdlib `html.parser` — easy to unit-test and to tune
 during burn-in. The heuristic is deliberately conservative: collect every link, then
 drop only the *clearly* non-article ones (management links, social-share buttons, asset/
-tracking URLs, the sender's bare homepage), and deduplicate preserving first-seen order.
+tracking URLs, the sender's bare homepage), strip subscriber identifiers (`minion.ingest.urls`),
+and deduplicate preserving first-seen order.
 """
 
 from __future__ import annotations
@@ -11,6 +12,8 @@ from __future__ import annotations
 import re
 from html.parser import HTMLParser
 from urllib.parse import urlparse
+
+from minion.ingest.urls import clean_url
 
 # Substrings that mark list-management / subscription / sponsor-chrome links rather than
 # articles. Checked against the raw (possibly tracking-wrapped) URL, so a substring survives even
@@ -98,6 +101,10 @@ def extract_article_urls(body: str, *, sender_domain: str | None = None) -> list
     followed — not just the real `<a href>` article links (2026-09-05 burn-in: a third of a
     day's scrape failures were `fonts.gstatic.com` and similar markup-only hosts that showed up
     only because HTML bodies always have *some* bare URL sitting outside an anchor tag).
+
+    URLs come out cleaned: this is the single point where they enter the pipeline, so every later
+    step shares one form. Filtering looks at the raw link first (its wrapper can be the tell), then
+    at the cleaned one, since unwrapping a redirect may reveal a non-article target.
     """
     parser = _AnchorHrefParser()
     parser.feed(body)
@@ -106,10 +113,11 @@ def extract_article_urls(body: str, *, sender_domain: str | None = None) -> list
     seen: set[str] = set()
     result: list[str] = []
     for url in candidates:
-        url = url.strip()
-        if url in seen:
+        raw = url.strip()
+        if not _is_article_url(raw, sender_domain):
             continue
-        if not _is_article_url(url, sender_domain):
+        url = clean_url(raw)
+        if url in seen or (url != raw and not _is_article_url(url, sender_domain)):
             continue
         seen.add(url)
         result.append(url)
