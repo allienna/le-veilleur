@@ -1,7 +1,7 @@
 ---
 title: "Iceberg CDC at Terabyte Scale Without Equality Deletes · Supermetal"
 date: 2026-11-30
-url: "https://substack.com/redirect/e79e6732-f52d-4995-9920-c08e80f037f4?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/e79e6732-f52d-4995-9920-c08e80f037f4"
 keywords: ["Apache Iceberg", "CDC", "index clé primaire", "stockage objet", "Supermetal", "benchmark"]
 theme: "Data"
 tone: "research"

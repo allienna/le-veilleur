@@ -1,7 +1,7 @@
 ---
 title: "Round Robin Without the Hash: Faster Parquet Compaction in Apache DataFusion Comet"
 date: 2026-12-07
-url: "https://substack.com/redirect/189e1b79-8185-4e3b-ae9b-9323e12b3cae?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/189e1b79-8185-4e3b-ae9b-9323e12b3cae"
 authors: ["pmc"]
 keywords: ["Apache DataFusion Comet", "compaction Parquet", "shuffle Spark", "round robin", "Apache Arrow", "performance I/O"]
 theme: "Data"

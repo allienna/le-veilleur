@@ -1,7 +1,7 @@
 ---
 title: "GitHub - ucbepic/DataAgentBench: Benchmark for data agents"
 date: 2026-10-24
-url: "https://substack.com/redirect/dfbaa0de-4813-48f9-8598-60cf363edf26?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/dfbaa0de-4813-48f9-8598-60cf363edf26"
 authors: ["Ruiying Ma", "Shreya Shankar", "Ruiqi Chen", "Yiming Lin", "Sepanta Zeighami", "Rajoshi Ghosh", "Abhinav Gupta", "Anushrut Gupta", "Tanmai Gopal", "Aditya G. Parameswaran"]
 keywords: ["benchmark", "agents de données", "leaderboard", "SQL multi-bases", "UC Berkeley", "LLM"]
 theme: "Data"

@@ -1,7 +1,7 @@
 ---
 title: "How Grab built Scarlet: the AI teammate that turns a Slack message into a production data pipeline"
 date: 2026-11-30
-url: "https://substack.com/redirect/a87128ca-f2cd-4adf-997b-579d2fe449ee?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/a87128ca-f2cd-4adf-997b-579d2fe449ee"
 keywords: ["agent IA", "pipeline de données", "MCP", "LLM", "Slack", "qualité des données"]
 theme: "IA"
 tone: "research"

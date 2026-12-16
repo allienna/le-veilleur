@@ -1,7 +1,7 @@
 ---
 title: "Rebuilding Data Lineage at LinkedIn: From Storage to Compute"
 date: 2026-11-23
-url: "https://substack.com/redirect/6c430d52-d248-4da4-a662-47cabb283f37?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/6c430d52-d248-4da4-a662-47cabb283f37"
 authors: ["Andrew Thai", "David Choksi", "Jay Joshi", "Megha Bansal", "Mostafa Wahied", "Oren Scheer", "Wenbin Zhao", "Yanbo Zhao", "Zhangqi Zha"]
 keywords: ["data lineage", "LinkedIn", "gouvernance des données", "observabilité", "graphe de données", "infrastructure"]
 theme: "Data"

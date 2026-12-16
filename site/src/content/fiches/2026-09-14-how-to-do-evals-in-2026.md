@@ -1,7 +1,7 @@
 ---
 title: "How to Do Evals in 2026"
 date: 2026-09-14
-url: "https://open.substack.com/pub/alexeyondata/p/how-to-do-evals-in-2026?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxMTIxNzIwOSwiaWF0IjoxNzg5MzMxNTU4LCJleHAiOjE3OTE5MjM1NTgsImlzcyI6InB1Yi03MTU0OTQwIiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.fcY6jw8Bp9QNOPDOuVr_Ny96rbShd0_0i9FyQvdnYpE"
+url: "https://open.substack.com/pub/alexeyondata/p/how-to-do-evals-in-2026"
 authors: ["Alexey Grigorev"]
 keywords: ["évaluation d'agents", "LLM-as-judge", "RAG", "gold standard dataset", "AI Engineering", "tests QA"]
 theme: "IA"

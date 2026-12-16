@@ -1,7 +1,7 @@
 ---
 title: "How to Use AI to Learn Faster"
 date: 2026-10-19
-url: "https://open.substack.com/pub/gregorojstersek/p/how-to-use-ai-to-learn-faster?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxOTg0OTM1MywiaWF0IjoxNzkyMzU3NzkzLCJleHAiOjE3OTQ5NDk3OTMsImlzcyI6InB1Yi0xMTE1ODE1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.e_u5umHPGiIFUXRX3m77Jcrq_CBEFIReX6YcUzizKbQ"
+url: "https://open.substack.com/pub/gregorojstersek/p/how-to-use-ai-to-learn-faster"
 authors: ["Gregor Ojstersek"]
 keywords: ["IA", "apprentissage continu", "onboarding codebase", "prompts", "Claude Code", "ingénierie logicielle"]
 theme: "IA"

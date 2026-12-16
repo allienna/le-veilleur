@@ -1,7 +1,7 @@
 ---
 title: "How ChatGPT Optimizes its Agent Loop: Harness, API, and Inference"
 date: 2026-07-30
-url: https://blog.bytebytego.com/p/how-chatgpt-optimizes-its-agent-loop?utm_source=tldrnewsletter
+url: https://blog.bytebytego.com/p/how-chatgpt-optimizes-its-agent-loop
 authors: [ByteByteGo]
 keywords: [harness, agent loop, inference, KV cache, cost per task]
 theme: IA

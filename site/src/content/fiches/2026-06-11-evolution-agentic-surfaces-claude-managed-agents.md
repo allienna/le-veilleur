@@ -1,7 +1,7 @@
 ---
 title: "The evolution of agentic surfaces: building with Claude Managed Agents"
 date: 2026-06-11
-url: https://claude.com/blog/building-with-claude-managed-agents?utm_source=tldrai
+url: https://claude.com/blog/building-with-claude-managed-agents
 authors: [anthropic.com]
 keywords: [agents, production, infrastructure, API, Claude]
 theme: IA

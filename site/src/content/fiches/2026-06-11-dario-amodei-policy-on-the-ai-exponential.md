@@ -1,7 +1,7 @@
 ---
 title: "Dario Amodei — Policy on the AI Exponential"
 date: 2026-06-11
-url: https://darioamodei.com/post/policy-on-the-ai-exponential?utm_source=tldrai
+url: https://darioamodei.com/post/policy-on-the-ai-exponential
 authors: [darioamodei.com, Dario Amodei]
 keywords: [politique, régulation, IA, exponential, sécurité, Anthropic]
 theme: IA

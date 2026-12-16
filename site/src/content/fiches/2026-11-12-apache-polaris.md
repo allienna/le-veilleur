@@ -1,7 +1,7 @@
 ---
 title: "Apache Polaris"
 date: 2026-11-12
-url: "https://substack.com/redirect/1e91d33c-0724-4350-b12d-3115dd68525f?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/1e91d33c-0724-4350-b12d-3115dd68525f"
 keywords: ["catalogue de données", "Apache Iceberg", "interopérabilité", "open source", "API REST", "multi-moteurs"]
 theme: "Data"
 tone: "news"

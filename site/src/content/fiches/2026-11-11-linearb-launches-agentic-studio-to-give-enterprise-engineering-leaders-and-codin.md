@@ -1,7 +1,7 @@
 ---
 title: "LinearB launches Agentic Studio to give enterprise engineering leaders and coding agents the context to ship better software faster - The Tech Outlook"
 date: 2026-11-11
-url: "https://substack.com/redirect/09f1e176-bb9a-45a0-9f7d-51a47d027f83?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/09f1e176-bb9a-45a0-9f7d-51a47d027f83"
 keywords: ["agents de codage", "productivité des développeurs", "LinearB", "MCP", "pull requests", "benchmarks IA"]
 theme: "IA"
 tone: "news"

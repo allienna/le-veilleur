@@ -1,7 +1,7 @@
 ---
 title: "Andrea (@andreafspeziale) on X"
 date: 2026-09-09
-url: "https://substack.com/redirect/99a0d943-83a4-48d3-a11f-dc542c6cab1d?j=eyJ1IjoiM2k5cHByIn0.jwJcWcNFB3-v9tQ21KJ2x6U6-cIPdQq2LfmnXD1TmRY"
+url: "https://substack.com/redirect/99a0d943-83a4-48d3-a11f-dc542c6cab1d"
 authors: ["Andrea (@andreafspeziale)"]
 keywords: ["revue de code", "IA générative", "agents de codage", "productivité développeur", "code review"]
 theme: "IA"

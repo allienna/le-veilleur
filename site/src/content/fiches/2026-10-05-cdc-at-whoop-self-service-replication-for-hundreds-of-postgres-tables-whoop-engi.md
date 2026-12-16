@@ -1,7 +1,7 @@
 ---
 title: "CDC at WHOOP: Self-Service Replication for Hundreds of Postgres Tables | WHOOP Engineering"
 date: 2026-10-05
-url: "https://substack.com/redirect/bd460e8f-6e51-444e-9984-32c2df24b917?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/bd460e8f-6e51-444e-9984-32c2df24b917"
 keywords: ["Change Data Capture", "Postgres", "Apache Iceberg", "Apache Flink", "self-service", "architecture de données"]
 theme: "Data"
 tone: "research"

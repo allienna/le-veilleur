@@ -1,7 +1,7 @@
 ---
 title: "The best argument I've heard for why AI won't take your job"
 date: 2026-05-14
-url: https://www.platformer.news/ai-job-loss-box-ceo-aaron-levie/?utm_source=tldrit
+url: https://www.platformer.news/ai-job-loss-box-ceo-aaron-levie/
 authors: [Casey Newton, Platformer, Aaron Levie (Box)]
 keywords: [AI jobs, layoffs, productivity, Aaron Levie, Box, Jevons paradox]
 theme: IA

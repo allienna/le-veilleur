@@ -1,7 +1,7 @@
 ---
 title: "Scaling metrics queries for AI workloads with Distributed DataFusion | Datadog"
 date: 2026-12-07
-url: "https://substack.com/redirect/3cf9fbe2-4062-4d1b-9ae8-f3b7a10692c6?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/3cf9fbe2-4062-4d1b-9ae8-f3b7a10692c6"
 authors: ["Jayant Shrivastava", "Gene Bordegaray", "Nga Tran", "Xavier Lee", "Justin O'Dwyer"]
 keywords: ["requêtes distribuées", "DataFusion", "Datadog", "séries temporelles", "cardinalité", "Substrait"]
 theme: "Data"

@@ -1,7 +1,7 @@
 ---
 title: "ElevenLabs, Lovable, Mistral… : les champions européens de l’IA se mettent en ordre de bataille"
 date: 2026-10-03
-url: "https://mailchi.mp/ab40cd9894bc/dito-oser-ou-disparatre-dernires-actus-ia-1035850?e=e0a4654dbb"
+url: "https://mailchi.mp/ab40cd9894bc/dito-oser-ou-disparatre-dernires-actus-ia-1035850"
 authors: ["Maxence Fabrion"]
 keywords: ["IA européenne", "levées de fonds", "souveraineté numérique", "ElevenLabs", "Mistral", "Lovable"]
 theme: "IA"

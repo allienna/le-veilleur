@@ -1,7 +1,7 @@
 ---
 title: "a love letter to the criterion closet, the most intellectual thirst trap ever made"
 date: 2026-05-16
-url: https://substack.com/redirect/b0a6eaae-1a02-433b-8fe3-bf78eccb75a6?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/b0a6eaae-1a02-433b-8fe3-bf78eccb75a6
 authors: [Lyvie Scott, LOVR GIRL]
 keywords: [marketing, branding, culture, cinema, authenticity, format]
 theme: Leadership

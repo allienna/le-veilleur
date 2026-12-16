@@ -1,7 +1,7 @@
 ---
 title: "Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents"
 date: 2026-10-24
-url: "https://substack.com/redirect/226dda21-579d-4626-bb9f-477408bd966e?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/226dda21-579d-4626-bb9f-477408bd966e"
 keywords: ["benchmark", "agents IA", "données d'entreprise", "text-to-SQL", "LLM", "SGBD"]
 theme: "Data"
 tone: "research"

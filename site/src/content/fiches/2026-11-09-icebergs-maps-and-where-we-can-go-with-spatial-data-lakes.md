@@ -1,7 +1,7 @@
 ---
 title: "Icebergs, Maps, and Where We Can Go With Spatial Data Lakes"
 date: 2026-11-09
-url: "https://substack.com/redirect/074e70a9-701a-4e5d-928f-018bd71afd76?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/074e70a9-701a-4e5d-928f-018bd71afd76"
 authors: ["David G. Smith"]
 keywords: ["Apache Iceberg", "STAC", "Portolan", "données géospatiales", "cloud-native", "data lake"]
 theme: "Data"

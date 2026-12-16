@@ -1,7 +1,7 @@
 ---
 title: "RESEARCH - Agentic Reckoning: Enterprise AI has a runtime problem"
 date: 2026-06-17
-url: https://venturebeat.com/resources/the-agentic-reckoning-enterprise-ai-organizations-have-a-runtime-problem-not-a-model-problem?utm_source=tldrit
+url: https://venturebeat.com/resources/the-agentic-reckoning-enterprise-ai-organizations-have-a-runtime-problem-not-a-model-problem
 authors: [venturebeat.com]
 keywords: [agents IA, runtime, gouvernance, durabilité, entreprise]
 theme: IA

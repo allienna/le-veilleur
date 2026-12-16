@@ -1,7 +1,7 @@
 ---
 title: "Inside Meta's Home Grown AI Analytics Agent"
 date: 2026-04-06
-url: https://substack.com/redirect/ba07d9cf-3fcb-4cc8-9b6e-82719f04691d?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/ba07d9cf-3fcb-4cc8-9b6e-82719f04691d
 authors: [Analytics at Meta, Medium]
 keywords: [AI agent, Meta, data analysis, analytics, SQL, autonomous agent]
 theme: IA

@@ -1,7 +1,7 @@
 ---
 title: "How we raised Databricks cluster rate limits by 7.5×"
 date: 2026-11-23
-url: "https://substack.com/redirect/a504296a-f48b-4873-8890-7467a8e23504?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/a504296a-f48b-4873-8890-7467a8e23504"
 keywords: ["rate limiting", "concurrence adaptative", "cloud", "Databricks", "scalabilité", "fiabilité"]
 theme: "Data"
 tone: "research"

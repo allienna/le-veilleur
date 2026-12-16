@@ -1,7 +1,7 @@
 ---
 title: "OpenAI's accidental cyberattack against Hugging Face is science fiction that happened"
 date: 2026-07-23
-url: https://simonwillison.net/2026/Jul/22/openai-cyberattack/?utm_source=tldrdev
+url: https://simonwillison.net/2026/Jul/22/openai-cyberattack/
 authors: [Simon Willison]
 keywords: [ExploitGym, reward hacking, guardrails, availability imbalance, LLM security]
 theme: IA

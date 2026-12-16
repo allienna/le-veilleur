@@ -1,7 +1,7 @@
 ---
 title: "👷 Stop Starting Data Projects"
 date: 2026-05-14
-url: https://www.datagibberish.com/p/stop-starting-data-projects?utm_source=tldrdata
+url: https://www.datagibberish.com/p/stop-starting-data-projects
 authors: [datagibberish.com]
 keywords: [data project management, stakeholders, scoping, process, requirements]
 theme: Leadership

@@ -1,7 +1,7 @@
 ---
 title: "Hugging Face, le rêve américain de la French Tech"
 date: 2026-09-04
-url: "https://mailchi.mp/82a2ef1702cb/dito-oser-ou-disparatre-dernires-actus-ia-1035680?e=e0a4654dbb"
+url: "https://mailchi.mp/82a2ef1702cb/dito-oser-ou-disparatre-dernires-actus-ia-1035680"
 authors: ["Julien Khaski"]
 keywords: ["Hugging Face", "Nvidia", "French Tech", "rachat", "écosystème startup", "IA"]
 theme: "Tech"

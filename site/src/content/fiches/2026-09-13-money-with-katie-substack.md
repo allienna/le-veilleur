@@ -1,7 +1,7 @@
 ---
 title: "Money with Katie | Substack"
 date: 2026-09-13
-url: "https://substack.com/redirect/fb791f80-8619-4440-9b6c-6bbdf182c29a?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/fb791f80-8619-4440-9b6c-6bbdf182c29a"
 keywords: ["newsletter", "finance personnelle", "culture", "pouvoir", "Substack"]
 theme: "Autre"
 used_in: ["2026-09-13"]

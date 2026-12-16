@@ -1,7 +1,7 @@
 ---
 title: "Apache Airflow 3.3: Durable Execution for Data & AI"
 date: 2026-10-05
-url: "https://substack.com/redirect/25cbea7b-25e6-475d-a1a2-22b2e9c186a7?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/25cbea7b-25e6-475d-a1a2-22b2e9c186a7"
 keywords: ["Apache Airflow", "exécution durable", "orchestration de données", "agents IA", "state store", "reprise sur erreur"]
 theme: "Data"
 tone: "tutorial"

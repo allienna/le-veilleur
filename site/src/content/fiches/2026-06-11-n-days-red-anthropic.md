@@ -1,7 +1,7 @@
 ---
 title: "N-days \\ red.anthropic.com"
 date: 2026-06-11
-url: https://red.anthropic.com/2026/n-days/?utm_source=tldrai
+url: https://red.anthropic.com/2026/n-days/
 authors: [red.anthropic.com, Winnie Xiao, Tim Abbott, Nicholas Carlini, Newton Cheng, David Forsythe, Keane Lucas, Milad Nasr, Shikhar Sakhuja]
 keywords: [cybersécurité, N-days, exploits, LLM, patch gap, red team]
 theme: IA

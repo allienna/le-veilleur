@@ -1,7 +1,7 @@
 ---
 title: "Do Data Roles Have a Future?"
 date: 2026-11-23
-url: "https://open.substack.com/pub/joereis/p/do-data-roles-have-a-future?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyNDk3MTg2NiwiaWF0IjoxNzk1MzcxMjQ2LCJleHAiOjE3OTc5NjMyNDYsImlzcyI6InB1Yi00NzIxNCIsInN1YiI6InBvc3QtcmVhY3Rpb24ifQ.jUEdSrYMn8Dqr60z6JGStVqZQ_9ZQI7O9zVLWIlEJI4"
+url: "https://open.substack.com/pub/joereis/p/do-data-roles-have-a-future"
 authors: ["Joe Reis"]
 keywords: ["data engineering", "IA générative", "rôles data", "automatisation", "data modeling", "organisation du travail"]
 theme: "Data"

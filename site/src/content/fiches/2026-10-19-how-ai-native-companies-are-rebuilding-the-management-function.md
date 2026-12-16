@@ -1,7 +1,7 @@
 ---
 title: "How AI-Native Companies Are Rebuilding the Management Function"
 date: 2026-10-19
-url: "https://open.substack.com/pub/growthwiseteams/p/how-ai-native-companies-are-rebuilding?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxODI2MTIwNSwiaWF0IjoxNzkyMzU3NzkzLCJleHAiOjE3OTQ5NDk3OTMsImlzcyI6InB1Yi00NzI1OTg0Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.eb0Ctj-oapG0_3K03V-yK8ooZTcWTg1NdYhU_Y5FW5w"
+url: "https://open.substack.com/pub/growthwiseteams/p/how-ai-native-companies-are-rebuilding"
 keywords: ["management par IA", "organisations plates", "jugement humain", "coordination", "agents IA"]
 theme: "Leadership"
 tone: "opinion"

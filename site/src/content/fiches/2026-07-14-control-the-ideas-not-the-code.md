@@ -1,7 +1,7 @@
 ---
 title: "Control the ideas, not the code"
 date: 2026-07-14
-url: https://antirez.com/news/169?utm_source=tldrnewsletter
+url: https://antirez.com/news/169
 authors: [antirez, Salvatore Sanfilippo]
 keywords: [programmation IA, revue de code, design, LLM, impact développeur]
 theme: IA

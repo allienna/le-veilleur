@@ -1,7 +1,7 @@
 ---
 title: "The Coming Loop"
 date: 2026-06-24
-url: https://lucumr.pocoo.org/2026/6/23/the-coming-loop/?utm_source=tldrnewsletter
+url: https://lucumr.pocoo.org/2026/6/23/the-coming-loop/
 authors: [lucumr.pocoo.org]
 keywords: [agentic engineering, loop, harness, coding agents, automation]
 theme: IA

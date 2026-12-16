@@ -1,7 +1,7 @@
 ---
 title: "“You know which gazelle gets eaten by the lion? The one that strays from the pack.”"
 date: 2026-09-13
-url: "https://substack.com/app-link/post?publication_id=737237&post_id=215319145&utm_source=post-email-title&utm_campaign=email-post-title&isFreemail=true&r=7v5lmc&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxNTMxOTE0NSwiaWF0IjoxNzg5MjI3ODQwLCJleHAiOjE3OTE4MTk4NDAsImlzcyI6InB1Yi03MzcyMzciLCJzdWIiOiJwb3N0LXJlYWN0aW9uIn0.6_JO1M9Sl2BK6HrsLQrZQTYCFvOPLrs3_gQztB4LziM"
+url: "https://substack.com/app-link/post?publication_id=737237&post_id=215319145"
 authors: ["Danya Issawi", "Jim Waterson", "David Hall", "Polly Smythe", "Lauren Kane", "Meghan O'Gieblyn", "Katie Gatti Tassin", "Andrew Ference", "Terrence Bakes"]
 keywords: ["newsletter Substack", "curation éditoriale", "intelligence artificielle et écriture", "journalisme d'investigation", "culture et médias"]
 theme: "Autre"

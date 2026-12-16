@@ -1,7 +1,7 @@
 ---
 title: "My 8 favorite data strategy frameworks"
 date: 2026-12-07
-url: "https://open.substack.com/pub/thdpth/p/my-8-favorite-data-strategy-frameworks?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyNjYzMDU2NSwiaWF0IjoxNzk2NTc4MzYyLCJleHAiOjE3OTkxNzAzNjIsImlzcyI6InB1Yi04NjU0NzIiLCJzdWIiOiJwb3N0LXJlYWN0aW9uIn0.-qBl0CzxYSj605SiZTBMhMyX4a538Hiq2EXzJbGcnCo"
+url: "https://open.substack.com/pub/thdpth/p/my-8-favorite-data-strategy-frameworks"
 keywords: ["stratégie data", "frameworks", "Cynefin", "flywheel", "chaîne de valeur", "Team Topologies"]
 theme: "Data"
 tone: "opinion"

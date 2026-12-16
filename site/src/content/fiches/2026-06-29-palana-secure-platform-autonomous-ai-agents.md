@@ -1,7 +1,7 @@
 ---
 title: "Palana (Part 1): Why Grab built a secure platform for autonomous AI Agents"
 date: 2026-06-29
-url: https://substack.com/redirect/a21cb930-a684-4991-8905-f6a3a96ca110?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/a21cb930-a684-4991-8905-f6a3a96ca110
 authors: [Grab Engineering]
 keywords: [AI agents, sécurité, Kubernetes, isolation, plateforme]
 theme: IA

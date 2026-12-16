@@ -1,7 +1,7 @@
 ---
 title: "The Pulse: AI load breaks GitHub – why not other vendors?"
 date: 2026-05-08
-url: https://blog.pragmaticengineer.com/the-pulse-ai-load-breaks-github/?utm_source=tldrnewsletter
+url: https://blog.pragmaticengineer.com/the-pulse-ai-load-breaks-github/
 authors: [Gergely Orosz, Pragmatic Engineer]
 keywords: [GitHub, agents, infrastructure, scalability, AI load]
 theme: Tech

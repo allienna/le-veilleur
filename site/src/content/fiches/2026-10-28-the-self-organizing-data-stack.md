@@ -1,7 +1,7 @@
 ---
 title: "The Self-Organizing Data Stack"
 date: 2026-10-28
-url: "https://substack.com/redirect/ec94ea4a-d63b-444b-8fd9-f856872bfa5e?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/ec94ea4a-d63b-444b-8fd9-f856872bfa5e"
 keywords: ["orchestration de données", "agents IA", "couche sémantique", "data stack", "DAG", "gouvernance"]
 theme: "Data"
 tone: "opinion"

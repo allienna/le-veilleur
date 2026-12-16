@@ -1,7 +1,7 @@
 ---
 title: "The First Step to Keep AI Coding Fast as Your Project Grows"
 date: 2026-06-18
-url: https://substack.com/app-link/post?publication_id=3009345&post_id=202444220&isFreemail=true&r=7v5lmc&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIwMjQ0NDIyMCwiaWF0IjoxNzgxNzI3NjU5LCJleHAiOjE3ODQzMTk2NTksImlzcyI6InB1Yi0zMDA5MzQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.AGX301-IpAP4uMyiuB_z91CaEJK4iH0hZm4DHAcgIuc
+url: https://substack.com/app-link/post?publication_id=3009345&post_id=202444220
 authors: [Nir Diamant]
 keywords: [SDD, specification driven development, AI coding, discipline d'ingénierie, scaling]
 theme: IA

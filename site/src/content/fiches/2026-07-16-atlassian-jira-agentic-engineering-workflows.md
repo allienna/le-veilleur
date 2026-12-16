@@ -1,7 +1,7 @@
 ---
 title: "Atlassian Extends AI Reach of Jira Into Agentic Engineering Workflows"
 date: 2026-07-16
-url: https://devops.com/atlassian-extends-ai-reach-of-jira-into-agentic-engineering-workflows/?utm_source=tldrit
+url: https://devops.com/atlassian-extends-ai-reach-of-jira-into-agentic-engineering-workflows/
 authors: [devops.com]
 keywords: [Jira, agents IA, control plane, système de record, gouvernance, Atlassian]
 theme: IA

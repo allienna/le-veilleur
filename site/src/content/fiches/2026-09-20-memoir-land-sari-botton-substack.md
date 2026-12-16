@@ -1,7 +1,7 @@
 ---
 title: "Memoir Land | Sari Botton | Substack"
 date: 2026-09-20
-url: "https://substack.com/redirect/5229d7fd-bca1-42a3-9ca1-c7a35dfcc06c?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/5229d7fd-bca1-42a3-9ca1-c7a35dfcc06c"
 authors: ["Sari Botton"]
 keywords: ["écriture mémorielle", "Substack", "newsletter littéraire", "essais personnels", "édition"]
 theme: "Autre"

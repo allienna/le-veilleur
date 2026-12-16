@@ -1,7 +1,7 @@
 ---
 title: "Hidden Technical Debt of AI Systems: Agent Harness"
 date: 2026-06-24
-url: https://leehanchung.github.io/blogs/2026/05/08/hidden-technical-debt-agent-harness/?utm_source=tldrdev
+url: https://leehanchung.github.io/blogs/2026/05/08/hidden-technical-debt-agent-harness/
 authors: [Lee Han Chung, leehanchung.github.io]
 keywords: [agent harness, technical debt, orchestration, MCP, production agents]
 theme: IA

@@ -1,7 +1,7 @@
 ---
 title: "Thoughts on Verification Engineering in the Agentic SDLC"
 date: 2026-11-19
-url: "https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cuZGF0YWVuZ2luZWVyaW5nd2Vla2x5LmNvbS9wL3Rob3VnaHRzLW9uLXZlcmlmaWNhdGlvbi1lbmdpbmVlcmluZz91dG1fY2FtcGFpZ249ZW1haWwtaGFsZi1wb3N0JnI9N3Y1bG1jJnRva2VuPWV5SjFjMlZ5WDJsa0lqbzBOelUxT1RJMk1qZ3NJbkJ2YzNSZmFXUWlPakl5TlRVMk9EazJOU3dpYVdGMElqb3hOemsxTURNNU1qWTBMQ0psZUhBaU9qRTNPVGMyTXpFeU5qUXNJbWx6Y3lJNkluQjFZaTAzTXpJM01TSXNJbk4xWWlJNkluQnZjM1F0Y21WaFkzUnBiMjRpZlEuOVcxaFJGRFltTTJsdlJVSXVUVXNiUlZJYnlYWldPYzhWbEpFRUZ0UDlOMCIsInAiOjIyNTU2ODk2NSwicyI6NzMyNzEsImYiOnRydWUsInUiOjQ3NTU5MjYyOCwiaWF0IjoxNzk1MDM5MjY0LCJleHAiOjIxMTA2MTUyNjQsImlzcyI6InB1Yi0wIiwic3ViIjoibGluay1yZWRpcmVjdCJ9.aHarznQzGHQjsVaKgfwS7J07jseum1bS3AeZUe84Va0?"
+url: "https://www.dataengineeringweekly.com/p/thoughts-on-verification-engineering"
 keywords: ["ingénierie de vérification", "SDLC agentique", "supply chain logicielle", "sandbox éphémère", "données de test synthétiques", "revue de code par IA"]
 theme: "Software"
 tone: "opinion"

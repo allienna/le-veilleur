@@ -1,7 +1,7 @@
 ---
 title: "Harness Engineering for Data Teams"
 date: 2026-10-05
-url: "https://open.substack.com/pub/dataproductdriver/p/harness-engineering-for-data-teams?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjE5NzAyNDAyOCwiaWF0IjoxNzkxMTQzODQ5LCJleHAiOjE3OTM3MzU4NDksImlzcyI6InB1Yi00MjkzNjE2Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.MITqtuZhduR1vxi2Tk4je1jRvCUhQvYpyU-w5aGVv0M"
+url: "https://open.substack.com/pub/dataproductdriver/p/harness-engineering-for-data-teams"
 keywords: ["harness engineering", "agents IA", "MCP", "qualité des données", "métadonnées", "data teams"]
 theme: "Data"
 tone: "opinion"

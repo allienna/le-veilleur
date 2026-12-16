@@ -1,7 +1,7 @@
 ---
 title: "Dashboard rot as org attention grave markers"
 date: 2026-04-06
-url: https://www.counting-stuff.com/dashboard-rot-as-org-attention-grave-markers/?utm_source=tldrdata
+url: https://www.counting-stuff.com/dashboard-rot-as-org-attention-grave-markers/
 authors: [counting-stuff.com]
 keywords: [dashboards, data culture, organizational attention, BI, analytics]
 theme: Data

@@ -1,7 +1,7 @@
 ---
 title: "REST Catalog Spec"
 date: 2026-11-12
-url: "https://substack.com/redirect/fbbb710f-21d3-4028-913e-7d56332052be?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/fbbb710f-21d3-4028-913e-7d56332052be"
 keywords: ["Apache Iceberg", "catalogue REST", "OpenAPI", "interopérabilité", "lakehouse", "métadonnées"]
 theme: "Data"
 tone: "tutorial"

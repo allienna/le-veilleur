@@ -1,7 +1,7 @@
 ---
 title: "Domain-Driven Design (DDD) Demystified"
 date: 2026-12-14
-url: "https://open.substack.com/pub/bytebytego/p/domain-driven-design-ddd-demystified-182?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyODc3NzEyNiwiaWF0IjoxNzk3MTgyOTQwLCJleHAiOjE3OTk3NzQ5NDAsImlzcyI6InB1Yi04MTcxMzIiLCJzdWIiOiJwb3N0LXJlYWN0aW9uIn0.cDiTlUX_GdQa42UvKKuQ6_hLoAK0ExdonArJm3DR-Ns"
+url: "https://open.substack.com/pub/bytebytego/p/domain-driven-design-ddd-demystified-182"
 keywords: ["Domain-Driven Design", "Bounded Context", "Aggregates", "Ubiquitous Language", "microservices", "modélisation métier"]
 theme: "Software"
 tone: "tutorial"

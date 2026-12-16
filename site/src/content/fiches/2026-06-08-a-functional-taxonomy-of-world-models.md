@@ -1,7 +1,7 @@
 ---
 title: "A Functional Taxonomy of World Models"
 date: 2026-06-08
-url: https://substack.com/redirect/a1cb9422-c590-4263-ad64-436719965fca?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/a1cb9422-c590-4263-ad64-436719965fca
 authors: [drfeifei.substack.com, World Labs]
 keywords: [world models, intelligence spatiale, POMDP, simulateur, planificateur]
 theme: IA

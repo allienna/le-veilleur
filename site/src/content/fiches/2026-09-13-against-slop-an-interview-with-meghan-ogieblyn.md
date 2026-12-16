@@ -1,7 +1,7 @@
 ---
 title: "Against Slop: An Interview with Meghan O’Gieblyn"
 date: 2026-09-13
-url: "https://substack.com/redirect/ce943ecb-5d08-424b-afe0-fb7e4acf2781?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/ce943ecb-5d08-424b-afe0-fb7e4acf2781"
 authors: ["Meghan O'Gieblyn", "Lauren Kane"]
 keywords: ["IA générative", "écriture", "slop", "conscience artificielle", "philosophie de la technologie", "religion"]
 theme: "IA"

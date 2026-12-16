@@ -1,7 +1,7 @@
 ---
 title: "The Current State of Agentic AI"
 date: 2026-07-23
-url: https://machinelearningmastery.com/the-current-state-of-agentic-ai/?utm_source=tldrdata
+url: https://machinelearningmastery.com/the-current-state-of-agentic-ai/
 authors: [machinelearningmastery.com]
 keywords: [agentic AI, multi-agent swarms, MCP, native reasoning, orchestration]
 theme: IA

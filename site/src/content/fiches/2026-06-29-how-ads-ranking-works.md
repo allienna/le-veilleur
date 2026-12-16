@@ -1,7 +1,7 @@
 ---
 title: "How Ads Ranking Works: The Data System Behind Every Ad You See"
 date: 2026-06-29
-url: https://substack.com/redirect/b7c9b0ca-8a46-4796-b73e-7b7c7631aff9?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/b7c9b0ca-8a46-4796-b73e-7b7c7631aff9
 authors: [DataStrata]
 keywords: [ads ranking, ML, funnel, pCTR, auction, latence]
 theme: Data

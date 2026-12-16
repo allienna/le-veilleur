@@ -1,7 +1,7 @@
 ---
 title: "Okta expands Google Cloud partnership to secure AI agents and the browser"
 date: 2026-06-17
-url: https://siliconangle.com/2026/06/16/okta-expands-google-cloud-partnership-secure-ai-agents-browser/?utm_source=tldrit
+url: https://siliconangle.com/2026/06/16/okta-expands-google-cloud-partnership-secure-ai-agents-browser/
 authors: [siliconangle.com]
 keywords: [Okta, Google Cloud, identité, agents IA, navigateur]
 theme: IA

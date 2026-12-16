@@ -1,7 +1,7 @@
 ---
 title: "The Answer to the Harness Question"
 date: 2026-07-30
-url: https://danielmiessler.com/blog/the-answer-to-the-harness-question?utm_source=tldrai
+url: https://danielmiessler.com/blog/the-answer-to-the-harness-question
 authors: [Daniel Miessler]
 keywords: [harness, intent engineering, bitter lesson, context, agents]
 theme: IA

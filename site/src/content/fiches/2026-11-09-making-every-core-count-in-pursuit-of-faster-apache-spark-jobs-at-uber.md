@@ -1,7 +1,7 @@
 ---
 title: "Making Every Core Count: In Pursuit Of Faster Apache Spark Jobs at Uber"
 date: 2026-11-09
-url: "https://substack.com/redirect/809f5cb9-422c-45b8-9dd7-359eaabe0f0a?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/809f5cb9-422c-45b8-9dd7-359eaabe0f0a"
 authors: ["Xinli Shang", "Sivabalan Narayanan", "Dharshan Tharumia", "Sagar Sumit", "Meenal Binwade", "Vamshi Pasunuru", "Kanan Patel", "Suprit Acharya", "Kumudini Kakwani", "Arnav Balyan", "Nimesh Khandelwal"]
 keywords: ["Apache Spark", "Apache Hudi", "Gluten/Velox", "lakehouse", "optimisation de performance", "Uber"]
 theme: "Data"

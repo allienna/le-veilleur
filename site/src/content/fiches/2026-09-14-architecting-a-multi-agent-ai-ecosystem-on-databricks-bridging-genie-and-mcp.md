@@ -1,7 +1,7 @@
 ---
 title: "Architecting a Multi-Agent AI Ecosystem on Databricks: Bridging Genie and MCP"
 date: 2026-09-14
-url: "https://open.substack.com/pub/tonteria/p/architecting-a-multi-agent-ai-ecosystem?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxMzQ0Mjc4MCwiaWF0IjoxNzg5MzMxNTU4LCJleHAiOjE3OTE5MjM1NTgsImlzcyI6InB1Yi00MzkwMTY5Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.Zf3KdxjyvfY48y5OEyfn3a2xnncKqDY484Hey8BbTdo"
+url: "https://open.substack.com/pub/tonteria/p/architecting-a-multi-agent-ai-ecosystem"
 keywords: ["multi-agent", "MCP", "LangGraph", "Databricks Genie", "gouvernance des données", "Unity Catalog"]
 theme: "IA"
 tone: "tutorial"

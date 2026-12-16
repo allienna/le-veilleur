@@ -1,7 +1,7 @@
 ---
 title: "Build your own company brain: the enterprise AI playbook from Stripe’s engineering team | Sharadh Krishnamurthy"
 date: 2026-10-16
-url: "https://substack.com/redirect/4619b3af-d3ed-499e-9b29-110b02170d32?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/4619b3af-d3ed-499e-9b29-110b02170d32"
 authors: ["Sharadh Krishnamurthy", "Claire Vo"]
 keywords: ["agent IA", "gouvernance", "Stripe", "skills", "infrastructure"]
 theme: "Leadership"

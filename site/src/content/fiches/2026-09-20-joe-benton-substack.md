@@ -1,7 +1,7 @@
 ---
 title: "Joe Benton | Substack"
 date: 2026-09-20
-url: "https://open.substack.com/users/124971235-joe-benton?utm_source=mentions"
+url: "https://open.substack.com/users/124971235-joe-benton"
 authors: ["Joe Benton"]
 keywords: ["alignement IA", "sécurité IA", "METR", "Anthropic", "évaluation des modèles"]
 theme: "IA"

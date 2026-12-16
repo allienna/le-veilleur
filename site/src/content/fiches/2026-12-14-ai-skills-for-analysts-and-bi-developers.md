@@ -1,7 +1,7 @@
 ---
 title: "AI skills for analysts and BI developers"
 date: 2026-12-14
-url: "https://open.substack.com/pub/nastengraph/p/ai-skills-for-analysts-and-bi-developers?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyOTEwMTY5NCwiaWF0IjoxNzk3MTgyOTQwLCJleHAiOjE3OTk3NzQ5NDAsImlzcyI6InB1Yi0yNTYzODc2Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.4S_LoPFhkukFkiolGMbSnayJY7E-_PRFgzJpSrAMNkk"
+url: "https://open.substack.com/pub/nastengraph/p/ai-skills-for-analysts-and-bi-developers"
 authors: ["Nastengraph"]
 keywords: ["skills IA", "analystes BI", "visualisation de données", "validation des données", "Tableau et Power BI", "gouvernance des données"]
 theme: "Data"

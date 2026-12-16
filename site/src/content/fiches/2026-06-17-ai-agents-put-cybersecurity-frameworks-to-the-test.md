@@ -1,7 +1,7 @@
 ---
 title: "AI agents put cybersecurity frameworks to the test"
 date: 2026-06-17
-url: https://www.ciodive.com/news/agents-change-cybersecurity-frameworks/821801/?utm_source=tldrit
+url: https://www.ciodive.com/news/agents-change-cybersecurity-frameworks/821801/
 authors: [ciodive.com]
 keywords: [agents IA, cybersécurité, identités non-humaines, gouvernance, frameworks]
 theme: IA

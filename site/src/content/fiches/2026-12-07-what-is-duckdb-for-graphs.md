@@ -1,7 +1,7 @@
 ---
 title: "What Is DuckDB for Graphs?"
 date: 2026-12-07
-url: "https://substack.com/redirect/ffa3ac3b-3c22-4e1e-b4e8-302384755c88?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/ffa3ac3b-3c22-4e1e-b4e8-302384755c88"
 keywords: ["DuckDB", "graphes", "CSR", "bases de données graphe", "requêtes multi-hop", "LadybugDB"]
 theme: "Data"
 tone: "research"

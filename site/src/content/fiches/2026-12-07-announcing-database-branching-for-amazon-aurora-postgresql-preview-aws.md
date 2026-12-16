@@ -1,7 +1,7 @@
 ---
 title: "Announcing database branching for Amazon Aurora PostgreSQL (Preview) - AWS"
 date: 2026-12-07
-url: "https://substack.com/redirect/b138b80c-aacd-4d04-af20-5ab05c1e41af?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/b138b80c-aacd-4d04-af20-5ab05c1e41af"
 keywords: ["database branching", "Amazon Aurora", "PostgreSQL", "AWS", "agents IA", "serverless"]
 theme: "Software"
 tone: "news"

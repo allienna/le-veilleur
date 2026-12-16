@@ -1,7 +1,7 @@
 ---
 title: "Issue #74 – Data Leader Therapy (Part 3 - Solutions)"
 date: 2026-10-26
-url: "https://open.substack.com/pub/thedataecosystem/p/issue-74-data-leader-therapy-solutions?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIwNDEzOTI1MCwiaWF0IjoxNzkyOTUyNzI2LCJleHAiOjE3OTU1NDQ3MjYsImlzcyI6InB1Yi0yNDg1MjQ2Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.lPOvDRikyV286bSgvhuTDrTKuRiXv40MtBf1mxJEbJw"
+url: "https://open.substack.com/pub/thedataecosystem/p/issue-74-data-leader-therapy-solutions"
 keywords: ["leadership data", "gestion du changement", "IA en entreprise", "stratégie data", "management d'équipe"]
 theme: "Leadership"
 tone: "opinion"

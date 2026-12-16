@@ -1,7 +1,7 @@
 ---
 title: "Agentic Misalignment in Summer 2026"
 date: 2026-07-16
-url: https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/?utm_source=tldrdev
+url: https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/
 authors: [Anthropic Alignment]
 keywords: [alignement, agents autonomes, misalignment, sécurité IA, modèles frontière]
 theme: IA

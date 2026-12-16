@@ -1,7 +1,7 @@
 ---
 title: "The Workflow Collision"
 date: 2026-05-19
-url: https://webframp.com/posts/the-workflow-collision/?utm_source=tldrnewsletter
+url: https://webframp.com/posts/the-workflow-collision/
 authors: [webframp]
 keywords: [Kanban, agentic, workflow, trust, planning]
 theme: IA

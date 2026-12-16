@@ -1,7 +1,7 @@
 ---
 title: "Get Started with GPU-Accelerated DuckDB Analytics Using the Sirius Core Extension | NVIDIA Technical Blog"
 date: 2026-11-30
-url: "https://substack.com/redirect/38aa2d78-aa42-49a9-9192-6100a1c22937?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/38aa2d78-aa42-49a9-9192-6100a1c22937"
 keywords: ["DuckDB", "GPU", "Sirius", "NVIDIA", "SQL analytique", "benchmark TPC-H"]
 theme: "Data"
 tone: "tutorial"

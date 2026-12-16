@@ -1,7 +1,7 @@
 ---
 title: "Next Major MCP Update Focuses on Scaling Agentic AI"
 date: 2026-04-06
-url: https://techstrong.ai/articles/next-major-mcp-update-focuses-on-scaling-agentic-ai/?utm_source=tldrdata
+url: https://techstrong.ai/articles/next-major-mcp-update-focuses-on-scaling-agentic-ai/
 authors: [Techstrong AI]
 keywords: [MCP, Model Context Protocol, Anthropic, agentic AI, scaling, protocol]
 theme: IA

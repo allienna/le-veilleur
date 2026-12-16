@@ -1,7 +1,7 @@
 ---
 title: "Modernizing Your Data Platform for the Age of AI | Free Guide from Dagster"
 date: 2026-10-12
-url: "https://substack.com/redirect/b222b5cf-05b5-4b44-a7c8-9c93418c30b9?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/b222b5cf-05b5-4b44-a7c8-9c93418c30b9"
 keywords: ["plateforme de données", "intelligence artificielle", "Dagster", "orchestration de données", "scalabilité", "data engineering"]
 theme: "Data"
 used_in: ["2026-10-12"]

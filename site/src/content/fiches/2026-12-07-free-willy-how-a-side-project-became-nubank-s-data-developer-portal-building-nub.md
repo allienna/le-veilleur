@@ -1,7 +1,7 @@
 ---
 title: "Free Willy: how a side project became Nubank's data developer portal - Building Nubank"
 date: 2026-12-07
-url: "https://substack.com/redirect/df7cd63f-f610-447c-93cf-58394228ccf4?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/df7cd63f-f610-447c-93cf-58394228ccf4"
 authors: ["Hugo Zanini", "Giovanna Medeiros", "Isabela Durect", "Michel Herszenhaut", "Pedro Serigatto"]
 keywords: ["data developer portal", "inner source", "data platform", "Nubank", "gouvernance des données", "agents IA"]
 theme: "Data"

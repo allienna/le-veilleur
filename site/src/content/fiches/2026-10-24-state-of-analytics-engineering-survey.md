@@ -1,7 +1,7 @@
 ---
 title: "State of analytics engineering survey"
 date: 2026-10-24
-url: "https://substack.com/redirect/c70d5b94-9c7d-459c-baa9-c67da6126377?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/c70d5b94-9c7d-459c-baa9-c67da6126377"
 keywords: ["analytics engineering", "sondage", "dbt Labs", "Fivetran", "tendances sectorielles"]
 theme: "Data"
 tone: "news"

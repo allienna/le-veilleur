@@ -1,7 +1,7 @@
 ---
 title: "Code Is Cheap Now, And That Changes Everything"
 date: 2026-04-10
-url: "https://perevillega.com/posts/2026-03-16-code-is-cheap-now/?utm_source=tldrdev"
+url: "https://perevillega.com/posts/2026-03-16-code-is-cheap-now/"
 authors: ["Pere Villega"]
 keywords: [coût du code, ingénierie de contexte, compétences développeur, vision architecturale, IA coding]
 theme: "IA"

@@ -1,7 +1,7 @@
 ---
 title: "The state of the tech industry in 2026"
 date: 2026-10-12
-url: "https://open.substack.com/pub/pragmaticengineer/p/the-state-of-the-tech-industry-in?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxOTEyNTgzMCwiaWF0IjoxNzkxNzUwODExLCJleHAiOjE3OTQzNDI4MTEsImlzcyI6InB1Yi00NTg3MDkiLCJzdWIiOiJwb3N0LXJlYWN0aW9uIn0.M3uBaBAQA77DNR6sXRsdsESRjxJIuHnw3xnqiehdonk"
+url: "https://open.substack.com/pub/pragmaticengineer/p/the-state-of-the-tech-industry-in"
 authors: ["Gergely Orosz"]
 keywords: ["agents IA", "revue de code", "migrations logicielles", "industrie tech", "ingénierie", "IDE"]
 theme: "Leadership"

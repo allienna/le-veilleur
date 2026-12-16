@@ -1,7 +1,7 @@
 ---
 title: "The New York Review of Books | Substack"
 date: 2026-09-13
-url: "https://substack.com/redirect/b5113544-79be-407f-aea4-f8e816481bb6?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/b5113544-79be-407f-aea4-f8e816481bb6"
 keywords: ["New York Review of Books", "Substack", "magazine littéraire", "presse", "édition"]
 theme: "Autre"
 used_in: ["2026-09-13"]

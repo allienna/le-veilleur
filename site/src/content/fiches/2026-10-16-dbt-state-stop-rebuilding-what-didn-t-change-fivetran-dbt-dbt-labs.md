@@ -1,7 +1,7 @@
 ---
 title: "dbt State: stop rebuilding what didn't change | Fivetran/dbt | dbt Labs"
 date: 2026-10-16
-url: "https://substack.com/redirect/7e4d0a81-e4c7-44e8-99a3-51747bc9fef8?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/7e4d0a81-e4c7-44e8-99a3-51747bc9fef8"
 keywords: ["dbt State", "optimisation des coûts", "data warehouse", "orchestration de pipelines", "mise en cache de modèles", "analytics engineering"]
 theme: "Data"
 tone: "news"

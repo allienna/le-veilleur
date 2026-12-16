@@ -1,7 +1,7 @@
 ---
 title: "How JetBrains Built Cross-Database Queries into DataGrip with DuckDB"
 date: 2026-11-09
-url: "https://substack.com/redirect/fddebd3a-0edb-4809-b300-70c949dc431d?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/fddebd3a-0edb-4809-b300-70c949dc431d"
 keywords: ["DuckDB", "DataGrip", "JetBrains", "requêtes inter-bases", "SQL", "custom table functions"]
 theme: "Data"
 tone: "news"

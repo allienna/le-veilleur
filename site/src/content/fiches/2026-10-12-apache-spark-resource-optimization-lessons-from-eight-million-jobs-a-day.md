@@ -1,7 +1,7 @@
 ---
 title: "Apache Spark Resource Optimization: Lessons From Eight Million Jobs a Day"
 date: 2026-10-12
-url: "https://substack.com/redirect/f496c7e8-438a-42cd-83e5-f982e97fad03?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/f496c7e8-438a-42cd-83e5-f982e97fad03"
 authors: ["Siddharth Sharma", "Suvhrajit Basak", "Kusum Dhalia", "Nabeel Qaiser"]
 keywords: ["Apache Spark", "FinOps", "optimisation des ressources", "observabilité", "big data", "Salesforce"]
 theme: "Data"

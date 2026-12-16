@@ -1,7 +1,7 @@
 ---
 title: "[FREE] It’s 2026. You don’t need to learn Spark anymore"
 date: 2026-11-09
-url: "https://open.substack.com/pub/vutr/p/its-2026-you-dont-need-to-learn-spark?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyMjQ5NzgzOSwiaWF0IjoxNzk0MTYzMTYxLCJleHAiOjE3OTY3NTUxNjEsImlzcyI6InB1Yi0xOTMwNzA1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.Z0jrvwHYutGdrWffALSEraAHPimTehWT8IjpqpdWwDs"
+url: "https://open.substack.com/pub/vutr/p/its-2026-you-dont-need-to-learn-spark"
 authors: ["vutr"]
 keywords: ["Spark", "data engineering", "shuffling", "joins", "data warehouse", "fondamentaux"]
 theme: "Data"

@@ -1,7 +1,7 @@
 ---
 title: "What the !@#$% is Ontology?"
 date: 2026-11-23
-url: "https://open.substack.com/pub/dataengineeringcentral/p/what-the-is-ontology?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyMzIwMDI0MSwiaWF0IjoxNzk1MzcxMjQ2LCJleHAiOjE3OTc5NjMyNDYsImlzcyI6InB1Yi0xMjI0Nzk5Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.IMqKLiDRtv0Ta4OVwW2XpIacx7xRr-1yyu9JTwOZYzg"
+url: "https://open.substack.com/pub/dataengineeringcentral/p/what-the-is-ontology"
 keywords: ["ontologie", "semantic layer", "agents IA", "context layer", "Databricks", "knowledge graph"]
 theme: "Data"
 tone: "opinion"

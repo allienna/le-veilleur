@@ -1,7 +1,7 @@
 ---
 title: "The Cheap, Good, And Fast Paradox Returns"
 date: 2026-05-20
-url: https://engineering.prezi.com/the-cheap-good-and-fast-paradox-returns-2c7f0d8672e4?utm_source=tldrdev
+url: https://engineering.prezi.com/the-cheap-good-and-fast-paradox-returns-2c7f0d8672e4
 authors: [Attila Vágó, engineering.prezi.com]
 keywords: [AI-assisted development, productivity, engineering, paradox, Prezi]
 theme: IA

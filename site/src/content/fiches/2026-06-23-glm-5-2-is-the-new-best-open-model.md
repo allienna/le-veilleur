@@ -1,7 +1,7 @@
 ---
 title: "GLM-5.2 Is The New Best Open Model"
 date: 2026-06-23
-url: https://thezvi.wordpress.com/2026/06/22/glm-5-2-is-the-new-best-open-model/?utm_source=tldrdev
+url: https://thezvi.wordpress.com/2026/06/22/glm-5-2-is-the-new-best-open-model/
 authors: [Zvi Mowshowitz, thezvi.wordpress.com]
 keywords: [GLM-5.2, open weights, frontier, Pareto, benchmarks, open model]
 theme: IA

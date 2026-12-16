@@ -1,7 +1,7 @@
 ---
 title: "I don't think AI will make your processes go faster"
 date: 2026-05-18
-url: https://frederickvanbrabant.com/blog/2026-05-15-i-dont-think-ai-will-make-your-processes-go-faster/?utm_source=tldrdev
+url: https://frederickvanbrabant.com/blog/2026-05-15-i-dont-think-ai-will-make-your-processes-go-faster/
 authors: [Frederick Van Brabant]
 keywords: [process optimization, theory of constraints, AI productivity, software development]
 theme: Leadership

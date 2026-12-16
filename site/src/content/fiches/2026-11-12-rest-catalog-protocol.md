@@ -1,7 +1,7 @@
 ---
 title: "REST Catalog Protocol🔗"
 date: 2026-11-12
-url: "https://substack.com/redirect/8f9ae49b-e4df-4898-9ed6-9a378a58ebd9?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/8f9ae49b-e4df-4898-9ed6-9a378a58ebd9"
 keywords: ["Apache Iceberg", "catalogue REST", "API", "métadonnées", "délégation de stockage", "planification de scan"]
 theme: "Software"
 tone: "research"

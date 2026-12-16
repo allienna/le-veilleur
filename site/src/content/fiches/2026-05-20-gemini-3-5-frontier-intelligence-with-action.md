@@ -1,7 +1,7 @@
 ---
 title: "Gemini 3.5: frontier intelligence with action"
 date: 2026-05-20
-url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/?utm_source=tldrdev
+url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/
 authors: [blog.google, Google DeepMind]
 keywords: [Gemini, agentic, coding, Flash, Antigravity]
 theme: IA

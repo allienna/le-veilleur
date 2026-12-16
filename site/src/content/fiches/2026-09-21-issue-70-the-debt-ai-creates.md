@@ -1,7 +1,7 @@
 ---
 title: "Issue #70 – The Debt AI Creates"
 date: 2026-09-21
-url: "https://open.substack.com/pub/thedataecosystem/p/issue-70-the-debt-ai-creates?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxNjE4Mjg3MSwiaWF0IjoxNzg5OTM3NjkyLCJleHAiOjE3OTI1Mjk2OTIsImlzcyI6InB1Yi0yNDg1MjQ2Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.fa-OAGH-zEJTbJAmZLTQE_j2ArOghlPZJKTB67IdyL4"
+url: "https://open.substack.com/pub/thedataecosystem/p/issue-70-the-debt-ai-creates"
 keywords: ["dette technique", "IA générative", "gouvernance IA", "context engineering", "AgenticOps"]
 theme: "IA"
 tone: "opinion"

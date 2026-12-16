@@ -1,7 +1,7 @@
 ---
 title: "Part 1: Grading an analytics agent like an exam"
 date: 2026-12-15
-url: "https://substack.com/redirect/e2b639f6-d3cb-4ffe-98cd-1bcb8582aa58?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/e2b639f6-d3cb-4ffe-98cd-1bcb8582aa58"
 authors: ["Grab (équipe Fulfilment Analytics)"]
 keywords: ["agent analytique", "évaluation", "golden dataset", "fiabilité", "pass@1", "Grab"]
 theme: "IA"

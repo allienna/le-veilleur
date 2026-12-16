@@ -1,7 +1,7 @@
 ---
 title: "What Is Software, and Will LLMs Replace It?"
 date: 2026-06-24
-url: https://tomassetti.me/what-is-software-llms-interface-layer/?utm_source=tldrit
+url: https://tomassetti.me/what-is-software-llms-interface-layer/
 authors: [Federico Tomassetti, tomassetti.me]
 keywords: [LLM, software, MCP, deterministic systems, databases]
 theme: IA

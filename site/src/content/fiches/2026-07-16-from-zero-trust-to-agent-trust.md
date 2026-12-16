@@ -1,7 +1,7 @@
 ---
 title: "From Zero Trust to Agent Trust"
 date: 2026-07-16
-url: https://fandf.co/4aunxmT?utm_source=tldrai
+url: https://fandf.co/4aunxmT
 authors: [fandf.co]
 keywords: [zero trust, agent trust, sécurité, essaims d'agents, comportement émergent]
 theme: IA

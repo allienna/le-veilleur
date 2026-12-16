@@ -1,7 +1,7 @@
 ---
 title: "The hidden technical debt of agentic engineering"
 date: 2026-04-06
-url: https://thenewstack.io/hidden-agentic-technical-debt/?utm_source=tldrdata
+url: https://thenewstack.io/hidden-agentic-technical-debt/
 authors: [The New Stack]
 keywords: [agentic AI, technical debt, infrastructure, agents, production, MCP]
 theme: IA

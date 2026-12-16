@@ -1,7 +1,7 @@
 ---
 title: "Let's talk about AI slop"
 date: 2026-05-19
-url: https://archestra.ai/blog/only-responsible-ai?utm_source=tldrdev
+url: https://archestra.ai/blog/only-responsible-ai
 authors: [Archestra]
 keywords: [AI slop, open source, GitHub, bots, contribution quality]
 theme: IA

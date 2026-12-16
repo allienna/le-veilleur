@@ -1,7 +1,7 @@
 ---
 title: "Introducing Gemini 3.5 Flash Cyber"
 date: 2026-07-23
-url: https://deepmind.google/blog/introducing-gemini-3-5-flash-cyber/?utm_source=tldrit
+url: https://deepmind.google/blog/introducing-gemini-3-5-flash-cyber/
 authors: [Google DeepMind, Raluca Ada Popa, Four Flynn]
 keywords: [Gemini, cybersécurité, CodeMender, dual-use, vulnérabilités]
 theme: IA

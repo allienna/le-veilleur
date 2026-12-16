@@ -1,7 +1,7 @@
 ---
 title: "About - The Pragmatic Engineer"
 date: 2026-09-09
-url: "https://substack.com/redirect/e24160af-f899-4bd8-84c6-ec70223ce8f2?j=eyJ1IjoiM2k5cHByIn0.jwJcWcNFB3-v9tQ21KJ2x6U6-cIPdQq2LfmnXD1TmRY"
+url: "https://substack.com/redirect/e24160af-f899-4bd8-84c6-ec70223ce8f2"
 authors: ["Gergely Orosz"]
 keywords: ["newsletter tech", "management d'ingénierie", "Gergely Orosz", "Big Tech", "abonnement", "The Pragmatic Engineer"]
 theme: "Tech"

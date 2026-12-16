@@ -1,7 +1,7 @@
 ---
 title: "Why I left Anthropic’s safety team to hold AI companies accountable"
 date: 2026-09-20
-url: "https://substack.com/redirect/a8dd603b-8e92-4940-a684-881cac0c293b?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/a8dd603b-8e92-4940-a684-881cac0c293b"
 keywords: ["sécurité IA", "superintelligence", "Anthropic", "METR", "régulation", "course aux capacités"]
 theme: "IA"
 tone: "opinion"

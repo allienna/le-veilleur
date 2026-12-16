@@ -1,7 +1,7 @@
 ---
 title: "Andrew Ference | Substack"
 date: 2026-09-13
-url: "https://substack.com/redirect/5cac10da-03d9-4698-b72b-3679b85f8c9d?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/5cac10da-03d9-4698-b72b-3679b85f8c9d"
 authors: ["Andrew Ference"]
 keywords: ["biographie", "Substack", "NHL", "développement personnel", "durabilité", "sport"]
 theme: "Autre"

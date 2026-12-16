@@ -1,7 +1,7 @@
 ---
 title: "InfoQ AI, ML and Data Engineering Trends Report - 2026"
 date: 2026-11-03
-url: "https://substack.com/redirect/e78ea5d6-9103-4521-8e4c-0aebc29a1f56?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/e78ea5d6-9103-4521-8e4c-0aebc29a1f56"
 authors: ["Daniel Dominguez", "Hien Luu", "Arthur Casals", "Chip Huyen"]
 keywords: ["agents IA", "inference", "évaluation IA", "IA physique", "context engineering", "LLM"]
 theme: "IA"
