@@ -1,7 +1,7 @@
 ---
 title: "AI Is Technology, Not a Product"
 date: 2026-05-18
-url: https://daringfireball.net/2026/05/ai_is_technology_not_a_product?utm_source=tldrdev
+url: https://daringfireball.net/2026/05/ai_is_technology_not_a_product
 authors: [John Gruber]
 keywords: [AI product, Apple, technology philosophy, product strategy]
 theme: IA

@@ -1,7 +1,7 @@
 ---
 title: "85% of IT teams claim every AI agent is under control"
 date: 2026-06-16
-url: https://venturebeat.com/security/85-of-it-teams-claim-every-ai-agent-is-under-control-only-42-actually-know-who-owns-them/?utm_source=tldrit
+url: https://venturebeat.com/security/85-of-it-teams-claim-every-ai-agent-is-under-control-only-42-actually-know-who-owns-them/
 authors: [VentureBeat]
 keywords: [shadow AI, agent governance, ownership, security, identity]
 theme: IA

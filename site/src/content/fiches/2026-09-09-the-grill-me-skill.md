@@ -1,7 +1,7 @@
 ---
 title: "The /grill-me Skill"
 date: 2026-09-09
-url: "https://substack.com/redirect/86776564-7d85-4377-be4d-3b0e271f7f8d?j=eyJ1IjoiM2k5cHByIn0.jwJcWcNFB3-v9tQ21KJ2x6U6-cIPdQq2LfmnXD1TmRY"
+url: "https://substack.com/redirect/86776564-7d85-4377-be4d-3b0e271f7f8d"
 authors: ["Matt Pocock"]
 keywords: ["agents IA", "coding agent", "spécification produit", "prototypage", "prise de décision", "Claude Code"]
 theme: "Tech"

@@ -1,7 +1,7 @@
 ---
 title: "Agentic Infrastructure"
 date: 2026-04-10
-url: "https://vercel.com/blog/agentic-infrastructure?utm_source=tldrai"
+url: "https://vercel.com/blog/agentic-infrastructure"
 authors: ["Vercel"]
 keywords: [agentic infrastructure, Vercel, coding agents, AI SDK, serverless]
 theme: "IA"

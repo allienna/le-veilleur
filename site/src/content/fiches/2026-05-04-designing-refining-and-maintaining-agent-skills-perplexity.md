@@ -1,7 +1,7 @@
 ---
 title: "Designing, Refining, and Maintaining Agent Skills at Perplexity"
 date: 2026-05-04
-url: https://research.perplexity.ai/articles/designing-refining-and-maintaining-agent-skills-at-perplexity?utm_source=tldrai
+url: https://research.perplexity.ai/articles/designing-refining-and-maintaining-agent-skills-at-perplexity
 authors: [Perplexity Agents Team]
 keywords: [agent skills, perplexity, zen of skills, context engineering, progressive disclosure]
 theme: IA

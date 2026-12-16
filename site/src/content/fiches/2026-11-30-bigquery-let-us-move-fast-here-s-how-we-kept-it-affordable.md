@@ -1,7 +1,7 @@
 ---
 title: "BigQuery let us move fast. Here's how we kept it affordable."
 date: 2026-11-30
-url: "https://substack.com/redirect/60b9589a-a91e-42fe-a007-226fc6f0b91f?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/60b9589a-a91e-42fe-a007-226fc6f0b91f"
 authors: ["Rushabh Shroff", "Brijesh Savaliya", "Mrunal Mendgudle", "Nilesh Kevlani", "Rajneesh Gupta"]
 keywords: ["BigQuery", "FinOps data", "optimisation des coûts cloud", "Spark/Databricks", "data warehouse", "attribution des coûts"]
 theme: "Data"

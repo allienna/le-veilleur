@@ -1,7 +1,7 @@
 ---
 title: "Small language models: Rethinking enterprise AI architecture"
 date: 2026-05-05
-url: https://www.infoworld.com/article/4160404/small-language-models-rethinking-enterprise-ai-architecture.html?utm_source=tldrit
+url: https://www.infoworld.com/article/4160404/small-language-models-rethinking-enterprise-ai-architecture.html
 authors: [infoworld.com]
 keywords: [SLM, LLM routing, enterprise architecture, knowledge distillation, RAG]
 theme: IA

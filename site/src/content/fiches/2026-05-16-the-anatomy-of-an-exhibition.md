@@ -1,7 +1,7 @@
 ---
 title: "The Anatomy of an Exhibition"
 date: 2026-05-16
-url: https://substack.com/redirect/3ece57cb-a839-47a5-8bbe-861904c93dfe?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/3ece57cb-a839-47a5-8bbe-861904c93dfe
 authors: [Alya, Guggenheim Museum]
 keywords: [design, curation, museum, exhibition, craft, collaboration]
 theme: Leadership

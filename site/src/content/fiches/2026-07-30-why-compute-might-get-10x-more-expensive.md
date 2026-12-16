@@ -1,7 +1,7 @@
 ---
 title: "Why compute might get 10x more expensive in coming years"
 date: 2026-07-30
-url: https://www.dwarkesh.com/p/why-compute-might-get-10x-more-expensive?utm_source=tldrai
+url: https://www.dwarkesh.com/p/why-compute-might-get-10x-more-expensive
 authors: [Dwarkesh Patel]
 keywords: [compute, GPU pricing, lab margins, inference, Alchian-Allen]
 theme: IA

@@ -1,7 +1,7 @@
 ---
 title: "What’s Going To Matter In 2027 For Data Engineers?"
 date: 2026-11-23
-url: "https://open.substack.com/pub/seattledataguy/p/whats-going-to-matter-in-2027-for?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyMjczOTE4NiwiaWF0IjoxNzk1MzcxMjQ2LCJleHAiOjE3OTc5NjMyNDYsImlzcyI6InB1Yi0yMTEwNSIsInN1YiI6InBvc3QtcmVhY3Rpb24ifQ.d8ewYa6JjMo7Ji7OOHrK5VWNrU27J-JwVND0K-nj5rU"
+url: "https://open.substack.com/pub/seattledataguy/p/whats-going-to-matter-in-2027-for"
 authors: ["Ben (SeattleDataGuy)"]
 keywords: ["ingénierie des données", "modélisation de données", "IA générative", "confiance dans les données", "knowledge graph"]
 theme: "Data"

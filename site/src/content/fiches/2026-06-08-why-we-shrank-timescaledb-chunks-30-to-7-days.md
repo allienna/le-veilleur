@@ -1,7 +1,7 @@
 ---
 title: "Why we shrank our TimescaleDB chunks from 30 days to 7"
 date: 2026-06-08
-url: https://substack.com/redirect/88771809-a952-43c3-abe6-83a9470fbe76?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/88771809-a952-43c3-abe6-83a9470fbe76
 authors: [Yask Srivastava, WMG Lab]
 keywords: [TimescaleDB, chunks, hypertable, compression, time series]
 theme: Data

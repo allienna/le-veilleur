@@ -1,7 +1,7 @@
 ---
 title: "The $570K canary: What AI coding agents reveal about enterprise AI's real gaps"
 date: 2026-05-05
-url: https://www.cio.com/article/4166029/the-570k-canary-what-ai-coding-agents-reveal-about-enterprise-ais-real-gaps.html?utm_source=tldrit
+url: https://www.cio.com/article/4166029/the-570k-canary-what-ai-coding-agents-reveal-about-enterprise-ais-real-gaps.html
 authors: [cio.com]
 keywords: [AI coding agents, enterprise AI, Anthropic, NVIDIA, Jevons paradox]
 theme: IA

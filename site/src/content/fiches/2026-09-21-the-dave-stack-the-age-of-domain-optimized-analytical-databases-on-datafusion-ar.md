@@ -1,7 +1,7 @@
 ---
 title: "The DAVE stack: the age of domain-optimized analytical databases on Datafusion, Arrow, and Vortex, Embedded"
 date: 2026-09-21
-url: "https://substack.com/redirect/2cc82a27-3c89-4da2-aa4b-dd9525169d35?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/2cc82a27-3c89-4da2-aa4b-dd9525169d35"
 keywords: ["bases de données analytiques", "Apache Arrow", "Datafusion", "Vortex", "génomique", "architecture embarquée"]
 theme: "Data"
 tone: "opinion"

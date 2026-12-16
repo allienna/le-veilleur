@@ -1,7 +1,7 @@
 ---
 title: "How to Build a Data Platform | Free eBook from Dagster"
 date: 2026-10-12
-url: "https://substack.com/redirect/05c13bd3-bbdb-450a-905b-838de47555bf?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/05c13bd3-bbdb-450a-905b-838de47555bf"
 keywords: ["plateforme de données", "Dagster", "orchestration de données", "qualité des données", "ingénierie des données"]
 theme: "Data"
 used_in: ["2026-10-12"]

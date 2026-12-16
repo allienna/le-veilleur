@@ -1,7 +1,7 @@
 ---
 title: "Your AI agent deletes critical data: Who is responsible?"
 date: 2026-05-18
-url: https://www.cio.com/article/4170277/your-ai-agent-deletes-critical-data-who-is-responsible.html?utm_source=tldrdata
+url: https://www.cio.com/article/4170277/your-ai-agent-deletes-critical-data-who-is-responsible.html
 authors: [CIO.com]
 keywords: [AI governance, agent responsibility, accountability, data loss, CIO]
 theme: IA

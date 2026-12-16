@@ -1,7 +1,7 @@
 ---
 title: "Announcing blob-stream: a Kafka alternative for no fuss, low cost high volume streaming - bitdrift Blog"
 date: 2026-10-12
-url: "https://substack.com/redirect/ed3a6c5b-ecd4-4034-98f0-0b5fb5dee42f?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/ed3a6c5b-ecd4-4034-98f0-0b5fb5dee42f"
 authors: ["Matt Klein"]
 keywords: ["streaming de données", "alternative à Kafka", "architecture cloud AWS", "DynamoDB et S3", "codage assisté par IA", "réduction des coûts d'infrastructure"]
 theme: "Data"

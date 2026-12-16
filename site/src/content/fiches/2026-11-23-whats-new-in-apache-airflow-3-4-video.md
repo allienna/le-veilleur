@@ -1,7 +1,7 @@
 ---
 title: "What’s New in Apache Airflow® 3.4 - Video"
 date: 2026-11-23
-url: "https://substack.com/redirect/16e0bd2c-4336-4d52-853a-a8ba030d4de7?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/16e0bd2c-4336-4d52-853a-a8ba030d4de7"
 keywords: ["Apache Airflow", "orchestration de pipelines", "DAG", "boucles", "webinaire"]
 theme: "Data"
 tone: "news"

@@ -1,7 +1,7 @@
 ---
 title: "Stop Monitoring AI Systems Like Web Services"
 date: 2026-06-16
-url: https://www.newsletter.swirlai.com/p/stop-monitoring-ai-systems-like-web?utm_source=tldrit
+url: https://www.newsletter.swirlai.com/p/stop-monitoring-ai-systems-like-web
 authors: [Aurimas Griciunas, SwirlAI]
 keywords: [observability, LLM monitoring, latency, token cost, silent failures]
 theme: IA

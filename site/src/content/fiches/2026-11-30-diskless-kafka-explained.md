@@ -1,7 +1,7 @@
 ---
 title: "Diskless Kafka, explained"
 date: 2026-11-30
-url: "https://substack.com/redirect/ba08c047-9236-4dd0-a9bd-b15d7aa244ef?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/ba08c047-9236-4dd0-a9bd-b15d7aa244ef"
 keywords: ["Kafka", "diskless", "stockage objet", "streaming", "architecture distribuée"]
 theme: "Data"
 tone: "research"

@@ -1,7 +1,7 @@
 ---
 title: "The Compounding Software Factory"
 date: 2026-05-01
-url: https://refactoring.fm/p/the-compounding-software-factory?utm_source=tldrdev
+url: https://refactoring.fm/p/the-compounding-software-factory
 authors: [Luca Rossi, Rob Zuber]
 keywords: [software factory, DX, AI productivity, engineering management, CircleCI]
 theme: Leadership

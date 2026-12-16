@@ -1,7 +1,7 @@
 ---
 title: "LLMs Are Not a Higher Level of Abstraction"
 date: 2026-05-04
-url: https://www.lelanthran.com/chap15/content.html?utm_source=tldrdev
+url: https://www.lelanthran.com/chap15/content.html
 authors: [Lelanthran]
 keywords: [abstraction, LLM, probability, determinism, programming]
 theme: IA

@@ -1,7 +1,7 @@
 ---
 title: "dbt State — Build only what's changed, skip the rest | dbt Labs"
 date: 2026-10-16
-url: "https://substack.com/redirect/551c1021-270e-45cf-9d00-95e796724244?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/551c1021-270e-45cf-9d00-95e796724244"
 keywords: ["dbt State", "orchestration", "warehouse", "data build tool", "coûts cloud"]
 theme: "Data"
 tone: "news"

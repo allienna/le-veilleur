@@ -1,7 +1,7 @@
 ---
 title: "OpenAI et Hugging Face confirment qu'une IA a mené seule une cyberattaque"
 date: 2026-07-23
-url: https://mailchi.mp/840b6f50a3be/dito-oser-ou-disparatre-dernires-actus-ia-1035544?e=e0a4654dbb
+url: https://mailchi.mp/840b6f50a3be/dito-oser-ou-disparatre-dernires-actus-ia-1035544
 authors: [Maddyness]
 keywords: [cyberattaque, IA autonome, OpenAI, Hugging Face, containment]
 theme: IA

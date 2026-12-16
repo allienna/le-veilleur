@@ -1,7 +1,7 @@
 ---
 title: "If you’re not memorable, you’re forgettable."
 date: 2026-09-13
-url: "https://substack.com/redirect/d531b5c1-5536-4331-8f68-d7684a1ed316?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/d531b5c1-5536-4331-8f68-d7684a1ed316"
 authors: ["Andrew"]
 keywords: ["différenciation", "personal branding", "mentalité de carrière", "hockey", "singularité", "prise de risque"]
 theme: "Leadership"

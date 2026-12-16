@@ -1,7 +1,7 @@
 ---
 title: "US and allies urge 'careful adoption' of AI agents"
 date: 2026-05-04
-url: https://www.cybersecuritydive.com/news/ai-agents-security-guidance-australia-us/819076/?utm_source=tldrit
+url: https://www.cybersecuritydive.com/news/ai-agents-security-guidance-australia-us/819076/
 authors: [Cybersecurity Dive]
 keywords: [ai agents, security guidance, government, careful adoption, regulation]
 theme: Leadership

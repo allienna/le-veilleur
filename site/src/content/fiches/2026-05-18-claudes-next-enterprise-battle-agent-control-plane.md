@@ -1,7 +1,7 @@
 ---
 title: "Claude's next enterprise battle is not models: it's the agent control plane"
 date: 2026-05-18
-url: https://venturebeat.com/orchestration/claudes-next-enterprise-battle-is-not-models-its-the-agent-control-plane?utm_source=tldrit
+url: https://venturebeat.com/orchestration/claudes-next-enterprise-battle-is-not-models-its-the-agent-control-plane
 authors: [VentureBeat]
 keywords: [agent orchestration, control plane, enterprise AI, Anthropic, Microsoft]
 theme: IA

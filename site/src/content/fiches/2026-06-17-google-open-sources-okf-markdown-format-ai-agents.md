@@ -1,7 +1,7 @@
 ---
 title: "Google Open-Sources OKF, a Markdown Format for AI Agents"
 date: 2026-06-17
-url: https://www.implicator.ai/google-open-sources-a-knowledge-format-and-wires-it-into-its-catalog/?utm_source=tldrit
+url: https://www.implicator.ai/google-open-sources-a-knowledge-format-and-wires-it-into-its-catalog/
 authors: [implicator.ai, Marcus Schuler]
 keywords: [Google, Open Knowledge Format, markdown, agents IA, standard]
 theme: IA

@@ -1,7 +1,7 @@
 ---
 title: "MrBeast, Slop Auteur"
 date: 2026-09-20
-url: "https://substack.com/redirect/fc294c86-38ae-424c-9686-e2b18ce8146b?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/fc294c86-38ae-424c-9686-e2b18ce8146b"
 authors: ["Will Diana"]
 keywords: ["MrBeast", "YouTube", "algorithme", "économie de l'attention", "création de contenu", "viralité"]
 theme: "Tech"

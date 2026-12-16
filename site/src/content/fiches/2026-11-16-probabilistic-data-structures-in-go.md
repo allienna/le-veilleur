@@ -1,7 +1,7 @@
 ---
 title: "Probabilistic data structures in Go"
 date: 2026-11-16
-url: "https://substack.com/redirect/44fa911c-4601-4900-9d7e-b4902690bbb8?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/44fa911c-4601-4900-9d7e-b4902690bbb8"
 authors: ["nalgeon"]
 keywords: ["structures de données probabilistes", "Bloom filter", "HyperLogLog", "Go", "count-min sketch", "top-k"]
 theme: "Data"

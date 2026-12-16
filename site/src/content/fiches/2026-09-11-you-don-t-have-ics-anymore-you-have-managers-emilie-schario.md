@@ -1,7 +1,7 @@
 ---
 title: "You don't have ICs anymore, you have managers (Emilie Schario)"
 date: 2026-09-11
-url: "https://substack.com/app-link/post?publication_id=370988&post_id=214955808&utm_source=post-email-title&utm_campaign=email-post-title&isFreemail=true&r=7v5lmc&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxNDk1NTgwOCwiaWF0IjoxNzg5MDQ1Nzk5LCJleHAiOjE3OTE2Mzc3OTksImlzcyI6InB1Yi0zNzA5ODgiLCJzdWIiOiJwb3N0LXJlYWN0aW9uIn0.-xTtAv7o9yWbp3y_5rf1SbQYiuQU5zWPtkQ7pOOKyC0"
+url: "https://substack.com/app-link/post?publication_id=370988&post_id=214955808"
 authors: ["Emilie Schario", "Tristan Handy"]
 keywords: ["agents IA", "model-agnostic", "management d'équipe", "ingénierie produit", "recrutement junior", "dbt Labs"]
 theme: "IA"

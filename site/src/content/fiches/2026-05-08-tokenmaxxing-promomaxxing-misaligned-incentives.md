@@ -1,7 +1,7 @@
 ---
 title: "Tokenmaxxing, Promomaxxing, and Misaligned Incentives in Tech"
 date: 2026-05-08
-url: https://read.engineerscodex.com/p/tokenmaxxing-promomaxxing-and-misaligned?utm_source=tldrnewsletter
+url: https://read.engineerscodex.com/p/tokenmaxxing-promomaxxing-and-misaligned
 authors: [Engineer's Codex, Leonardo Creed]
 keywords: [tokenmaxxing, Goodhart's Law, incentives, AI productivity, layoffs]
 theme: Leadership

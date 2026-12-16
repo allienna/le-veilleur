@@ -1,7 +1,7 @@
 ---
 title: "Four-Step Dimensional Design Process"
 date: 2026-10-28
-url: "https://substack.com/redirect/5a1ec009-6655-494d-9eef-262a073a4674?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/5a1ec009-6655-494d-9eef-262a073a4674"
 keywords: ["modélisation dimensionnelle", "méthode Kimball", "grain", "dimensions et faits", "gouvernance des données"]
 theme: "Data"
 tone: "tutorial"

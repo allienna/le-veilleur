@@ -1,7 +1,7 @@
 ---
 title: "From Data Engineer to Forward Deployed Engineer"
 date: 2026-10-12
-url: "https://open.substack.com/pub/pipeline2insights/p/from-data-engineer-to-forward-deployed-engineer?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxNTQ2NjM4MiwiaWF0IjoxNzkxNzUwODExLCJleHAiOjE3OTQzNDI4MTEsImlzcyI6InB1Yi0zMDQ0OTY2Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.q9yBTKNaiY7fio1Jc5HGGBcAWe_0Cb36TGePJdG942Q"
+url: "https://open.substack.com/pub/pipeline2insights/p/from-data-engineer-to-forward-deployed-engineer"
 keywords: ["Forward Deployed Engineer", "data engineering", "upskilling", "IA agentique", "déploiement client", "carrière tech"]
 theme: "Data"
 tone: "opinion"

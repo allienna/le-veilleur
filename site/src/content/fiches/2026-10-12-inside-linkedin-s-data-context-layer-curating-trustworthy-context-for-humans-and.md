@@ -1,7 +1,7 @@
 ---
 title: "Inside LinkedIn's data context layer: curating trustworthy context for humans and agents"
 date: 2026-10-12
-url: "https://substack.com/redirect/c98ed898-32df-4607-8d6b-2c24a2010891?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/c98ed898-32df-4607-8d6b-2c24a2010891"
 keywords: ["catalogue de données", "agents IA", "MCP", "gouvernance des données", "LinkedIn", "contexte métier"]
 theme: "Data"
 tone: "research"

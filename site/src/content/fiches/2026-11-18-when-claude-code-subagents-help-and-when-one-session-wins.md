@@ -1,7 +1,7 @@
 ---
 title: "When Claude Code Subagents Help and When One Session Wins"
 date: 2026-11-18
-url: "https://substack.com/app-link/post?publication_id=3009345&post_id=225055710&utm_source=post-email-title&utm_campaign=email-post-title&isFreemail=true&r=7v5lmc&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyNTA1NTcxMCwiaWF0IjoxNzk0OTI0MzExLCJleHAiOjE3OTc1MTYzMTEsImlzcyI6InB1Yi0zMDA5MzQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.ZywDxNREG6CzWwXdK7uoz9cWbDASUJcdAxw7dYCoSPw"
+url: "https://substack.com/app-link/post?publication_id=3009345&post_id=225055710"
 authors: ["Nir"]
 keywords: ["sous-agents", "Claude Code", "multi-agent", "orchestration LLM", "tokens", "benchmarking"]
 theme: "IA"

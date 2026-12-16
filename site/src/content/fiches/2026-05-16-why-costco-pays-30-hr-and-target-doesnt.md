@@ -1,7 +1,7 @@
 ---
 title: "Why Costco pays $30/hr and Target doesn't"
 date: 2026-05-16
-url: https://substack.com/redirect/f95be0ae-46bd-4cca-b163-1aa0c62e0136?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/f95be0ae-46bd-4cca-b163-1aa0c62e0136
 authors: [substack.com]
 keywords: [retail, business model, operations, inventory, SKU, wages]
 theme: Leadership

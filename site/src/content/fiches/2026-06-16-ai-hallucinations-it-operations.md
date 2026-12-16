@@ -1,7 +1,7 @@
 ---
 title: "Most pros have seen AI hallucinations in IT operations"
 date: 2026-06-16
-url: https://www.helpnetsecurity.com/2026/06/05/ai-hallucinations-it-operations-research/?utm_source=tldrit
+url: https://www.helpnetsecurity.com/2026/06/05/ai-hallucinations-it-operations-research/
 authors: [helpnetsecurity.com]
 keywords: [autonomous AI, hallucinations, IT operations, governance, Ivanti]
 theme: IA

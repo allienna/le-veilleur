@@ -1,7 +1,7 @@
 ---
 title: "Agentic Coding is a Trap"
 date: 2026-05-04
-url: https://larsfaye.com/articles/agentic-coding-is-a-trap?utm_source=tldrdev
+url: https://larsfaye.com/articles/agentic-coding-is-a-trap
 authors: [Lars Faye]
 keywords: [agentic coding, abstraction, skill atrophy, paradox of supervision, vendor lock-in]
 theme: IA

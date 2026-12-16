@@ -1,7 +1,7 @@
 ---
 title: "iceberg/open-api/README.md at main · apache/iceberg"
 date: 2026-11-12
-url: "https://substack.com/redirect/3ae4d1d5-3c99-411d-aae9-80efe59dce50?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/3ae4d1d5-3c99-411d-aae9-80efe59dce50"
 keywords: ["Apache Iceberg", "REST Catalog", "OpenAPI", "lakehouse", "tests de compatibilité"]
 theme: "Data"
 tone: "tutorial"

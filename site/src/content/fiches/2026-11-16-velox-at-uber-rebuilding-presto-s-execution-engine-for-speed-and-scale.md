@@ -1,7 +1,7 @@
 ---
 title: "Velox at Uber: Rebuilding Presto's® Execution Engine for Speed and Scale"
 date: 2026-11-16
-url: "https://substack.com/redirect/c7831b64-4ecb-4650-850a-18a23995494c?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/c7831b64-4ecb-4650-850a-18a23995494c"
 authors: ["Hitarth Trivedi", "Jay Narale", "Jianjian Xie", "Yunfei Chen", "Sanah Imani"]
 keywords: ["Velox", "Presto", "Uber", "moteur d'exécution vectorisé", "Parquet", "open source"]
 theme: "Data"

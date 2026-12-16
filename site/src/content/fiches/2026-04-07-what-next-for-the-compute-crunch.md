@@ -1,7 +1,7 @@
 ---
 title: "What next for the compute crunch?"
 date: 2026-04-07
-url: https://martinalderson.com/posts/what-next-for-the-compute-crunch/?utm_source=tldrnewsletter
+url: https://martinalderson.com/posts/what-next-for-the-compute-crunch/
 authors: ["Martin Alderson"]
 keywords: [compute, GPU, inference, GitHub, demand]
 theme: IA

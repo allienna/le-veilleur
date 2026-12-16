@@ -1,7 +1,7 @@
 ---
 title: "Distributed, high-performance blob storage on SQLite - Zerodha Tech Blog"
 date: 2026-12-07
-url: "https://substack.com/redirect/0f615192-fa14-4469-8f30-9e302b1cced6?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/0f615192-fa14-4469-8f30-9e302b1cced6"
 keywords: ["SQLite", "stockage blob", "sharding", "Rust", "protocole Redis", "compression zstd"]
 theme: "Software"
 tone: "research"

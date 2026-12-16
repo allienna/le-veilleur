@@ -1,7 +1,7 @@
 ---
 title: "Worker Backpressure (Part 1) - Canva Engineering Blog"
 date: 2026-09-21
-url: "https://substack.com/redirect/c98eaed3-8baa-40ef-bac9-afe310942c2f?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/c98eaed3-8baa-40ef-bac9-afe310942c2f"
 keywords: ["backpressure", "files d'attente", "résilience", "ingénierie backend", "contrôle de flux", "systèmes distribués"]
 theme: "Tech"
 tone: "research"

@@ -1,7 +1,7 @@
 ---
 title: "A primer on self-improving agent harnesses"
 date: 2026-07-16
-url: https://bdtechtalks.substack.com/p/a-primer-on-self-improving-agent?utm_source=tldrdev
+url: https://bdtechtalks.substack.com/p/a-primer-on-self-improving-agent
 authors: [bdtechtalks]
 keywords: [harness, agents IA, self-improvement, orchestration, boucle agentique]
 theme: IA

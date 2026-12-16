@@ -1,7 +1,7 @@
 ---
 title: "Beyond the Databricks and ClickHouse Benchmarks: From 12k to 125k QPS on Open Tables with StarTree"
 date: 2026-11-30
-url: "https://substack.com/redirect/fb9b8303-4c7a-4360-99c9-16942cc3798b?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/fb9b8303-4c7a-4360-99c9-16942cc3798b"
 keywords: ["Apache Pinot", "StarTree", "lakehouse", "benchmark", "ClickHouse", "requêtes temps réel"]
 theme: "Data"
 tone: "research"

@@ -1,7 +1,7 @@
 ---
 title: "Maintainability sensors for coding agents"
 date: 2026-05-20
-url: https://martinfowler.com/articles/sensors-for-coding-agents.html?utm_source=tldrdev
+url: https://martinfowler.com/articles/sensors-for-coding-agents.html
 authors: [Martin Fowler, martinfowler.com]
 keywords: [coding agents, maintainability, internal quality, sensors, AI assisted development]
 theme: IA

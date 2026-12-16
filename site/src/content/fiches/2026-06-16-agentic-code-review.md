@@ -1,7 +1,7 @@
 ---
 title: "Agentic Code Review"
 date: 2026-06-16
-url: https://addyosmani.com/blog/agentic-code-review/?utm_source=tldrnewsletter
+url: https://addyosmani.com/blog/agentic-code-review/
 authors: [Addy Osmani]
 keywords: [agentic engineering, code review, trust, coding agents, leverage]
 theme: IA

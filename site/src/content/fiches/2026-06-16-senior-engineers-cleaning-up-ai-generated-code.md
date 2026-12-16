@@ -1,7 +1,7 @@
 ---
 title: "Senior engineers are spending their week cleaning up AI-generated code"
 date: 2026-06-16
-url: https://www.helpnetsecurity.com/2026/06/15/ai-generated-code-review-issues/?utm_source=tldrit
+url: https://www.helpnetsecurity.com/2026/06/15/ai-generated-code-review-issues/
 authors: [helpnetsecurity.com]
 keywords: [AI-generated code, code review, production incidents, runtime, security]
 theme: IA

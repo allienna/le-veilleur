@@ -1,7 +1,7 @@
 ---
 title: "Behold: The Tedious Maintenance of Fame & Fortune"
 date: 2026-09-13
-url: "https://substack.com/redirect/1e7580e6-9bf3-45b3-bf64-fda937fcf1a1?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/1e7580e6-9bf3-45b3-bf64-fda937fcf1a1"
 keywords: ["téléréalité", "célébrité", "capitalisme", "influence", "image de marque", "réseaux sociaux"]
 theme: "Autre"
 tone: "opinion"

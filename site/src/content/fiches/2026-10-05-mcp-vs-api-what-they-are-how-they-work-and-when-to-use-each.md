@@ -1,7 +1,7 @@
 ---
 title: "MCP vs API: What They Are, How They Work, and When to Use Each"
 date: 2026-10-05
-url: "https://open.substack.com/pub/designgurus/p/mcp-vs-api-what-they-are-how-they?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIxNjEwODY0MCwiaWF0IjoxNzkxMTQzODQ5LCJleHAiOjE3OTM3MzU4NDksImlzcyI6InB1Yi02NzAyNTIxIiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.eI2WpmtM-xw3sFELUU2EMWDgeRa3pk2PldywhgvDmWQ"
+url: "https://open.substack.com/pub/designgurus/p/mcp-vs-api-what-they-are-how-they"
 keywords: ["MCP", "API", "agents IA", "intégration", "protocole", "intelligence artificielle"]
 theme: "Tech"
 tone: "tutorial"

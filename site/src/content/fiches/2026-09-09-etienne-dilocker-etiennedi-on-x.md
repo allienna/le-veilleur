@@ -1,7 +1,7 @@
 ---
 title: "Etienne Dilocker (@etiennedi) on X"
 date: 2026-09-09
-url: "https://substack.com/redirect/564a0ee1-c333-4f8e-a231-dec7c4bd0d05?j=eyJ1IjoiM2k5cHByIn0.jwJcWcNFB3-v9tQ21KJ2x6U6-cIPdQq2LfmnXD1TmRY"
+url: "https://substack.com/redirect/564a0ee1-c333-4f8e-a231-dec7c4bd0d05"
 authors: ["Etienne Dilocker"]
 keywords: ["revue de code", "agents IA", "pull request", "human-in-the-loop", "scope creep", "développement logiciel"]
 theme: "IA"

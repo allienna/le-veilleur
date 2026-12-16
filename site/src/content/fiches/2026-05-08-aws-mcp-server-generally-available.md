@@ -1,7 +1,7 @@
 ---
 title: "The AWS MCP Server is now generally available | Amazon Web Services"
 date: 2026-05-08
-url: https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/?utm_source=tldrit
+url: https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/
 authors: [AWS, Amazon Web Services]
 keywords: [MCP, AWS, agents, IAM, cloud infrastructure]
 theme: IA

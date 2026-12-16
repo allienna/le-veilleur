@@ -1,7 +1,7 @@
 ---
 title: "How much can you delegate to agents?"
 date: 2026-07-30
-url: https://newsletter.posthog.com/p/agent-autonomy?utm_source=tldrdev
+url: https://newsletter.posthog.com/p/agent-autonomy
 authors: [Jina Yoon, PostHog]
 keywords: [agent autonomy, delegation, guardrails, LLM-as-judge, context]
 theme: Leadership

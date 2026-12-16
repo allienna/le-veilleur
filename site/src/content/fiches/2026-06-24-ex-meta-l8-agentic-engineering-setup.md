@@ -1,7 +1,7 @@
 ---
 title: "An Ex-Meta L8's Agentic Engineering Setup"
 date: 2026-06-24
-url: https://blog.bytebytego.com/p/an-ex-meta-l8s-agentic-engineering?utm_source=tldrdev
+url: https://blog.bytebytego.com/p/an-ex-meta-l8s-agentic-engineering
 authors: [Kun Chen, blog.bytebytego.com]
 keywords: [agentic engineering, workflow, productivity, terminal, engineering manager]
 theme: IA

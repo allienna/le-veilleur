@@ -1,7 +1,7 @@
 ---
 title: "Cisco grabs Astrix to secure AI agents"
 date: 2026-05-05
-url: https://www.networkworld.com/article/4166695/cisco-grabs-astrix-to-secure-ai-agents.html?utm_source=tldrit
+url: https://www.networkworld.com/article/4166695/cisco-grabs-astrix-to-secure-ai-agents.html
 authors: [networkworld.com]
 keywords: [Cisco, Astrix, agent security, identity management, NHI]
 theme: IA

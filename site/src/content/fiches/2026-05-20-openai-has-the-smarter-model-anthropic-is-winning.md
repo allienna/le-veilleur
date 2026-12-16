@@ -1,7 +1,7 @@
 ---
 title: "OpenAI has the smarter model. Anthropic is winning anyway."
 date: 2026-05-20
-url: https://blog.ravi-mehta.com/p/openai-vs-anthropic?utm_source=tldrnewsletter
+url: https://blog.ravi-mehta.com/p/openai-vs-anthropic
 authors: [Ravi Mehta]
 keywords: [Anthropic, OpenAI, MCP, Claude Code, plateforme]
 theme: IA

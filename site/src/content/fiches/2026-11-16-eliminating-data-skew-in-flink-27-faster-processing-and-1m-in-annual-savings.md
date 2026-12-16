@@ -1,7 +1,7 @@
 ---
 title: "Eliminating Data Skew in Flink: 27% Faster Processing and $1M in Annual Savings"
 date: 2026-11-16
-url: "https://substack.com/redirect/352feb5b-0f04-4e25-9f5d-ec576ae3100d?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/352feb5b-0f04-4e25-9f5d-ec576ae3100d"
 authors: ["Jeffrey Chuc"]
 keywords: ["Apache Flink", "Kafka", "CDC", "Aurora", "optimisation de pipeline", "data skew"]
 theme: "Data"

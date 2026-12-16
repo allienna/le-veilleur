@@ -1,7 +1,7 @@
 ---
 title: "Debugging large datasets with DuckDb"
 date: 2026-09-21
-url: "https://substack.com/redirect/367facbe-dfac-49f1-b51f-f0e75d17e794?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/367facbe-dfac-49f1-b51f-f0e75d17e794"
 keywords: ["DuckDB", "S3", "ingestion de données", "débogage", "facturation", "requêtes SQL"]
 theme: "Data"
 tone: "tutorial"

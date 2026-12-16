@@ -1,7 +1,7 @@
 ---
 title: "From Forward Deployed Engineers to Forward Deployed Software"
 date: 2026-05-18
-url: https://enterprisecontextmanagement.substack.com/p/from-forward-deployed-engineers-to?utm_source=tldrit
+url: https://enterprisecontextmanagement.substack.com/p/from-forward-deployed-engineers-to
 authors: [Enterprise Context Management]
 keywords: [forward deployed engineers, enterprise AI, deployment, customer success]
 theme: IA

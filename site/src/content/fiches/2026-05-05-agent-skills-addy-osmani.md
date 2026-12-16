@@ -1,7 +1,7 @@
 ---
 title: "Agent Skills"
 date: 2026-05-05
-url: https://addyosmani.com/blog/agent-skills/?utm_source=tldrdev
+url: https://addyosmani.com/blog/agent-skills/
 authors: [Addy Osmani]
 keywords: [agent skills, Claude Code, senior engineering, SDLC, scaffolding]
 theme: IA

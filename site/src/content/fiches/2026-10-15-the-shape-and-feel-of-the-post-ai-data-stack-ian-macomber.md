@@ -1,7 +1,7 @@
 ---
 title: "The Shape and Feel of the Post-AI Data Stack — Ian Macomber"
 date: 2026-10-15
-url: "https://substack.com/redirect/9f523336-e3cd-4944-ba65-4b08275ce9d5?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/9f523336-e3cd-4944-ba65-4b08275ce9d5"
 authors: ["Ian Macomber"]
 keywords: ["data stack", "agents IA", "semantic layer", "consensus", "analytics engineering"]
 theme: "Data"

@@ -1,7 +1,7 @@
 ---
 title: "Every AI Subscription Is a Ticking Time Bomb for Enterprise"
 date: 2026-05-18
-url: https://www.thestateofbrand.com/news/ai-subscription-time-bomb?utm_source=tldrdev
+url: https://www.thestateofbrand.com/news/ai-subscription-time-bomb
 authors: [thestateofbrand.com]
 keywords: [AI economics, enterprise pricing, subscription, ROI, compute cost]
 theme: IA

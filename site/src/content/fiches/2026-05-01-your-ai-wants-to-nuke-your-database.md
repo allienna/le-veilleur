@@ -1,7 +1,7 @@
 ---
 title: "Your AI wants to nuke your database. Guardrails fix that."
 date: 2026-05-01
-url: https://blog.railway.com/p/your-ai-wants-to-nuke-your-database?utm_source=tldrit
+url: https://blog.railway.com/p/your-ai-wants-to-nuke-your-database
 authors: [Railway]
 keywords: [AI agents, database, guardrails, API tokens, infrastructure security]
 theme: IA

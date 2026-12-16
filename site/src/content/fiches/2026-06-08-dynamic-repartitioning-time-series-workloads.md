@@ -1,7 +1,7 @@
 ---
 title: "Dynamic Repartitioning for Time Series Workloads"
 date: 2026-06-08
-url: https://substack.com/redirect/99f59bbe-d256-4545-86a2-1889578e9a8c?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/99f59bbe-d256-4545-86a2-1889578e9a8c
 authors: [Netflix Technology Blog]
 keywords: [Cassandra, wide partitions, time series, repartitionnement, latence]
 theme: Data

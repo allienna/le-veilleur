@@ -1,7 +1,7 @@
 ---
 title: "Why Data Engineers Are Switching to ZSTD Compression"
 date: 2026-11-30
-url: "https://open.substack.com/pub/junaideffendi/p/why-data-engineers-are-switching?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIwODQ2Mzc4MywiaWF0IjoxNzk1OTc2NTEwLCJleHAiOjE3OTg1Njg1MTAsImlzcyI6InB1Yi0yMjU2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.ZtOYiqieytUA9UMJyfZhSbkh1Rz7tP9M6h-CI7wV9BY"
+url: "https://open.substack.com/pub/junaideffendi/p/why-data-engineers-are-switching"
 authors: ["Junaid Effendi"]
 keywords: ["compression", "ZSTD", "Parquet", "data engineering", "Snappy", "stockage"]
 theme: "Data"

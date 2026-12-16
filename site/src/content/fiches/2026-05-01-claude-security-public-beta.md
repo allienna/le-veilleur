@@ -1,7 +1,7 @@
 ---
 title: "Claude Security is now in public beta"
 date: 2026-05-01
-url: https://claude.com/blog/claude-security-public-beta?utm_source=tldrai
+url: https://claude.com/blog/claude-security-public-beta
 authors: [Anthropic]
 keywords: [Claude Security, vulnerability scanning, Opus 4.7, AI defense, cybersecurity]
 theme: IA

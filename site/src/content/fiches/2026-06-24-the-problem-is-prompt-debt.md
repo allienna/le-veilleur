@@ -1,7 +1,7 @@
 ---
 title: "The Problem is Prompt Debt"
 date: 2026-06-24
-url: https://www.dbreunig.com/2026/06/22/the-problem-is-prompt-debt.html?utm_source=tldrnewsletter
+url: https://www.dbreunig.com/2026/06/22/the-problem-is-prompt-debt.html
 authors: [Drew Breunig, dbreunig.com]
 keywords: [prompt debt, system prompts, model agnostic, evals, specification]
 theme: IA

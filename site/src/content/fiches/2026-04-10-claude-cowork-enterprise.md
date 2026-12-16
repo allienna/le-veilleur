@@ -1,7 +1,7 @@
 ---
 title: "Making Claude Cowork ready for enterprise"
 date: 2026-04-10
-url: "https://claude.com/blog/cowork-for-enterprise?utm_source=tldrai"
+url: "https://claude.com/blog/cowork-for-enterprise"
 authors: ["Anthropic"]
 keywords: [Claude Cowork, enterprise AI, RBAC, OpenTelemetry, usage analytics]
 theme: "IA"

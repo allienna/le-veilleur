@@ -1,7 +1,7 @@
 ---
 title: "OpenAI's $122B \"VC Round\" Is Vendor Deals, Contingent Capital, and a Guaranteed Return It Arguably Can't Afford"
 date: 2026-04-07
-url: https://www.saastr.com/openais-122b-vc-round-is-vendor-deals-contingent-capital-and-a-guaranteed-return-it-arguably-cant-afford/?utm_source=tldrai
+url: https://www.saastr.com/openais-122b-vc-round-is-vendor-deals-contingent-capital-and-a-guaranteed-return-it-arguably-cant-afford/
 authors: ["Jason Lemkin"]
 keywords: [OpenAI, fundraising, venture capital, SoftBank, Microsoft]
 theme: IA

@@ -1,7 +1,7 @@
 ---
 title: "Why is Meta destroying its engineering organization?"
 date: 2026-06-17
-url: https://newsletter.pragmaticengineer.com/p/why-is-meta-destroying-its-engineering?utm_source=tldrnewsletter
+url: https://newsletter.pragmaticengineer.com/p/why-is-meta-destroying-its-engineering
 authors: [newsletter.pragmaticengineer.com, Gergely Orosz]
 keywords: [Meta, culture ingénierie, leadership, centre de coût, IA]
 theme: Leadership

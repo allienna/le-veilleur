@@ -1,7 +1,7 @@
 ---
 title: "Do We Still Need Data Models?"
 date: 2026-10-28
-url: "https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cuZGF0YWVuZ2luZWVyaW5nd2Vla2x5LmNvbS9wL2RvLXdlLXN0aWxsLW5lZWQtZGF0YS1tb2RlbHM_dXRtX2NhbXBhaWduPWVtYWlsLWhhbGYtcG9zdCZyPTd2NWxtYyZ0b2tlbj1leUoxYzJWeVgybGtJam8wTnpVMU9USTJNamdzSW5CdmMzUmZhV1FpT2pJeU1qUTBNRGMxTWl3aWFXRjBJam94Tnprek1UWXhOREF4TENKbGVIQWlPakUzT1RVM05UTTBNREVzSW1semN5STZJbkIxWWkwM016STNNU0lzSW5OMVlpSTZJbkJ2YzNRdGNtVmhZM1JwYjI0aWZRLmZtWmZHUVJwakxmUXNpU29LOVFzcG11RXNtQmQwNlk2Z1VUQ1Z5c1NTQk0iLCJwIjoyMjI0NDA3NTIsInMiOjczMjcxLCJmIjp0cnVlLCJ1Ijo0NzU1OTI2MjgsImlhdCI6MTc5MzE2MTQwMSwiZXhwIjoyMTA4NzM3NDAxLCJpc3MiOiJwdWItMCIsInN1YiI6ImxpbmstcmVkaXJlY3QifQ.Akr9MB3HI-McvD7uy4ZXHCufSIVcCuj2VR-oTZTqBOU?"
+url: "https://www.dataengineeringweekly.com/p/do-we-still-need-data-models"
 keywords: ["modélisation de données", "agents IA", "ADDLC", "dimensional modeling", "ontologie", "gouvernance des données"]
 theme: "Data"
 tone: "opinion"

@@ -1,7 +1,7 @@
 ---
 title: "PostHog on X: \"The modern data stack had a good run\" / X"
 date: 2026-11-16
-url: "https://substack.com/redirect/89adb543-899e-4c37-b948-703113286fd6?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/89adb543-899e-4c37-b948-703113286fd6"
 authors: ["PostHog"]
 keywords: ["modern data stack", "Fivetran", "dbt Labs", "rebundling", "ELT", "pricing"]
 theme: "Data"

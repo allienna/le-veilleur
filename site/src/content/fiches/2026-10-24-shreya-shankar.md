@@ -1,7 +1,7 @@
 ---
 title: "Shreya Shankar"
 date: 2026-10-24
-url: "https://substack.com/redirect/e846a112-cf87-4b06-89fe-6be714ea9a5c?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/e846a112-cf87-4b06-89fe-6be714ea9a5c"
 authors: ["Shreya Shankar"]
 keywords: ["recherche", "LLM", "traitement de données", "évaluation IA", "académie", "base de données"]
 theme: "Data"

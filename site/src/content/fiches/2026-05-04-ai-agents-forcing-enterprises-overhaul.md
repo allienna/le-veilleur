@@ -1,7 +1,7 @@
 ---
 title: "AI agents are forcing enterprises to overhaul their operations"
 date: 2026-05-04
-url: https://www.ciodive.com/news/ai-enterprises-overhaul-operations/818756/?utm_source=tldrit
+url: https://www.ciodive.com/news/ai-enterprises-overhaul-operations/818756/
 authors: [CIO Dive]
 keywords: [enterprise ai, agents, operations overhaul, cio, transformation]
 theme: Leadership

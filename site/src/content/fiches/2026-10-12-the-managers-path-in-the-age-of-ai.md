@@ -1,7 +1,7 @@
 ---
 title: "The manager’s path in the age of AI"
 date: 2026-10-12
-url: "https://leadershipintech.com/newsletters/2386?sid=3d78f33c-7ca0-4e03-9c70-68e56918a4cd"
+url: "https://leadershipintech.com/newsletters/2386"
 authors: ["Camille Fournier", "Kore Nordmann", "Jonah Ezekiel", "Lexie Tonelli", "Devin Martin", "Mike Fisher"]
 keywords: ["management", "intelligence artificielle", "leadership", "collaboration d'équipe", "feedback", "modernisation du code"]
 theme: "Leadership"

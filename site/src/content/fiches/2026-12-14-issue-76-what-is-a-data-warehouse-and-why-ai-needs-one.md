@@ -1,7 +1,7 @@
 ---
 title: "Issue #76 - What is a Data Warehouse (and why AI needs one)"
 date: 2026-12-14
-url: "https://open.substack.com/pub/thedataecosystem/p/issue-76-what-is-a-data-warehouse?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyOTAwOTczMywiaWF0IjoxNzk3MTgyOTQwLCJleHAiOjE3OTk3NzQ5NDAsImlzcyI6InB1Yi0yNDg1MjQ2Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.bQP321zRiGk1Q8rR0KDsWJgWKQYJuGFAwxQreXx0bqg"
+url: "https://open.substack.com/pub/thedataecosystem/p/issue-76-what-is-a-data-warehouse"
 keywords: ["data warehouse", "IA", "modélisation des données", "couche sémantique", "gouvernance des données", "PME"]
 theme: "Data"
 tone: "opinion"

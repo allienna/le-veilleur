@@ -1,7 +1,7 @@
 ---
 title: "AI evals platforms: A comparative guide for production AI systems"
 date: 2026-03-09
-url: "https://substack.com/redirect/13339b47-7808-4bac-8664-1e7f40e78125?j=eyJ1IjoibDdhcWkifQ.IAGPfPzQmxTjksjIcek6XncOmC78KnDUC_6ZThXjjTE"
+url: "https://substack.com/redirect/13339b47-7808-4bac-8664-1e7f40e78125"
 authors: ["Francesca Lazzeri"]
 keywords: [évaluation IA, LangSmith, Arize AI, observabilité, red-teaming]
 theme: "IA"

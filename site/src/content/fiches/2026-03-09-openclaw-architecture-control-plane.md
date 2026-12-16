@@ -1,7 +1,7 @@
 ---
 title: "OpenClaw Architecture - Part 1: Control Plane, Sessions, and the Event Loop"
 date: 2026-03-09
-url: "https://substack.com/redirect/a18c560e-ac92-42f6-a4b4-fc0dc8e915d1?j=eyJ1IjoibDdhcWkifQ.IAGPfPzQmxTjksjIcek6XncOmC78KnDUC_6ZThXjjTE"
+url: "https://substack.com/redirect/a18c560e-ac92-42f6-a4b4-fc0dc8e915d1"
 authors: ["OpenClaw"]
 keywords: [architecture agent, event-driven, session isolation, control plane, state machine]
 theme: "Tech"

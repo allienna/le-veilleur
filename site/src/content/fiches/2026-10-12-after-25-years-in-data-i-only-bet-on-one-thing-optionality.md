@@ -1,7 +1,7 @@
 ---
 title: "After 25 Years in Data, I Only Bet on One Thing: Optionality"
 date: 2026-10-12
-url: "https://substack.com/redirect/d1872e74-aeca-4354-b32a-cbbe8f4aabac?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/d1872e74-aeca-4354-b32a-cbbe8f4aabac"
 authors: ["Victor"]
 keywords: ["architecture de données", "optionalité", "lakehouse", "Hadoop", "Spark", "vendor lock-in"]
 theme: "Data"

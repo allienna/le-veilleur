@@ -1,7 +1,7 @@
 ---
 title: "Mike Julian (@mikejulian) on X"
 date: 2026-09-09
-url: "https://substack.com/redirect/5e8dbfb2-e8f3-4e72-be9e-5df1aabac9d1?j=eyJ1IjoiM2k5cHByIn0.jwJcWcNFB3-v9tQ21KJ2x6U6-cIPdQq2LfmnXD1TmRY"
+url: "https://substack.com/redirect/5e8dbfb2-e8f3-4e72-be9e-5df1aabac9d1"
 authors: ["Mike Julian"]
 keywords: ["revue de code", "pull requests", "productivité d'équipe", "développement logiciel", "code review"]
 theme: "Tech"

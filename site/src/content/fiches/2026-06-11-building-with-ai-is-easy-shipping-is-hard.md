@@ -1,7 +1,7 @@
 ---
 title: "Building with AI is easy. Shipping is hard"
 date: 2026-06-11
-url: https://substack.com/app-link/post?publication_id=3009345&post_id=201498364&utm_source=substack&utm_medium=email&utm_content=share&utm_campaign=email-share&action=share&triggerShare=true&isFreemail=true&r=7v5lmc&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIwMTQ5ODM2NCwiaWF0IjoxNzgxMTI3MDY2LCJleHAiOjE3ODM3MTkwNjYsImlzcyI6InB1Yi0zMDA5MzQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.mznwf1Lk2LEpu3w792nhPxnIQ3McEnAP5MTxDzAdI8Y
+url: https://substack.com/app-link/post?publication_id=3009345&post_id=201498364
 authors: [diamantai, Nir Diamant]
 keywords: [production, prototype, AI development, methodology, course]
 theme: IA

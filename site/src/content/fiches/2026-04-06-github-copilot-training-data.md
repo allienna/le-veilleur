@@ -1,7 +1,7 @@
 ---
 title: "GitHub Will Use Copilot Interaction Data from Free, Pro, and Pro+ Users to Train AI Models"
 date: 2026-04-06
-url: https://www.infoq.com/news/2026/04/github-copilot-training-data/?utm_source=tldrdata
+url: https://www.infoq.com/news/2026/04/github-copilot-training-data/
 authors: [InfoQ]
 keywords: [GitHub, Copilot, training data, privacy, AI ethics, Microsoft]
 theme: IA

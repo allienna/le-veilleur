@@ -1,7 +1,7 @@
 ---
 title: "The WELL - Wikipedia"
 date: 2026-11-14
-url: "https://substack.com/redirect/0d8ba2cb-de8c-4c2f-8568-3d2d2f4582d7?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/0d8ba2cb-de8c-4c2f-8568-3d2d2f4582d7"
 keywords: ["communauté virtuelle", "forums en ligne", "contre-culture numérique", "BBS", "The WELL", "histoire d'Internet"]
 theme: "Tech"
 tone: "research"

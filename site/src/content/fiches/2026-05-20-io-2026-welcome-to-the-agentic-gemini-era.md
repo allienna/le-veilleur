@@ -1,7 +1,7 @@
 ---
 title: "I/O 2026: Welcome to the agentic Gemini era"
 date: 2026-05-20
-url: https://blog.google/innovation-and-ai/sundar-pichai-io-2026?utm_source=tldrit
+url: https://blog.google/innovation-and-ai/sundar-pichai-io-2026
 authors: [Sundar Pichai, blog.google]
 keywords: [Google, Gemini, agentic, I/O, plateforme]
 theme: IA

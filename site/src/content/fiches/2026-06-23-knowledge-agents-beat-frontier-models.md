@@ -1,7 +1,7 @@
 ---
 title: "Knowledge Agents: Beat Frontier Models with Better Structure"
 date: 2026-06-23
-url: https://weightythoughts.com/p/knowledge-agents-beat-frontier-models?utm_source=tldrai
+url: https://weightythoughts.com/p/knowledge-agents-beat-frontier-models
 authors: [James Wang, Weighty Thoughts]
 keywords: [knowledge agents, RAG, BM25, contexte, Claude Code, modèles spécialisés]
 theme: IA

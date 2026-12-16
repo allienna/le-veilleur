@@ -1,7 +1,7 @@
 ---
 title: "How Open Is Open? Iceberg, Catalogs, and User Choice"
 date: 2026-11-12
-url: "https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cuZGF0YWVuZ2luZWVyaW5nd2Vla2x5LmNvbS9wL2hvdy1vcGVuLWlzLW9wZW4taWNlYmVyZy1jYXRhbG9ncz91dG1fY2FtcGFpZ249ZW1haWwtaGFsZi1wb3N0JnI9N3Y1bG1jJnRva2VuPWV5SjFjMlZ5WDJsa0lqbzBOelUxT1RJMk1qZ3NJbkJ2YzNSZmFXUWlPakl5TkRVeE1qZ3pNU3dpYVdGMElqb3hOemswTkRNd01qWXlMQ0psZUhBaU9qRTNPVGN3TWpJeU5qSXNJbWx6Y3lJNkluQjFZaTAzTXpJM01TSXNJbk4xWWlJNkluQnZjM1F0Y21WaFkzUnBiMjRpZlEuQl9kbEZlZzJiUmF2ZnlfQ1I0ZWVNNEp6a2gtZmphODlGUTVpNnlVampEQSIsInAiOjIyNDUxMjgzMSwicyI6NzMyNzEsImYiOnRydWUsInUiOjQ3NTU5MjYyOCwiaWF0IjoxNzk0NDMwMjYyLCJleHAiOjIxMTAwMDYyNjIsImlzcyI6InB1Yi0wIiwic3ViIjoibGluay1yZWRpcmVjdCJ9.P7zmYF2EAOHD-sDsLnDHeDjZPzEmuKQB2yuh-2jfW8Y?"
+url: "https://www.dataengineeringweekly.com/p/how-open-is-open-iceberg-catalogs"
 keywords: ["Apache Iceberg", "catalogue REST", "interopérabilité", "open source", "vendor lock-in", "data engineering"]
 theme: "Data"
 tone: "opinion"

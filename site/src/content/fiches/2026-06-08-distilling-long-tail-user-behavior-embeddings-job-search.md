@@ -1,7 +1,7 @@
 ---
 title: "Distilling Long-Tail User Behavior into Scalable Embeddings for Job Search"
 date: 2026-06-08
-url: https://substack.com/redirect/1e63959d-c323-4d37-aeac-57436d7161fe?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/1e63959d-c323-4d37-aeac-57436d7161fe
 authors: [Marsan Ma, Nikhil Lopes, Raj Amrit, Hong Lu, Dipankar Biswas, Trent Kyono]
 keywords: [embeddings, recommandation, modeles de sequence, distillation, feature store]
 theme: IA

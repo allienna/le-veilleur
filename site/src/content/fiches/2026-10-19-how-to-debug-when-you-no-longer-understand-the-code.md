@@ -1,7 +1,7 @@
 ---
 title: "How to debug when you no longer understand the code"
 date: 2026-10-19
-url: "https://programmingdigest.net/newsletters/2388?sid=8e384055-4ef6-4411-8656-1644e3ae163f"
+url: "https://programmingdigest.net/newsletters/2388"
 authors: ["Cindy Sridharan", "Daniel Lemire", "Alex Fedoseev", "Miranda Heath", "Haki Benita"]
 keywords: ["débogage", "agents IA", "architecture logicielle", "performance matérielle", "bases de données", "enquête développeurs"]
 theme: "IA"

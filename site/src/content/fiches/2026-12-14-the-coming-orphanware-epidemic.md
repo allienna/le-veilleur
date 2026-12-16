@@ -1,7 +1,7 @@
 ---
 title: "The Coming Orphanware Epidemic"
 date: 2026-12-14
-url: "https://open.substack.com/pub/joereis/p/the-coming-orphanware-epidemic?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyOTA4MDQ5NiwiaWF0IjoxNzk3MTgyOTQwLCJleHAiOjE3OTk3NzQ5NDAsImlzcyI6InB1Yi00NzIxNCIsInN1YiI6InBvc3QtcmVhY3Rpb24ifQ.is8jJyYxGtl0On3esahTf-utvg93abLghXrnUkjauL0"
+url: "https://open.substack.com/pub/joereis/p/the-coming-orphanware-epidemic"
 authors: ["Joe Reis"]
 keywords: ["orphanware", "logiciel jetable", "dette technique", "gouvernance", "agents de code IA", "maintenance"]
 theme: "Software"

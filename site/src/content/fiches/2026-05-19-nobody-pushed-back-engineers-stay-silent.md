@@ -1,7 +1,7 @@
 ---
 title: "Nobody Pushed Back: Why Engineers Stay Silent Until It's Too Late"
 date: 2026-05-19
-url: https://howtocenterdiv.com/beyond-the-div/nobody-pushed-back?utm_source=tldrdev
+url: https://howtocenterdiv.com/beyond-the-div/nobody-pushed-back
 authors: [howtocenterdiv]
 keywords: [pushback, alignment, dissent, architectural disasters, leadership]
 theme: Leadership

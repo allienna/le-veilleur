@@ -1,7 +1,7 @@
 ---
 title: "The Self-Organizing Data Stack"
 date: 2026-10-15
-url: "https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cuZGF0YWVuZ2luZWVyaW5nd2Vla2x5LmNvbS9wL3RoZS1zZWxmLW9yZ2FuaXppbmctZGF0YS1zdGFjaz91dG1fY2FtcGFpZ249ZW1haWwtaGFsZi1wb3N0JnI9N3Y1bG1jJnRva2VuPWV5SjFjMlZ5WDJsa0lqbzBOelUxT1RJMk1qZ3NJbkJ2YzNSZmFXUWlPakl5TURNME1qZzROQ3dpYVdGMElqb3hOemt4T1RjME5UVXdMQ0psZUhBaU9qRTNPVFExTmpZMU5UQXNJbWx6Y3lJNkluQjFZaTAzTXpJM01TSXNJbk4xWWlJNkluQnZjM1F0Y21WaFkzUnBiMjRpZlEuOFBydF8xMDhoYUdtNDBKY1llVHZIVGpPdDNBbEJrSmg5c3o4VTR4MVdndyIsInAiOjIyMDM0Mjg4NCwicyI6NzMyNzEsImYiOnRydWUsInUiOjQ3NTU5MjYyOCwiaWF0IjoxNzkxOTc0NTUwLCJleHAiOjIxMDc1NTA1NTAsImlzcyI6InB1Yi0wIiwic3ViIjoibGluay1yZWRpcmVjdCJ9.Zt_9_eKbviScrcN6zyAn6xRzEpPBvfHHkR2zmORmMAM?"
+url: "https://www.dataengineeringweekly.com/p/the-self-organizing-data-stack"
 keywords: ["orchestration de données", "data stack", "agents IA", "semantic layer", "automatisation des pipelines", "gouvernance des données"]
 theme: "Data"
 tone: "opinion"

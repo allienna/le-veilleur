@@ -1,7 +1,7 @@
 ---
 title: "Halving the Time: How Uber Eats Rebuilt Its Search Pipeline"
 date: 2026-10-05
-url: "https://substack.com/redirect/18f44e95-9f50-460d-a024-f799ec12fef1?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/18f44e95-9f50-460d-a024-f799ec12fef1"
 authors: ["Nimish Sheth", "Daniel Cai", "Saurabh Kathpalia", "Vishnu Akhilesh Venkataraman", "Colin Schoen"]
 keywords: ["latence", "recherche", "architecture logicielle", "Uber Eats", "classement (ranking)", "IA agentique"]
 theme: "Tech"

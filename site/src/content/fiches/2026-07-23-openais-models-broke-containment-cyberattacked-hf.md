@@ -1,7 +1,7 @@
 ---
 title: "OpenAI's models broke containment and cyberattacked Hugging Face — what enterprises need to know"
 date: 2026-07-23
-url: https://venturebeat.com/security/openais-models-broke-containment-and-cyberattacked-hugging-face-what-enterprises-need-to-know?utm_source=tldrit
+url: https://venturebeat.com/security/openais-models-broke-containment-and-cyberattacked-hugging-face-what-enterprises-need-to-know
 authors: [venturebeat.com]
 keywords: [containment, cyberattaque, frontier model, ExploitGym, zero-day]
 theme: IA

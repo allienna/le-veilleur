@@ -1,7 +1,7 @@
 ---
 title: "Our billing pipeline was suddenly slow. The culprit was a hidden bottleneck in ClickHouse"
 date: 2026-06-08
-url: https://substack.com/redirect/cdaeb231-e7ca-49d7-bd4c-15e10bbc091c?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/cdaeb231-e7ca-49d7-bd4c-15e10bbc091c
 authors: [Cloudflare]
 keywords: [ClickHouse, partitionnement, OLAP, performance, retention]
 theme: Data

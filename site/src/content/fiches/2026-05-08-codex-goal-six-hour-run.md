@@ -1,7 +1,7 @@
 ---
 title: "/goal: The Six-Hour Codex Run That Survived a Five-Hour Pause"
 date: 2026-05-08
-url: https://tectontide.com/en/blog/codex-goal-six-hour-run/?utm_source=tldrai
+url: https://tectontide.com/en/blog/codex-goal-six-hour-run/
 authors: [tectontide.com]
 keywords: [Codex, agents, persistence, autonomy, /goal]
 theme: IA

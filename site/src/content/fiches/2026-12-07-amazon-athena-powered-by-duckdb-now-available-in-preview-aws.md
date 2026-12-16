@@ -1,7 +1,7 @@
 ---
 title: "Amazon Athena powered by DuckDB, now available in preview - AWS"
 date: 2026-12-07
-url: "https://substack.com/redirect/36673027-5e4e-48f6-9c4a-d2d02537a7e2?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q"
+url: "https://substack.com/redirect/36673027-5e4e-48f6-9c4a-d2d02537a7e2"
 keywords: ["Athena", "DuckDB", "requêtes analytiques", "Apache Iceberg", "Apache Arrow", "AWS"]
 theme: "Data"
 tone: "news"

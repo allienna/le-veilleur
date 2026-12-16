@@ -1,7 +1,7 @@
 ---
 title: "Data Engineering Digest, October 2026"
 date: 2026-11-30
-url: "https://open.substack.com/pub/dataengineeringcommunity/p/data-engineering-digest-october-2026?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyMjg4MTI0MCwiaWF0IjoxNzk1OTc2NTEwLCJleHAiOjE3OTg1Njg1MTAsImlzcyI6InB1Yi0xNTY3MTA4Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.KIrF-fZ5uLjKWk7dE-Y3FMwK8lw7jd8AWPxlJDHCD7E"
+url: "https://open.substack.com/pub/dataengineeringcommunity/p/data-engineering-digest-october-2026"
 keywords: ["couche sémantique", "qualité des données", "DuckDB", "Polars", "sécurité des données", "benchmarks"]
 theme: "Data"
 tone: "news"

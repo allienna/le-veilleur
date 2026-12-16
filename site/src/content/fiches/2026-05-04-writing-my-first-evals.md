@@ -1,7 +1,7 @@
 ---
 title: "Writing my first evals"
 date: 2026-05-04
-url: https://workos.com/blog/writing-my-first-evals?utm_source=tldrai&utm_medium=newsletter&utm_campaign=q22026
+url: https://workos.com/blog/writing-my-first-evals
 authors: [Nick Nisi, WorkOS]
 keywords: [evals, claude agent sdk, fixtures, ai testing, workos]
 theme: IA

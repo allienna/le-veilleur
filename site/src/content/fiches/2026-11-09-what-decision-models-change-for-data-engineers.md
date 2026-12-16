@@ -1,7 +1,7 @@
 ---
 title: "What Decision Models Change for Data Engineers"
 date: 2026-11-09
-url: "https://open.substack.com/pub/thepipeandtheline/p/what-decision-models-change-for-data-engineers?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIyMjM3MjAzMSwiaWF0IjoxNzk0MTYzMTYxLCJleHAiOjE3OTY3NTUxNjEsImlzcyI6InB1Yi0xMTk2MjI5Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.hvQPK63z8cP2NZ-MAveMazt14MWVdJoSlemlEl26chQ"
+url: "https://open.substack.com/pub/thepipeandtheline/p/what-decision-models-change-for-data-engineers"
 authors: ["Alejandro Aboy"]
 keywords: ["decision models", "OpenAI Decisions API", "data engineering", "LLM", "classification multimodale", "pipeline de données"]
 theme: "IA"

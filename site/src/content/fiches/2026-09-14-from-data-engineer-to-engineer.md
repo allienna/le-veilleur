@@ -1,7 +1,7 @@
 ---
 title: "From Data Engineer To ?? Engineer"
 date: 2026-09-14
-url: "https://open.substack.com/pub/juhache/p/from-data-engineer-to-engineer?utm_source=multiple-personal-recommendations-email&utm_medium=email&token=eyJ1c2VyX2lkIjo0NzU1OTI2MjgsInBvc3RfaWQiOjIwNzc1Njk3NSwiaWF0IjoxNzg5MzMxNTU4LCJleHAiOjE3OTE5MjM1NTgsImlzcyI6InB1Yi0xMjExOTgxIiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.UHqaYEUXf2tI94mGoUK0NVycdcwXBaqsIc1g2Ff9DNc"
+url: "https://open.substack.com/pub/juhache/p/from-data-engineer-to-engineer"
 authors: ["Ju (Julian)"]
 keywords: ["data engineering", "agents IA", "DevOps", "DuckDB", "vibe coding", "data warehouse"]
 theme: "Data"

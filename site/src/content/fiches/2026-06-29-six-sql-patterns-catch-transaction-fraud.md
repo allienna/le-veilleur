@@ -1,7 +1,7 @@
 ---
 title: "Six SQL patterns I use to catch transaction fraud"
 date: 2026-06-29
-url: https://substack.com/redirect/61c86253-1c08-4df6-bce5-11f0dbdcc577?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/61c86253-1c08-4df6-bce5-11f0dbdcc577
 authors: [Anonyme - program-integrity team]
 keywords: [SQL, détection de fraude, window functions, data engineering, anti-hype]
 theme: Data

@@ -1,7 +1,7 @@
 ---
 title: "Palana (Part 2): Architecting isolation, identity, and auditability for AI agents"
 date: 2026-06-29
-url: https://substack.com/redirect/cd43f8b4-f65b-4e63-9367-38372ac985ae?j=eyJ1IjoiN3Y1bG1jIn0.HlvPOGYPdVknSYzEK1JIj6IFkAFn8zuyjtfU9Mbft9Q
+url: https://substack.com/redirect/cd43f8b4-f65b-4e63-9367-38372ac985ae
 authors: [Grab Engineering]
 keywords: [Kubernetes, Vault, network policy, identité, audit, agents IA]
 theme: IA

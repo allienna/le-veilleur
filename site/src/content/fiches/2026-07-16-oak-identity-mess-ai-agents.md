@@ -1,7 +1,7 @@
 ---
 title: "Backed by $60M in funding, Oak steps out of stealth to fix the identity mess that AI agents are making worse"
 date: 2026-07-16
-url: https://techcrunch.com/2026/07/15/backed-by-60m-in-funding-oak-steps-out-of-stealth-to-fix-the-identity-mess-that-ai-agents-are-making-worse/?utm_source=tldrit
+url: https://techcrunch.com/2026/07/15/backed-by-60m-in-funding-oak-steps-out-of-stealth-to-fix-the-identity-mess-that-ai-agents-are-making-worse/
 authors: [techcrunch]
 keywords: [identité, IAM, agents IA, sécurité, Oak, contrôle d'accès]
 theme: IA
