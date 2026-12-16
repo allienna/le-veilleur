@@ -19,6 +19,10 @@ check:
 test:
     cd minion && uv run pytest
 
+# Strip subscriber identifiers from already-published articles and fiches (idempotent).
+clean-urls:
+    uv --project minion run python scripts/clean_published_urls.py
+
 # Run the gated tests that hit real Claude / Imagen / GitHub (needs the secrets).
 test-integration:
     cd minion && uv run pytest -m integration
