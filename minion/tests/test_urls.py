@@ -70,7 +70,7 @@ def test_unwraps_substack_redirect_and_cleans_its_target() -> None:
         "https://a.io/x?r=1&e=2&j=3&sid=4&token=page-2&action=view",
         # Encoding is preserved exactly: the URL is an identity key.
         "https://a.io/x?q=a+b%20c&empty=&flag#frag?utm_source=x",
-        # Signed or opaque wrappers: editing them would break the link.
+        # Click-tracking wrappers are left alone; `/links/` ones do carry a subscriber id.
         "https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fa.io%2Fx%3Futm_source=tldr/1/id/sig=1",
         f"https://leadershipintech.com/links/1/{UUID}/email",
         # Malformed input is returned as is, never raised on.
