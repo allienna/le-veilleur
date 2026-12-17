@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from minion.config import PARIS_TZ
+from minion.config import NOTEBOOK_MAX_SOURCES, PARIS_TZ
 from minion.generate.models import (
     ArticleFrontmatter,
     AssembledContext,
@@ -316,6 +316,32 @@ def test_podcast_citations_follow_the_article_ones() -> None:
     assert "aussi dans l&#x27;article" in body
 
 
+def test_podcast_citation_of_a_syndicated_copy_is_the_article_source() -> None:
+    copies = ["https://t.io/dev/1", "https://t.io/ai/2", "https://t.io/data/3"]
+    sources = SourceSet(
+        sources=[
+            ScrapedSource(url=u, outcome=SourceOutcome.ok, title="Same Post", markdown="m")
+            for u in copies
+        ]
+    )
+    context = AssembledContext(
+        sources=[ContextSource(url=copies[1], title="Same Post", markdown="m", theme_hint="Data")]
+    )
+    article = _ARTICLE.model_copy(update={"body": f"Texte [[1]({copies[1]})]"})
+    _, body = build_message(
+        _run(RunStatus.success, steps=[_github_success()]),
+        {
+            "article": article,
+            "sources": sources,
+            "context": context,
+            "podcast": _podcast([copies[0], copies[2]]),
+        },
+    )
+    assert "Citées dans le podcast (1)" in body
+    assert "aussi dans l&#x27;article" in body
+    assert "Pour un notebook Gemini (1 lien" in body
+
+
 def test_no_podcast_group_without_citations() -> None:
     sources = SourceSet(
         sources=[ScrapedSource(url="https://a.io/1", outcome=SourceOutcome.ok, title="A")]
@@ -352,6 +378,34 @@ def test_copy_block_lists_unwrapped_unique_links_without_excluded_ones() -> None
     assert "https://pola.rs/posts/polars-2<br>https://p.io/2</div>" in block
     assert "tracking.tldrnewsletter.com" not in block
     assert "pay.io" not in block
+
+
+def test_copy_block_is_capped_and_keeps_cited_links_first() -> None:
+    total = NOTEBOOK_MAX_SOURCES + 5
+    urls = [f"https://s{i}.io/a" for i in range(total)]
+    sources = SourceSet(
+        sources=[
+            ScrapedSource(url=u, outcome=SourceOutcome.ok, title=u, markdown="m") for u in urls
+        ]
+    )
+    context = AssembledContext(
+        sources=[ContextSource(url=u, title=u, markdown="m", theme_hint="Data") for u in urls]
+    )
+    article = _ARTICLE.model_copy(update={"body": f"Texte [[1]({urls[-1]})]"})
+    _, body = build_message(
+        _run(RunStatus.success, steps=[_github_success()]),
+        {
+            "article": article,
+            "sources": sources,
+            "context": context,
+            "podcast": _podcast([urls[-2]]),
+        },
+    )
+    start = body.index(f"Pour un notebook Gemini ({NOTEBOOK_MAX_SOURCES} liens sur {total},")
+    block = body[start : body.index("Épisode du jour")]
+    assert block.count("https://") == NOTEBOOK_MAX_SOURCES
+    assert f"{urls[-1]}<br>{urls[-2]}<br>{urls[0]}<br>" in block
+    assert urls[-3] not in block
 
 
 def test_no_sources_section_without_a_source_set() -> None:

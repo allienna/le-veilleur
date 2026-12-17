@@ -14,6 +14,7 @@ from minion import config
 from minion.generate.classify import classify
 from minion.generate.models import AssembledContext, ContextSource
 from minion.generate.validate import estimate_tokens
+from minion.ingest.dedupe import dedupe_by_title
 from minion.ingest.models import SourceSet
 from minion.logging import BoundLogger
 
@@ -50,13 +51,7 @@ def assemble_context(
     ordered = sorted(source_set.ok_sources, key=lambda s: -(weights or {}).get(s.url, 1.0))
 
     candidates: list[ContextSource] = []
-    seen_titles: set[str] = set()
-    for source in ordered:
-        title_key = (source.title or "").strip().lower()
-        if title_key and title_key in seen_titles:
-            continue
-        if title_key:
-            seen_titles.add(title_key)
+    for source in dedupe_by_title(ordered):
         title = source.title or ""
         markdown = source.markdown or ""
         candidates.append(

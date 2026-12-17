@@ -15,9 +15,15 @@ from collections.abc import Mapping
 from urllib.parse import quote, unquote, urlparse
 
 from minion import secrets
-from minion.config import ARTICLE_URL_TEMPLATE, CLOUD_RUN_JOB_NAME, CLOUD_RUN_REGION
+from minion.config import (
+    ARTICLE_URL_TEMPLATE,
+    CLOUD_RUN_JOB_NAME,
+    CLOUD_RUN_REGION,
+    NOTEBOOK_MAX_SOURCES,
+)
 from minion.fiches.extract import extract_cited_sources
-from minion.generate.models import AssembledContext, GeneratedArticle
+from minion.generate.models import AssembledContext, ContextSource, GeneratedArticle
+from minion.ingest.dedupe import title_key
 from minion.ingest.models import SourceOutcome, SourceSet
 from minion.models import Run, RunStatus, StepName
 from minion.podcast.models import PodcastArtifact
@@ -126,19 +132,24 @@ def _source_group_html(heading: str, items: list[str]) -> str:
 
 
 def _copy_block_html(urls: list[str]) -> str:
-    """Every readable link, one real destination per line, to paste into a Gemini notebook.
+    """Readable links, one real destination per line, to paste into a Gemini notebook.
 
     An email can't run JavaScript, so a true copy-to-clipboard button is impossible here: this
     is a plain monospace block, easy to select whole. Tracking wrappers are unwrapped so the
-    notebook fetches the article, not a redirector.
+    notebook fetches the article, not a redirector. Capped at `NOTEBOOK_MAX_SOURCES`, so `urls`
+    must come most important first.
     """
-    targets = list(dict.fromkeys(_target_url(u) for u in urls))
-    if not targets:
+    unique = list(dict.fromkeys(_target_url(u) for u in urls))
+    if not unique:
         return ""
+    targets = unique[:NOTEBOOK_MAX_SOURCES]
+    count = f"{len(targets)} liens"
+    if len(unique) > len(targets):
+        count += f" sur {len(unique)}, les sources citées d'abord"
     lines = "<br>".join(html.escape(t) for t in targets)
     return f"""
         <div style="font-size:13px;font-weight:700;color:{_NAVY};margin:18px 0 6px;">
-          Pour un notebook Gemini ({len(targets)} liens)
+          Pour un notebook Gemini ({count})
         </div>
         <div style="font-size:12px;color:#64748b;margin-bottom:6px;">
           Sélectionner tout le bloc, copier, puis coller comme sources « sites Web » du notebook.
@@ -148,13 +159,25 @@ def _copy_block_html(urls: list[str]) -> str:
                     font-size:11px;line-height:1.5;color:#1e293b;word-break:break-all;">{lines}</div>"""
 
 
-def _podcast_cited(data: Mapping[str, object], source_set: SourceSet) -> list[tuple[str, str]]:
-    """`(url, title)` of each source the podcast script said it discussed."""
+def _podcast_cited(
+    data: Mapping[str, object], source_set: SourceSet, read: list[ContextSource]
+) -> list[tuple[str, str]]:
+    """`(url, title)` of each source the podcast script said it discussed.
+
+    `assemble` and `podcast` dedupe the same syndicated article from differently ordered lists,
+    so each may have kept another of its tracking URLs: prefer the one in `read`, so the article
+    is recognised as the same source everywhere in the email.
+    """
     episode = data.get("podcast")
     if not isinstance(episode, PodcastArtifact) or not episode.available:
         return []
     titles = {s.url: s.title or "" for s in source_set.sources}
-    return [(url, titles.get(url, "")) for url in episode.cited_urls]
+    read_urls = {title_key(s.title): s.url for s in read if title_key(s.title)}
+    cited: dict[str, str] = {}
+    for url in episode.cited_urls:
+        title = titles.get(url, "")
+        cited.setdefault(read_urls.get(title_key(title), url), title)
+    return list(cited.items())
 
 
 def _sources_section_html(data: Mapping[str, object], article: GeneratedArticle | None) -> str:
@@ -168,7 +191,7 @@ def _sources_section_html(data: Mapping[str, object], article: GeneratedArticle 
     cited = extract_cited_sources(article.body, read) if article is not None else []
     cited_urls = {s.url for s in cited}
     read_urls = {s.url for s in read}
-    podcast_cited = _podcast_cited(data, source_set)
+    podcast_cited = _podcast_cited(data, source_set, read)
 
     excluded = sorted(
         (

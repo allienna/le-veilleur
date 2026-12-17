@@ -20,6 +20,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from minion import config
+from minion.ingest.dedupe import dedupe_by_title
 from minion.ingest.models import ScrapedSource, SourceSet
 from minion.models import StepName
 from minion.podcast.models import PodcastArtifact
@@ -92,7 +93,8 @@ class PodcastStep:
         if not ok_sources:
             ctx.log.info("no OK sources; skipping podcast episode")
             return StepResult()
-        script_sources = ok_sources[: config.PODCAST_MAX_SOURCES]
+        # Deduped before the cap, so a syndicated article takes one of the slots, not several.
+        script_sources = dedupe_by_title(ok_sources)[: config.PODCAST_MAX_SOURCES]
 
         try:
             turns = self.script_writer.write_script(script_sources, target_words=_target_words())

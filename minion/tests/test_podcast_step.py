@@ -128,6 +128,26 @@ def test_cited_urls_follow_first_mention_and_drop_bad_ids(
     assert b"a.example" not in committed  # citations never reach the site content
 
 
+def test_syndicated_article_reaches_the_script_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(config.PODCAST_ENABLED_ENV_VAR, raising=False)
+    writer = FakeScriptWriter(outcomes=[_turns()])
+    synth = FakeAudioSynthesizer(outcomes=[_result()])
+    storage = FakeAudioStorage(outcomes=[f"https://storage.googleapis.com/bucket/{DATE}.mp3"])
+    sources = SourceSet(
+        sources=[
+            ScrapedSource(url="https://t.io/dev/1", outcome=SourceOutcome.ok, title="Same Post"),
+            ScrapedSource(url="https://t.io/ai/2", outcome=SourceOutcome.ok, title=" same post "),
+            ScrapedSource(url="https://t.io/3", outcome=SourceOutcome.ok),
+            ScrapedSource(url="https://t.io/4", outcome=SourceOutcome.ok),
+        ]
+    )
+    _step(writer, synth, storage, FakeContentRepository()).run(_ctx(sources=sources))
+
+    given, _ = writer.calls[0]
+    # One copy of the syndicated post; untitled sources can't be compared, so both stay.
+    assert [s.url for s in given] == ["https://t.io/dev/1", "https://t.io/3", "https://t.io/4"]
+
+
 def test_disabled_via_env_var_skips_entirely(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(config.PODCAST_ENABLED_ENV_VAR, "false")
     writer = FakeScriptWriter(outcomes=[_turns()])

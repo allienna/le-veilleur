@@ -478,6 +478,11 @@ ARTICLE_URL_TEMPLATE: str = f"{SITE_BASE_URL}/articles/{{date}}/"
 # Fixed, not a secret: this is a solo personal project, and the address isn't sensitive.
 NOTIFY_TO_ADDRESS: str = "aurelien.allienne@gmail.com"
 
+# Gemini Notebook's free-plan cap on sources per notebook: the email's copyable link block stops
+# there, so one paste fits an empty notebook.
+# https://support.google.com/gemininotebook/answer/16215270
+NOTEBOOK_MAX_SOURCES: int = 50
+
 # Where the Job runs (infra/job.tf) — used only to build a Cloud Logging console URL, no API call.
 CLOUD_RUN_REGION: str = "europe-west1"
 CLOUD_RUN_JOB_NAME: str = "minion"
