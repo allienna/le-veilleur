@@ -30,6 +30,7 @@ from minion.podcast.ports import (
     AudioSynthesizer,
     AudioUploadError,
     PodcastGenerationError,
+    PodcastScriptParseError,
     ScriptTurn,
     ScriptWriter,
 )
@@ -81,6 +82,23 @@ class PodcastStep:
                 self.sleep(config.GITHUB_BACKOFF_BASE.total_seconds() * (2**attempt))
         raise AssertionError("unreachable")  # pragma: no cover
 
+    def _write_script(
+        self, ctx: StepContext, script_sources: list[ScrapedSource]
+    ) -> list[ScriptTurn]:
+        """Ask for the script, asking again (up to `PODCAST_SCRIPT_PARSE_RETRIES` times) only when
+        the reply could not be parsed; any other `PodcastGenerationError` propagates at once."""
+        for attempt in range(config.PODCAST_SCRIPT_PARSE_RETRIES + 1):
+            try:
+                return self.script_writer.write_script(script_sources, target_words=_target_words())
+            except PodcastScriptParseError as exc:
+                if attempt >= config.PODCAST_SCRIPT_PARSE_RETRIES:
+                    raise
+                ctx.log.warning(
+                    "podcast script unparseable; retrying",
+                    extra={"attempt": attempt + 1, "error": str(exc)[:300]},
+                )
+        raise AssertionError("unreachable")  # pragma: no cover
+
     def run(self, ctx: StepContext) -> StepResult:
         if not _podcast_enabled():
             ctx.log.info("podcast disabled via env var")
@@ -97,7 +115,7 @@ class PodcastStep:
         script_sources = dedupe_by_title(ok_sources)[: config.PODCAST_MAX_SOURCES]
 
         try:
-            turns = self.script_writer.write_script(script_sources, target_words=_target_words())
+            turns = self._write_script(ctx, script_sources)
         except PodcastGenerationError as exc:
             ctx.log.warning("podcast script generation failed", extra={"error": str(exc)[:300]})
             return StepResult(warning=config.PODCAST_UNAVAILABLE_WARNING)

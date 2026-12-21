@@ -8,7 +8,7 @@ import os
 import pytest
 
 from minion.ingest.models import ScrapedSource, SourceOutcome
-from minion.podcast.ports import PodcastGenerationError, ScriptTurn
+from minion.podcast.ports import PodcastGenerationError, PodcastScriptParseError, ScriptTurn
 from minion.podcast.script import (  # pyright: ignore[reportPrivateUsage]
     _parse_turns,
     _write_sources,
@@ -32,6 +32,15 @@ def test_turn_sources_are_parsed() -> None:
 def test_garbled_sources_degrade_to_no_citation(raw: str) -> None:
     turns = _parse_turns(f'[{{"speaker": "A", "text": "x", "sources": {raw}}}]')
     assert turns[0].sources == ()
+
+
+@pytest.mark.parametrize(
+    "text",
+    ['[{"speaker": "A", "text", "x"}]', "[]", '["x"]', '[{"speaker": "C", "text": "x"}]'],
+)
+def test_unparseable_replies_are_retryable(text: str) -> None:
+    with pytest.raises(PodcastScriptParseError):
+        _parse_turns(text)
 
 
 def test_malformed_turn_still_raises() -> None:

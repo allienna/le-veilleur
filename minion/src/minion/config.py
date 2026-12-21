@@ -533,7 +533,11 @@ PODCAST_TARGET_DURATION: timedelta = timedelta(minutes=20)
 PODCAST_WORDS_PER_MINUTE: int = 150
 
 PODCAST_SCRIPT_TIMEOUT: timedelta = timedelta(minutes=9)  # one `claude -p` call
-PODCAST_SCRIPT_TRANSPORT_RETRIES: int = 1
+# Extra `claude -p` attempts when the script comes back unparseable (e.g. invalid JSON:
+# 2026-11-20, 11-27 and 12-17 lost their episode to a single bad reply). Timeouts and non-zero
+# exits are not retried: a timeout already spent PODCAST_SCRIPT_TIMEOUT, and a second one would
+# push a ~10-minute run toward the Job's 30-minute hard cap (infra/job.tf).
+PODCAST_SCRIPT_PARSE_RETRIES: int = 1
 PODCAST_TTS_TIMEOUT: timedelta = timedelta(seconds=30)  # per line, Cloud TTS is synchronous
 
 # Unlike `/generate` (config.MAX_GENERATE_INPUT_TOKENS, ~500k tokens, because the article must

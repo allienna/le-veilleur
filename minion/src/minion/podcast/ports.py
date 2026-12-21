@@ -2,8 +2,8 @@
 
 Mirrors `publish/ports.py`: the podcast step depends on these Protocols, `script.py` / `tts.py`
 / `gcs.py` implement them over the real APIs, and `fakes.py` provides hermetic doubles. Each of
-the three calls (script, synthesis, upload) is a single best-effort attempt per run — a failure
-here must never cost the day's article.
+the three calls (script, synthesis, upload) is best-effort — the step asks for the script once more
+only when the reply is unparseable — and a failure here must never cost the day's article.
 """
 
 from __future__ import annotations
@@ -18,6 +18,11 @@ class PodcastGenerationError(RuntimeError):
     """The two-speaker script could not be written — subprocess/transport failure, a malformed
     or empty response, or the retry budget exhausted. Caught by the `podcast` step; never a hard
     run failure on its own — a missing episode must not cost the day's article."""
+
+
+class PodcastScriptParseError(PodcastGenerationError):
+    """The model answered, but not with a usable script (invalid JSON, wrong shape). Unlike a
+    timeout or a failed subprocess, this is a sampling accident worth one more attempt."""
 
 
 class AudioSynthesisError(RuntimeError):

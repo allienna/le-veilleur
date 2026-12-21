@@ -19,6 +19,7 @@ from minion.podcast.ports import (
     AudioSynthesisError,
     AudioUploadError,
     PodcastGenerationError,
+    PodcastScriptParseError,
     ScriptTurn,
 )
 from minion.publish.fakes import FakeContentRepository
@@ -146,6 +147,41 @@ def test_syndicated_article_reaches_the_script_once(monkeypatch: pytest.MonkeyPa
     given, _ = writer.calls[0]
     # One copy of the syndicated post; untitled sources can't be compared, so both stay.
     assert [s.url for s in given] == ["https://t.io/dev/1", "https://t.io/3", "https://t.io/4"]
+
+
+def test_unparseable_script_is_asked_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(config.PODCAST_ENABLED_ENV_VAR, raising=False)
+    writer = FakeScriptWriter(outcomes=[PodcastScriptParseError("bad JSON"), _turns()])
+    synth = FakeAudioSynthesizer(outcomes=[_result()])
+    storage = FakeAudioStorage(outcomes=[f"https://storage.googleapis.com/bucket/{DATE}.mp3"])
+    result = _step(writer, synth, storage, FakeContentRepository()).run(_ctx(sources=_sources()))
+
+    assert len(writer.calls) == 2
+    assert result.warning is None
+    assert isinstance(result.payload["podcast"], PodcastArtifact)
+
+
+def test_retries_stop_after_the_budget(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(config.PODCAST_ENABLED_ENV_VAR, raising=False)
+    writer = FakeScriptWriter(outcomes=[PodcastScriptParseError("bad JSON")])
+    synth = FakeAudioSynthesizer(outcomes=[_result()])
+    storage = FakeAudioStorage(outcomes=["https://x"])
+    result = _step(writer, synth, storage, FakeContentRepository()).run(_ctx(sources=_sources()))
+
+    assert len(writer.calls) == config.PODCAST_SCRIPT_PARSE_RETRIES + 1
+    assert result.warning == config.PODCAST_UNAVAILABLE_WARNING
+    assert synth.calls == []
+
+
+def test_timeout_is_not_retried(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(config.PODCAST_ENABLED_ENV_VAR, raising=False)
+    writer = FakeScriptWriter(outcomes=[PodcastGenerationError("timed out"), _turns()])
+    synth = FakeAudioSynthesizer(outcomes=[_result()])
+    storage = FakeAudioStorage(outcomes=["https://x"])
+    result = _step(writer, synth, storage, FakeContentRepository()).run(_ctx(sources=_sources()))
+
+    assert len(writer.calls) == 1
+    assert result.warning == config.PODCAST_UNAVAILABLE_WARNING
 
 
 def test_disabled_via_env_var_skips_entirely(monkeypatch: pytest.MonkeyPatch) -> None:

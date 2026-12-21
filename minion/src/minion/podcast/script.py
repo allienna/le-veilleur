@@ -28,7 +28,7 @@ import tempfile
 
 from minion import config, secrets
 from minion.ingest.models import ScrapedSource
-from minion.podcast.ports import PodcastGenerationError, ScriptTurn
+from minion.podcast.ports import PodcastGenerationError, PodcastScriptParseError, ScriptTurn
 
 _INSTRUCTION = """\
 Read the file at {context_path} using your Read tool. It is a JSON array of objects, each \
@@ -89,17 +89,17 @@ def _parse_turns(text: str) -> list[ScriptTurn]:
     try:
         parsed = json.loads(stripped)
     except json.JSONDecodeError as exc:
-        raise PodcastGenerationError(f"script response was not valid JSON: {exc}") from exc
+        raise PodcastScriptParseError(f"script response was not valid JSON: {exc}") from exc
     if not isinstance(parsed, list) or not parsed:
-        raise PodcastGenerationError("script response was not a non-empty JSON array")
+        raise PodcastScriptParseError("script response was not a non-empty JSON array")
     turns: list[ScriptTurn] = []
     for entry in parsed:
         if not isinstance(entry, dict):
-            raise PodcastGenerationError(f"script turn was not an object: {entry!r}")
+            raise PodcastScriptParseError(f"script turn was not an object: {entry!r}")
         speaker = entry.get("speaker")
         line = entry.get("text")
         if speaker not in ("A", "B") or not isinstance(line, str) or not line.strip():
-            raise PodcastGenerationError(f"malformed script turn: {entry!r}")
+            raise PodcastScriptParseError(f"malformed script turn: {entry!r}")
         turns.append(
             ScriptTurn(
                 speaker=speaker,
