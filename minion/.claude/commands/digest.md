@@ -41,7 +41,7 @@ network, do not read other files.
 - If two articles pull in different directions, say so rather than smoothing it over.
 - A reader who missed the whole week must be able to follow; one who read it all must learn
   something.
-- 700 to 1100 words.
+- 700 to 1100 words, `## Sources` and URLs not counted.
 
 The editorial line is the daily one: readers are developers, architects, data engineers and the
 people who lead them. `Data`, `Software` and `Leadership` come first; GenAI is an angle, never the
@@ -83,6 +83,8 @@ extérieure se cite [[1](URL)].}
 {2 à 4 sujets tirés de `uncovered_sources`, une ou deux phrases chacun, cités [[2](URL)] : pourquoi
 ça valait le coup d'œil. Section omise si la liste est vide ou sans intérêt.}
 
+### {Un titre de conclusion}
+
 {Conclusion brève : ce que je surveille la semaine prochaine, si la matière le permet.}
 
 ---
@@ -99,7 +101,8 @@ extérieure se cite [[1](URL)].}
 - **`## Sources` lists only external sources cited in the body**, as `N. [Titre](URL)`, one per
   line, nothing else on the line: the pipeline counts them. Inline references are exactly
   `[[N](URL)]`, with the same URL.
-- Name a source only if you link it. Keep source titles in their original language.
+- A company or project may be named if you link either its source or the daily article that covers it.
+  Cite in `## Sources` only URLs from `published_sources` or `uncovered_sources`. Keep source titles in their original language.
 
 ### Style
 
@@ -114,8 +117,8 @@ person, direct, short sentences, no corporate tone. « Cette semaine » is welco
 
 ## LinkedIn post
 
-4 to 6 lines in French: the idea of the week, two or three threads, an invitation to read. 2 or 3
-hashtags. End with a question.
+4 to 6 short paragraphs in French: the idea of the week, two or three threads, an invitation to read,
+and a closing question. 2 or 3 hashtags on a last line of their own.
 
 ## Image prompt
 
