@@ -17,6 +17,7 @@ from minion.clock import Clock, SystemClock
 from minion.fiches.ports import FicheGenerateRunner
 from minion.generate.ports import GenerateRunner
 from minion.ingest.ports import GmailClient, ScraperClient
+from minion.intake.ports import IntakeArchive
 from minion.logging import bind, configure_logging
 from minion.models import RunStatus
 from minion.notify.message import build_message
@@ -61,6 +62,7 @@ def build_clients() -> tuple[
     ScriptWriter,
     AudioSynthesizer,
     AudioStorage,
+    IntakeArchive,
     Notifier,
 ]:
     """Construct the production ingestion / generation / publishing / podcast / notify clients
@@ -69,6 +71,7 @@ def build_clients() -> tuple[
     from minion.generate.runner import ClaudeGenerateRunner
     from minion.ingest.gmail import GmailReaderClient
     from minion.ingest.scraper import LocalExtractorClient
+    from minion.intake.gcs import GcsIntakeArchive
     from minion.notify.gmail import GmailNotifier
     from minion.podcast.gcs import GcsAudioStorage
     from minion.podcast.script import ClaudeScriptWriter
@@ -87,6 +90,7 @@ def build_clients() -> tuple[
         ClaudeScriptWriter(),
         GoogleCloudTtsSynthesizer(),
         GcsAudioStorage(),
+        GcsIntakeArchive(),
         GmailNotifier(),
     )
 
@@ -120,6 +124,7 @@ def run(date: str | None) -> None:
         script_writer,
         audio_synthesizer,
         audio_storage,
+        intake_archive,
         notifier,
     ) = build_clients()
     steps = build_pipeline(
@@ -133,6 +138,7 @@ def run(date: str | None) -> None:
         script_writer,
         audio_synthesizer,
         audio_storage,
+        intake_archive,
     )
     data: dict[str, object] = {}
     result = run_pipeline(

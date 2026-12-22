@@ -38,6 +38,7 @@ from minion.config import (
     SCRAPE_WORKERS,
 )
 from minion.ingest.models import ScrapedSource, SourceOutcome
+from minion.ingest.urls import clean_url
 
 # Status codes worth retrying: rate-limit (rare from origins now) + transient server errors.
 _RETRY_STATUS: frozenset[int] = frozenset({429, 500, 502, 503, 504})
@@ -135,7 +136,11 @@ class LocalExtractorClient:
             return failed, None
         return (
             ScrapedSource(
-                url=url, outcome=SourceOutcome.ok, title=_extract_title(html), markdown=markdown
+                url=url,
+                final_url=clean_url(str(resp.url)),
+                outcome=SourceOutcome.ok,
+                title=_extract_title(html),
+                markdown=markdown,
             ),
             None,
         )

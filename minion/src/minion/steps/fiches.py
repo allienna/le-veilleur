@@ -1,4 +1,4 @@
-"""Step 9 (final): per-source analysis, one fiche per cited source.
+"""Step 10: per-source analysis, one fiche per cited source.
 
 Data bag contract:
 - reads `article: GeneratedArticle` + `context: AssembledContext`

@@ -18,6 +18,7 @@ from minion.fiches.fakes import FakeFicheGenerateRunner
 from minion.generate.fakes import FakeGenerateRunner
 from minion.ingest.fakes import FakeGmailClient, FakeScraperClient
 from minion.ingest.models import Newsletter, ScrapedSource, SourceOutcome
+from minion.intake.fakes import FakeIntakeArchive
 from minion.models import Run, RunStatus
 from minion.orchestrator import run_pipeline
 from minion.podcast.fakes import FakeAudioStorage, FakeAudioSynthesizer, FakeScriptWriter
@@ -69,11 +70,12 @@ def _run(gmail: FakeGmailClient, jina: FakeScraperClient, run_store, lock_store,
         FakeScriptWriter(),
         FakeAudioSynthesizer(),
         FakeAudioStorage(),
+        FakeIntakeArchive(),
     )
     return run_pipeline(DATE, run_store=run_store, lock_store=lock_store, clock=clock, steps=steps)
 
 
-def test_happy_path_succeeds_through_all_ten_steps(run_store, lock_store, clock) -> None:
+def test_happy_path_succeeds_through_all_eleven_steps(run_store, lock_store, clock) -> None:
     urls = [f"https://x.com/{i}" for i in range(5)]
     final = _run(
         FakeGmailClient([_newsletter("a@x.com", urls), _newsletter("b@x.com", [])]),
@@ -83,7 +85,7 @@ def test_happy_path_succeeds_through_all_ten_steps(run_store, lock_store, clock)
         clock,
     )
     assert final.status is RunStatus.success
-    assert len(final.steps) == 10
+    assert len(final.steps) == 11
     assert all(s.status is RunStatus.success for s in final.steps)
 
 

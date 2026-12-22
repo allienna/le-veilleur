@@ -34,10 +34,10 @@ just image          # build the amd64 image and smoke it
 just tf-check       # terraform fmt + validate
 ```
 
-## The ten pipeline steps
+## The eleven pipeline steps
 
-`gmail` → `scrape` → `validate_input` → `assemble` → `generate` → `validate_output` → `imagen`
-→ `github` → `fiches` → `podcast`
+`gmail` → `scrape` → `validate_input` → `archive` → `assemble` → `generate` → `validate_output`
+→ `imagen` → `github` → `fiches` → `podcast`
 
 Ordering is fixed by `config.STEP_ORDER`, which is `tuple(StepName)`. `minion/README.md` describes
 each step; `minion/src/minion/cli.py` is the composition root and the only place that knows which
@@ -73,8 +73,10 @@ documented break-glass (`infra/RUNBOOK.md` §3c), not a toggle.
 (`claude -p --permission-mode bypassPermissions` refuses root), and the Job needs **1Gi** of memory
 (512Mi OOM-kills mid-`generate` and leaves no trace, because nothing runs on SIGKILL).
 
-**No datastore.** Run state is in-process; the durable trace is Cloud Logging and the artefacts are
-git. A run whose commit fails is lost and must be replayed — `--date` is deterministic, because the
+**No database.** Run state is in-process; the durable trace is Cloud Logging and the artefacts are
+git. The one exception is the `archive` step's private bucket (`infra/intake.tf`): excerpts of every
+source read, which must never be committed here because this repo is public. It is best-effort, and
+no article depends on it. A run whose commit fails is lost and must be replayed — `--date` is deterministic, because the
 Gmail window is a pure function of the date (the 24h ending at 06:00 Paris).
 
 ## Conventions

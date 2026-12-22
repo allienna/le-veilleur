@@ -1,4 +1,4 @@
-"""Real publishing steps: `imagen` (step 7) and `github` (step 8).
+"""Real publishing steps: `imagen` (step 8) and `github` (step 9).
 
 Data bag contract:
 - `imagen` -> reads `article`; writes `image` (ImageArtifact) + `article` with `frontmatter.image`
@@ -45,7 +45,7 @@ def _require_article(ctx: StepContext) -> GeneratedArticle:
 
 @dataclass
 class ImagenStep:
-    """Step 7: generate the hero image, with a rewrite-then-give-up fallback."""
+    """Step 8: generate the hero image, with a rewrite-then-give-up fallback."""
 
     image_generator: ImageGenerator
     prompt_rewriter: PromptRewriter
@@ -104,7 +104,7 @@ class ImagenStep:
 
 @dataclass
 class GithubStep:
-    """Step 8: commit the image, the article markdown and the LinkedIn post — one commit."""
+    """Step 9: commit the image, the article markdown and the LinkedIn post — one commit."""
 
     content_repo: ContentRepository
     sleep: Callable[[float], None] = time.sleep

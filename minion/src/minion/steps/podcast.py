@@ -1,4 +1,4 @@
-"""Real step: `podcast` (step 10, final).
+"""Real step: `podcast` (step 11, final).
 
 Data bag contract:
 - reads `sources` (a `SourceSet`, written by `scrape`/`validate_input`)
@@ -61,7 +61,7 @@ def _cited_urls(turns: list[ScriptTurn], script_sources: list[ScrapedSource]) ->
 
 @dataclass
 class PodcastStep:
-    """Step 10: write a two-speaker script and synthesize it into the day's episode."""
+    """Step 11: write a two-speaker script and synthesize it into the day's episode."""
 
     script_writer: ScriptWriter
     audio_synthesizer: AudioSynthesizer

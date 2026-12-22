@@ -11,6 +11,7 @@ Infrastructure-as-code for the pipeline. Terraform, GCP project `veilleur-app`, 
 | `iam.tf` | Runtime `minion-sa` (per-secret accessor only — no project roles), `scheduler-invoker-sa`, `budget-killswitch-sa`. |
 | `job.tf` | Cloud Run Job `minion` — `timeout=1200s`, `max_retries=0`, `memory=1Gi`, image under `ignore_changes` + `run.invoker` for the scheduler SA. |
 | `scheduler.tf` | Cloud Scheduler `minion-daily` — `0 6 * * *` Europe/Paris, OAuth token → Jobs `:run`. |
+| `intake.tf` | The private bucket holding every source read, cited or not (400-day retention). |
 | `killswitch.tf` | Monthly budget → Pub/Sub → 2nd-gen function that pauses the Scheduler at 100%. |
 | `outputs.tf` | Job/scheduler names, SA emails, Artifact Registry URL. |
 
@@ -36,7 +37,8 @@ backed up, or add a GCS backend before this matters.
 
 ## No Vertex AI, no Firestore
 
-The Minion's entire authority is accessor on four secrets. Image generation goes through a Gemini
+The Minion's own authority is accessor on four secrets and object access on the private intake
+bucket. Image generation goes through a Gemini
 API key rather than Vertex IAM (which also lets the pipeline run on a laptop with no GCP
-credentials), and there is no datastore: run state is in-process, and published artefacts live in
-the git repo.
+credentials), and there is no database: run state is in-process, and published artefacts live in
+the git repo. The intake bucket is a best-effort archive; no run reads it to publish an article.
