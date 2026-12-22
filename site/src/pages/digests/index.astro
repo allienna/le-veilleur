@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const digests = (await getCollection('digests')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<BaseLayout title="Hebdo">
+  <div class="w-full max-w-6xl px-6 py-12 mx-auto">
+    <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-4">Hebdo</h1>
+    <p class="text-lg text-slate-500 mb-12">
+      La semaine vue de plus haut : les fils qui relient les articles, et ce que je n'avais pas
+      couvert. Chaque dimanche.
+    </p>
+
+    {digests.length === 0 ? (
+      <p class="text-slate-500">Le premier condensé arrive bientôt.</p>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {digests.map((digest) => (
+          <ArticleCard
+            slug={digest.slug}
+            title={digest.data.title}
+            date={digest.data.date}
+            themes={digest.data.themes}
+            sources={digest.data.sources}
+            image={digest.data.image}
+            href={`${base}/digests/${digest.slug}`}
+            kind="hebdo"
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

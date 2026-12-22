@@ -3,9 +3,10 @@ import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 
 export async function GET(context: APIContext) {
-  const [articles, blogPosts] = await Promise.all([
+  const [articles, blogPosts, digests] = await Promise.all([
     getCollection('articles'),
     getCollection('blog'),
+    getCollection('digests'),
   ]);
 
   // context.site is the origin only; the site lives under `base` (/le-veilleur).
@@ -16,6 +17,11 @@ export async function GET(context: APIContext) {
       title: article.data.title,
       pubDate: article.data.date,
       link: new URL(`articles/${article.slug}/`, root).toString(),
+    })),
+    ...digests.map((digest) => ({
+      title: `Hebdo — ${digest.data.title}`,
+      pubDate: digest.data.date,
+      link: new URL(`digests/${digest.slug}/`, root).toString(),
     })),
     ...blogPosts.map((post) => ({
       title: post.data.title,

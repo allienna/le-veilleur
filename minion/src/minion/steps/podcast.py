@@ -24,9 +24,11 @@ from typing import cast
 from minion import config
 from minion.ingest.dedupe import dedupe_by_title
 from minion.ingest.models import ScrapedSource, SourceSet
+from minion.logging import BoundLogger
 from minion.models import StepName
 from minion.podcast.models import PodcastArtifact
 from minion.podcast.ports import (
+    DAILY_BRIEF,
     AudioStorage,
     AudioSynthesisError,
     AudioSynthesizer,
@@ -36,12 +38,13 @@ from minion.podcast.ports import (
     ScriptTurn,
     ScriptWriter,
 )
+from minion.publish.commit import commit_with_retry
 from minion.publish.ports import ContentRepoError, ContentRepository
 from minion.publish.serialize import render_podcast_episode
 from minion.steps.base import StepContext, StepResult
 
 
-def _podcast_enabled() -> bool:
+def podcast_enabled() -> bool:
     return os.environ.get(config.PODCAST_ENABLED_ENV_VAR, "true").lower() in ("1", "true", "yes")
 
 
@@ -72,93 +75,98 @@ class PodcastStep:
     sleep: Callable[[float], None] = time.sleep
     name: StepName = StepName.podcast
 
-    def _commit_with_retry(self, files: list[tuple[str, bytes]], message: str) -> str:
-        """Same bounded exponential-backoff retry as `GithubStep` — raises `ContentRepoError`
-        after exhausting, which the caller treats as a soft failure, not a hard one."""
-        for attempt in range(config.GITHUB_RETRIES + 1):
-            try:
-                return self.content_repo.put_files(files, message)
-            except ContentRepoError:
-                if attempt >= config.GITHUB_RETRIES:
-                    raise
-                self.sleep(config.GITHUB_BACKOFF_BASE.total_seconds() * (2**attempt))
-        raise AssertionError("unreachable")  # pragma: no cover
-
     def _write_script(
-        self, ctx: StepContext, script_sources: list[ScrapedSource]
+        self, log: BoundLogger, script_sources: list[ScrapedSource], brief: str
     ) -> list[ScriptTurn]:
         """Ask for the script, asking again (up to `PODCAST_SCRIPT_PARSE_RETRIES` times) only when
         the reply could not be parsed; any other `PodcastGenerationError` propagates at once."""
         for attempt in range(config.PODCAST_SCRIPT_PARSE_RETRIES + 1):
             try:
-                return self.script_writer.write_script(script_sources, target_words=_target_words())
+                return self.script_writer.write_script(
+                    script_sources, target_words=_target_words(), brief=brief
+                )
             except PodcastScriptParseError as exc:
                 if attempt >= config.PODCAST_SCRIPT_PARSE_RETRIES:
                     raise
-                ctx.log.warning(
+                log.warning(
                     "podcast script unparseable; retrying",
                     extra={"attempt": attempt + 1, "error": str(exc)[:300]},
                 )
         raise AssertionError("unreachable")  # pragma: no cover
 
     def run(self, ctx: StepContext) -> StepResult:
-        if not _podcast_enabled():
-            ctx.log.info("podcast disabled via env var")
-            return StepResult()
-
         sources = ctx.data.get("sources")
         if not isinstance(sources, SourceSet):
+            if not podcast_enabled():
+                return StepResult()
             raise RuntimeError("podcast step missing a SourceSet in the data bag")
         covered = cast("dict[str, str]", ctx.data.get("covered") or {})
-        ok_sources = [s for s in sources.ok_sources if s.url not in covered]
-        if not ok_sources:
-            ctx.log.info("no OK sources; skipping podcast episode")
+        return self.publish_episode(
+            ctx.log,
+            key=ctx.date,
+            date=ctx.date,
+            sources=[s for s in sources.ok_sources if s.url not in covered],
+            brief=DAILY_BRIEF,
+        )
+
+    def publish_episode(
+        self, log: BoundLogger, *, key: str, date: str, sources: list[ScrapedSource], brief: str
+    ) -> StepResult:
+        """Produce one episode end to end. `key` names it (the run date, or the digest's week),
+        `date` is its publication date, `brief` tells the writer what the episode is."""
+        if not podcast_enabled():
+            log.info("podcast disabled via env var")
+            return StepResult()
+        if not sources:
+            log.info("no OK sources; skipping podcast episode")
             return StepResult()
         # Deduped before the cap, so a syndicated article takes one of the slots, not several.
-        script_sources = dedupe_by_title(ok_sources)[: config.PODCAST_MAX_SOURCES]
+        script_sources = dedupe_by_title(sources)[: config.PODCAST_MAX_SOURCES]
 
         try:
-            turns = self._write_script(ctx, script_sources)
+            turns = self._write_script(log, script_sources, brief)
         except PodcastGenerationError as exc:
-            ctx.log.warning("podcast script generation failed", extra={"error": str(exc)[:300]})
+            log.warning("podcast script generation failed", extra={"error": str(exc)[:300]})
             return StepResult(warning=config.PODCAST_UNAVAILABLE_WARNING)
 
         try:
             result = self.audio_synthesizer.synthesize(turns, config.PODCAST_LANGUAGE_CODE)
         except AudioSynthesisError as exc:
-            ctx.log.warning("audio synthesis failed", extra={"error": str(exc)[:300]})
+            log.warning("audio synthesis failed", extra={"error": str(exc)[:300]})
             return StepResult(warning=config.PODCAST_UNAVAILABLE_WARNING)
 
-        object_name = config.PODCAST_AUDIO_OBJECT_TEMPLATE.format(date=ctx.date)
+        object_name = config.PODCAST_AUDIO_OBJECT_TEMPLATE.format(date=key)
         try:
             audio_url = self.audio_storage.upload(
                 object_name, result.audio_bytes, result.content_type
             )
         except AudioUploadError as exc:
-            ctx.log.warning("audio upload failed", extra={"error": str(exc)[:300]})
+            log.warning("audio upload failed", extra={"error": str(exc)[:300]})
             return StepResult(warning=config.PODCAST_UNAVAILABLE_WARNING)
 
         episode = PodcastArtifact(
-            date=ctx.date,
-            title=f"Le Veilleur — {ctx.date}",
+            date=date,
+            title=f"Le Veilleur — {key}",
             audio_url=audio_url,
             duration_seconds=result.duration_seconds,
             cited_urls=_cited_urls(turns, script_sources),
         )
 
         try:
-            self._commit_with_retry(
+            commit_with_retry(
+                self.content_repo,
                 [
                     (
-                        config.PODCAST_MD_PATH_TEMPLATE.format(date=ctx.date),
+                        config.PODCAST_MD_PATH_TEMPLATE.format(date=key),
                         render_podcast_episode(episode).encode("utf-8"),
                     )
                 ],
-                f"feat: add {ctx.date} podcast episode",
+                f"feat: add {key} podcast episode",
+                self.sleep,
             )
         except ContentRepoError as exc:
-            ctx.log.warning("podcast episode commit failed", extra={"error": str(exc)[:300]})
+            log.warning("podcast episode commit failed", extra={"error": str(exc)[:300]})
             return StepResult(warning=config.PODCAST_UNAVAILABLE_WARNING)
 
-        ctx.log.info("podcast episode published", extra={"audio_url": audio_url})
+        log.info("podcast episode published", extra={"audio_url": audio_url})
         return StepResult(payload={"podcast": episode})

@@ -30,6 +30,7 @@ just test           # pytest only
 just test-integration  # pytest -m integration — hits real Claude/Imagen/GitHub; needs the secrets
 just build          # astro build — the real content gate (zod validates every frontmatter)
 just run [DATE]     # the whole pipeline locally; needs the four secrets in the env
+just digest-dry-run WEEK  # the weekly digest, written under data/digest/, nothing published
 just image          # build the amd64 image and smoke it
 just tf-check       # terraform fmt + validate
 ```
@@ -43,10 +44,13 @@ Ordering is fixed by `config.STEP_ORDER`, which is `tuple(StepName)`. `minion/RE
 each step; `minion/src/minion/cli.py` is the composition root and the only place that knows which
 adapter is real.
 
+The weekly digest (`minion digest`, `minion/src/minion/digest/`) is a separate sequence on its own
+Cloud Run Job, Sunday 08:00 Paris. It reuses the steps' adapters but is not in `STEP_ORDER`.
+
 ## Invariants worth knowing before you change things
 
 **The site's content schema is the contract.** `site/src/content/config.ts` defines the `articles`,
-`blog` and `fiches` collections. `minion/src/minion/publish/serialize.py` must emit exactly those
+`blog`, `digests`, `fiches` and `podcasts` collections. `minion/src/minion/publish/serialize.py` must emit exactly those
 shapes — if the two drift, `astro build` fails, which is the gate. Fiche frontmatter keys are
 **English** (`url`, `authors`, `keywords`, `theme`, `tone`, `used_in`); French keys break the schema.
 
@@ -68,7 +72,8 @@ from what the article actually cites — which means the Sources list format
 
 **The `/generate` spec is production code.** `minion/.claude/commands/generate.md` is what the
 runtime executes and what ships in the image. `tests/test_generate_contract.py` asserts it agrees
-with the Pydantic models, the caps and the theme allowlist — keep them in step.
+with the Pydantic models, the caps and the theme allowlist — keep them in step. `digest.md` is the
+same for the weekly digest, checked by `tests/test_digest.py`.
 
 **`ANTHROPIC_API_KEY` must stay absent.** `secrets.py` raises at import if it is set, and every
 `claude` subprocess strips it and injects `CLAUDE_CODE_OAUTH_TOKEN` instead. The API-key path is a

@@ -18,6 +18,8 @@ import json
 import os
 import subprocess
 import tempfile
+from datetime import timedelta
+from typing import Any
 
 from minion import config, secrets
 from minion.generate.models import AssembledContext, GenerateInvocation
@@ -64,21 +66,43 @@ def _build_env() -> dict[str, str]:
     return env
 
 
-def _write_context(
-    context: AssembledContext, feedback: list[str], recent_history: list[RecentArticle]
-) -> str:
-    """Serialize the context + feedback + recent history to a temp JSON file; return its path."""
-    payload = {
-        "sources": [s.model_dump() for s in context.sources],
-        "feedback": list(feedback),
-        "recent_history": [a.model_dump() for a in recent_history],
-        "memory": [m.model_dump() for m in context.memory],
-    }
+def run_command(command: str, payload: dict[str, Any], timeout: timedelta) -> GenerateInvocation:
+    """Run one vendored slash command (`/generate`, `/digest`) over `payload`.
+
+    The payload goes through a temp JSON file whose path is the command's only argument."""
     with tempfile.NamedTemporaryFile(
-        "w", suffix=".json", prefix="generate-ctx-", delete=False, encoding="utf-8"
+        "w", suffix=".json", prefix=f"{command.strip('/')}-ctx-", delete=False, encoding="utf-8"
     ) as handle:
         json.dump(payload, handle)
-        return handle.name
+        context_path = handle.name
+    argv = [f"{command} {context_path}" if p == "/generate" else p for p in config.CLAUDE_CMD]
+    try:
+        result = subprocess.run(
+            argv,
+            capture_output=True,
+            text=True,
+            timeout=timeout.total_seconds(),
+            env=_build_env(),
+            check=False,
+        )
+    except FileNotFoundError as exc:
+        raise GenerateTransportError("claude binary not found on PATH") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise GenerateTransportError(f"claude {command} timed out") from exc
+    finally:
+        # Don't let cleanup mask a subprocess/timeout error if the temp file is already gone.
+        with contextlib.suppress(FileNotFoundError):
+            os.unlink(context_path)
+
+    if result.returncode != 0:
+        # claude `--output-format json` reports auth / usage / API errors in the stdout
+        # envelope (`is_error`, `api_error_status`, `result`), not stderr — surface both so a
+        # silent exit 1 is diagnosable.
+        raise GenerateTransportError(
+            f"claude {command} exited {result.returncode}: "
+            f"stderr={result.stderr[:300]!r} stdout={result.stdout[:500]!r}"
+        )
+    return _parse_output(result.stdout)
 
 
 class ClaudeGenerateRunner:
@@ -90,35 +114,10 @@ class ClaudeGenerateRunner:
         feedback: list[str],
         recent_history: list[RecentArticle] | None = None,
     ) -> GenerateInvocation:
-        context_path = _write_context(context, feedback, recent_history or [])
-        argv = [
-            f"/generate {context_path}" if part == "/generate" else part
-            for part in config.CLAUDE_CMD
-        ]
-        try:
-            result = subprocess.run(
-                argv,
-                capture_output=True,
-                text=True,
-                timeout=config.CLAUDE_TIMEOUT.total_seconds(),
-                env=_build_env(),
-                check=False,
-            )
-        except FileNotFoundError as exc:
-            raise GenerateTransportError("claude binary not found on PATH") from exc
-        except subprocess.TimeoutExpired as exc:
-            raise GenerateTransportError("claude /generate timed out") from exc
-        finally:
-            # Don't let cleanup mask a subprocess/timeout error if the temp file is already gone.
-            with contextlib.suppress(FileNotFoundError):
-                os.unlink(context_path)
-
-        if result.returncode != 0:
-            # claude `--output-format json` reports auth / usage / API errors in the stdout
-            # envelope (`is_error`, `api_error_status`, `result`), not stderr — surface both so a
-            # silent exit 1 is diagnosable.
-            raise GenerateTransportError(
-                f"claude /generate exited {result.returncode}: "
-                f"stderr={result.stderr[:300]!r} stdout={result.stdout[:500]!r}"
-            )
-        return _parse_output(result.stdout)
+        payload = {
+            "sources": [s.model_dump() for s in context.sources],
+            "feedback": list(feedback),
+            "recent_history": [a.model_dump() for a in recent_history or []],
+            "memory": [m.model_dump() for m in context.memory],
+        }
+        return run_command("/generate", payload, config.CLAUDE_TIMEOUT)

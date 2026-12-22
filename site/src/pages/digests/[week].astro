@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { withinRetentionWindow } from '../../lib/podcastWindow';
+
+export async function getStaticPaths() {
+  const digests = await getCollection('digests');
+  return digests.map((digest) => ({
+    params: { week: digest.slug },
+    props: { digest },
+  }));
+}
+
+const { digest } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await digest.render();
+
+const { start, end } = digest.data;
+const day = (date: Date, month: boolean) =>
+  date.toLocaleDateString('fr-FR', { day: 'numeric', ...(month ? { month: 'long' } : {}), timeZone: 'UTC' });
+const sameMonth = start.getUTCMonth() === end.getUTCMonth();
+const period = `Semaine du ${day(start, !sameMonth)} au ${day(end, true)}`;
+
+// The episode shares the digest's slug. It may not exist (audio is best-effort) or be purged.
+const episode = (await getCollection('podcasts')).find((e) => e.slug === digest.slug);
+const audioUrl =
+  episode && withinRetentionWindow(episode.data.date) ? episode.data.audioUrl : undefined;
+---
+
+<ArticleLayout
+  title={digest.data.title}
+  date={digest.data.date}
+  themes={digest.data.themes}
+  minutesRead={remarkPluginFrontmatter.minutesRead}
+  image={digest.data.image}
+  body={digest.body}
+  period={period}
+  audioUrl={audioUrl}
+>
+  <Content />
+</ArticleLayout>

@@ -28,6 +28,18 @@ Each step records `running` → terminal with timestamps; a raising step halts t
 also end the run gracefully (`skipped`) or latch a warning that downgrades the final status to
 `success_with_warnings`.
 
+## The weekly digest
+
+```bash
+uv run python -m minion digest --week 2026-W51 --dry-run out/   # writes locally, publishes nothing
+```
+
+`digest/` is a second, shorter sequence over the same adapters, outside `STEP_ORDER`: load the week's
+articles and fiches from `knowledge.json` and its uncited sources from the intake archive, write the
+article with `claude -p "/digest"`, validate it like a daily one (« cette semaine » allowed, links to
+any of the week's articles), commit it to the `digests` collection, then produce its episode. Only the
+article is essential: the archive, the image and the audio each cost a warning at most.
+
 ## Design
 
 Hexagonal: every external boundary is a `Protocol` in a `*/ports.py`, with a production adapter

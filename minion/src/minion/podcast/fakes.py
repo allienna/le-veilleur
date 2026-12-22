@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from minion.ingest.models import ScrapedSource
 from minion.podcast.ports import (
+    DAILY_BRIEF,
     AudioOverviewResult,
     AudioSynthesisError,
     AudioUploadError,
@@ -20,6 +21,10 @@ from minion.podcast.ports import (
 
 
 def _no_script_outcomes() -> list[list[ScriptTurn] | Exception]:
+    return []
+
+
+def _no_briefs() -> list[str]:
     return []
 
 
@@ -34,9 +39,13 @@ class FakeScriptWriter:
 
     outcomes: list[list[ScriptTurn] | Exception] = field(default_factory=_no_script_outcomes)
     calls: list[tuple[list[ScrapedSource], int]] = field(default_factory=_no_script_calls)
+    briefs: list[str] = field(default_factory=_no_briefs)
 
-    def write_script(self, sources: list[ScrapedSource], target_words: int) -> list[ScriptTurn]:
+    def write_script(
+        self, sources: list[ScrapedSource], target_words: int, brief: str = DAILY_BRIEF
+    ) -> list[ScriptTurn]:
         self.calls.append((sources, target_words))
+        self.briefs.append(brief)
         if not self.outcomes:
             raise PodcastGenerationError("FakeScriptWriter needs `outcomes` configured")
         outcome = self.outcomes[min(len(self.calls) - 1, len(self.outcomes) - 1)]

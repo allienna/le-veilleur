@@ -1,5 +1,5 @@
 # Budget kill-switch (constitution §2.10 / §10 R7): a 30 EUR/mo budget publishes threshold events
-# to Pub/Sub; a 2nd-gen Python function pauses the daily Scheduler job at 100%. Pause-only is
+# to Pub/Sub; a 2nd-gen Python function pauses every Scheduler job at 100%. Pause-only is
 # reversible and cheap (plan AD-5). Re-enabling the Scheduler is a manual action; DISABLING THIS
 # KILL-SWITCH REQUIRES A PR (constitution §2.10).
 
@@ -90,9 +90,12 @@ resource "google_cloudfunctions2_function" "killswitch" {
     timeout_seconds       = 60
     service_account_email = google_service_account.killswitch.email
     environment_variables = {
-      PROJECT_ID    = var.project_id
-      REGION        = var.region
-      SCHEDULER_JOB = google_cloud_scheduler_job.minion_daily.name
+      PROJECT_ID = var.project_id
+      REGION     = var.region
+      SCHEDULER_JOBS = join(",", [
+        google_cloud_scheduler_job.minion_daily.name,
+        google_cloud_scheduler_job.minion_digest.name,
+      ])
     }
   }
 

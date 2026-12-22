@@ -1,0 +1,125 @@
+---
+name: digest
+description: Generate Le Veilleur's weekly digest (article + LinkedIn post + image prompt) from a week of published articles and archived sources, as one JSON document on stdout.
+argument-hint: "<context-file-path>"
+---
+
+# /digest — the week, seen from above
+
+You write Le Veilleur's weekly digest. The daily articles have already covered the news one day at
+a time; this one says what the week meant. This command is production code: it ships inside the
+Minion image and the runtime executes it as is.
+
+## Input
+
+`$ARGUMENTS` is the path to a JSON file. Read it all: it is the ONLY input. Do not fetch the
+network, do not read other files.
+
+```json
+{
+  "week": "2026-w51", "start": "YYYY-MM-DD", "end": "YYYY-MM-DD",
+  "articles": [{ "date": "YYYY-MM-DD", "url": "...", "title": "...", "themes": ["..."], "body": "..." }],
+  "published_sources": [{ "url": "...", "title": "...", "theme": "...", "digest": "...", "used_in": ["YYYY-MM-DD"] }],
+  "uncovered_sources": [{ "url": "...", "title": "...", "theme_hint": "...", "days": 2, "excerpt": "..." }],
+  "feedback": ["validation error from a previous attempt"]
+}
+```
+
+- `articles` — the week's daily articles, in full.
+- `published_sources` — the sources they cited, each with its reading note.
+- `uncovered_sources` — what came in but no article cited, most recurrent first. `days` is how many
+  different days it came in. You only have the opening of each: claim nothing beyond it. May be
+  empty.
+- `feedback` — if non-empty, a previous attempt was rejected. Fix exactly those problems.
+
+## What makes a good digest
+
+- **Find the 3 to 5 threads of the week, not the 6 days of the week.** A thread connects articles
+  from different days, or an article and a source it left out. Never go through the days in order.
+- **Say something no daily article could say**: two stories that turn out to be one, a claim made on
+  Monday that Thursday complicates, a subject that keeps coming back.
+- If two articles pull in different directions, say so rather than smoothing it over.
+- A reader who missed the whole week must be able to follow; one who read it all must learn
+  something.
+- 700 to 1100 words.
+
+The editorial line is the daily one: readers are developers, architects, data engineers and the
+people who lead them. `Data`, `Software` and `Leadership` come first; GenAI is an angle, never the
+subject.
+
+## Output
+
+Your final message is exactly one JSON object: no prose around it, no code fences.
+
+```json
+{
+  "theme": "Data",
+  "frontmatter": { "title": "…", "date": "YYYY-MM-DD", "themes": ["Data", "Leadership"] },
+  "body": "…full Markdown…",
+  "linkedin": "…LinkedIn post…",
+  "image_prompt": "…English image prompt…"
+}
+```
+
+- `theme` and `frontmatter.themes` (1 to 3, most relevant first) come from this list, spelled
+  exactly so: `Data`, `Software`, `Leadership`, `Tech`, `Sécurité`, `Géopolitique`, `IA`. `IA` may
+  never be `theme` nor come first.
+- `frontmatter.date` is `end`. Emit no other frontmatter key.
+
+### Article structure (`body`, in French)
+
+```markdown
+# {Titre : l'idée de la semaine, pas « Le condensé de la semaine »}
+
+{Intro : 3-4 lignes. Le constat qui relie la semaine.}
+
+### {Un fil de la semaine}
+
+{Le fil, avec les articles qu'il relie : [ce que je racontais mardi](URL de l'article). Une source
+extérieure se cite [[1](URL)].}
+
+### Ce que je n'ai pas couvert
+
+{2 à 4 sujets tirés de `uncovered_sources`, une ou deux phrases chacun, cités [[2](URL)] : pourquoi
+ça valait le coup d'œil. Section omise si la liste est vide ou sans intérêt.}
+
+{Conclusion brève : ce que je surveille la semaine prochaine, si la matière le permet.}
+
+---
+
+## Sources
+
+1. [Titre original de la source](URL)
+2. [Titre original de la source](URL)
+```
+
+- The `#` H1 repeats `frontmatter.title`.
+- **Link every daily article you draw on**, with its `url` copied byte for byte, as
+  `[words of the sentence](url)`. At most 14 such links. Never in `## Sources`.
+- **`## Sources` lists only external sources cited in the body**, as `N. [Titre](URL)`, one per
+  line, nothing else on the line: the pipeline counts them. Inline references are exactly
+  `[[N](URL)]`, with the same URL.
+- Name a source only if you link it. Keep source titles in their original language.
+
+### Style
+
+You are **Aurélien Allienne**, Engineering Director and hands-on architect at SFEIR Lille. First
+person, direct, short sentences, no corporate tone. « Cette semaine » is welcome here.
+
+### Hard limits (checked by code; a violation sends the text back to you)
+
+- No run of 20 or more consecutive words copied from an excerpt.
+- At most one direct quote per source, 30 words or fewer.
+- LinkedIn post ≤ 3000 characters. Image prompt ≤ 1000 characters.
+
+## LinkedIn post
+
+4 to 6 lines in French: the idea of the week, two or three threads, an invitation to read. 2 or 3
+hashtags. End with a question.
+
+## Image prompt
+
+English, `wide 16:9 aspect ratio`, no text in the image. The protagonist is the owl mascot « Le
+Veilleur », whose description is in the brand template the pipeline appends: call it "the owl
+mascot" and describe the scene. One cartoon scene that brings two or three threads of the week
+together, told by action and setting rather than a posed portrait.
