@@ -31,8 +31,9 @@ from minion.generate.models import (
     ValidationReport,
 )
 from minion.generate.ports import GenerateRunner, GenerateTransportError
-from minion.generate.validate import validate_article
+from minion.generate.validate import strip_invalid_backlinks, validate_article
 from minion.ingest.models import SourceSet
+from minion.knowledge.catalogue import build_memory
 from minion.knowledge.coverage import find_covered
 from minion.knowledge.models import KnowledgeIndex
 from minion.knowledge.ports import KnowledgeBase, KnowledgeError
@@ -111,7 +112,11 @@ class AssembleStep:
                 ctx.log.info("already covered sources dropped", extra={"covered": covered})
                 source_set = remaining
         context = assemble_context(source_set, weights=source_weights, log=ctx.log)
-        ctx.log.info("context assembled", extra={"sources": len(context.sources)})
+        context = context.model_copy(update={"memory": build_memory(knowledge, before=ctx.date)})
+        ctx.log.info(
+            "context assembled",
+            extra={"sources": len(context.sources), "memory": len(context.memory)},
+        )
         return StepResult(payload={"context": context, "knowledge": knowledge, "covered": covered})
 
 
@@ -197,7 +202,7 @@ class GenerateStep:
             if article.theme not in config.THEME_ALLOWLIST:
                 article = article.model_copy(update={"theme": config.DEFAULT_THEME})
 
-            report = validate_article(article, context.sources)
+            report = validate_article(article, context.sources, context.memory)
             last_attempt = attempt == config.MAX_GENERATE_RETRIES
             soft_only = all(e.code in config.SOFT_VALIDATION_CODES for e in report.errors)
             if not report.ok and last_attempt and soft_only:
@@ -205,6 +210,9 @@ class GenerateStep:
                 ctx.log.warning(
                     "article accepted despite soft validation errors",
                     extra={"attempt": attempt, "errors": [e.code for e in report.errors]},
+                )
+                article = article.model_copy(
+                    update={"body": strip_invalid_backlinks(article.body, context.memory)}
                 )
                 report = ValidationReport(errors=[])
             if report.ok:

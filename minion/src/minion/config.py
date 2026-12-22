@@ -205,7 +205,10 @@ NON_DOMINANT_THEME: str = "IA"
 
 # Validation codes that trigger the retry loop but are tolerated on the last attempt: an
 # editorial preference is not worth losing the day's article over.
-SOFT_VALIDATION_CODES: frozenset[str] = frozenset({"ai_dominant_theme", "weekly_framing"})
+# `invalid_backlink` is tolerated differently: the offending links are removed first.
+SOFT_VALIDATION_CODES: frozenset[str] = frozenset(
+    {"ai_dominant_theme", "weekly_framing", "invalid_backlink"}
+)
 
 # Le Veilleur is a daily, but many of its sources are weekly digests ("this week in…") and the
 # model inherited their framing: 42 of the first 122 articles said "cette semaine" (2026-10-09).
@@ -502,6 +505,10 @@ KNOWLEDGE_INDEX_URL: str = f"{SITE_BASE_URL}/knowledge.json"
 KNOWLEDGE_TIMEOUT: timedelta = timedelta(seconds=30)
 # From this many words, an identical title is the same post even at a different final URL.
 COVERED_TITLE_MIN_WORDS: int = 4
+# The past articles /generate may point back to, and how many of them one article may link.
+MEMORY_WINDOW: timedelta = timedelta(days=90)
+MEMORY_LEAD_CHARS: int = 400
+MAX_BACKLINKS: int = 2
 
 # --- Podcast: two-voice script (Claude) + Google Cloud Text-to-Speech --------------------
 # Best-effort, last in STEP_ORDER (see the fiches comment above) — never blocks the article.

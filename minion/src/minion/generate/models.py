@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from minion.knowledge.models import MemoryEntry
+
 
 class ContextSource(BaseModel):
     """One scraped source as handed to `/generate` (the OK-source subset of a ScrapedSource)."""
@@ -32,6 +34,8 @@ class AssembledContext(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     sources: list[ContextSource]
+    # Past articles today's one may point back to; empty when the knowledge index is unavailable.
+    memory: list[MemoryEntry] = []
 
 
 class ArticleFrontmatter(BaseModel):

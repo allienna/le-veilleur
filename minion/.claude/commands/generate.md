@@ -22,7 +22,8 @@ inside the Minion image.
 {
   "sources": [{ "url": "...", "title": "...", "markdown": "...", "theme_hint": "Data" }, ...],
   "feedback": ["validation error from a previous attempt", ...],
-  "recent_history": [{ "date": "YYYY-MM-DD", "title": "...", "themes": ["..."] }, ...]
+  "recent_history": [{ "date": "YYYY-MM-DD", "title": "...", "themes": ["..."] }, ...],
+  "memory": [{ "date": "YYYY-MM-DD", "url": "...", "title": "...", "themes": ["..."], "lead": "...", "sections": ["..."], "sources": ["..."] }, ...]
 }
 ```
 
@@ -38,6 +39,9 @@ inside the Minion image.
 4. `recent_history` lists the last few days' published articles, most recent first (may be empty
    — e.g. the very first run, or history temporarily unavailable). Use it only for **theme
    selection** (see below) — never as source material or subject matter for today's article.
+5. `memory` lists the articles of the last three months, most recent first (may be empty): their
+   opening lines, section headings and the titles of the sources they covered. Use it only to
+   **point back** to a past article (see "Rappels" below).
 
 ## Output (the contract — read carefully)
 
@@ -146,6 +150,23 @@ with your community.
   rejects weekly framing.
 - **Before writing, find the narrative thread linking the sources.** What is *today's* real
   subject? The article must have a spine, not be a commented list of links.
+
+## Rappels (pointing back to a past article)
+
+Readers come back every day. When today's subject continues, contradicts or updates something a
+`memory` article covered, say so and link it, in the flow of a sentence:
+
+> J'en parlais le 4 décembre [à propos des coûts de DuckDB](https://allienne.fr/le-veilleur/articles/2026-12-04/) : …
+
+- **0 to 2 rappels, and 0 is a perfectly good number.** Only when the reader gains something: a
+  story that moved on, a claim today's sources confirm or undercut. Sharing a theme or a keyword is
+  not enough.
+- Copy the `url` byte for byte. Give the date in plain French (« le 4 décembre »), never « hier »
+  or « la semaine dernière ».
+- **You have not read that article**, only its `memory` entry. Say nothing about its content that
+  the entry does not show.
+- Link it as `[words of the sentence](url)`, never as a numbered `[[N](url)]` reference, and never
+  list it under `## Sources` or `## Pour aller plus loin`: it is not a source.
 
 ## Article structure (Markdown `body`)
 

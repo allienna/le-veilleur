@@ -14,6 +14,7 @@ from pathlib import Path
 
 from minion import config
 from minion.generate.models import GeneratedArticle
+from minion.knowledge.models import MemoryEntry
 from minion.publish.serialize import count_sources
 
 SPEC = Path(__file__).resolve().parents[1] / ".claude" / "commands" / "generate.md"
@@ -88,6 +89,18 @@ def test_spec_documents_recent_history_input() -> None:
     must document it as an input field or the model has no idea it exists."""
     spec = _spec_text()
     assert "recent_history" in spec
+
+
+def test_spec_documents_memory_and_its_limits() -> None:
+    spec = _spec_text()
+    for field in MemoryEntry.model_fields:
+        assert f'"{field}"' in spec, f"memory field {field!r} missing from the spec's input shape"
+    assert f"**0 to {config.MAX_BACKLINKS} rappels" in spec
+
+
+def test_spec_backlink_example_passes_validation() -> None:
+    [url] = re.findall(rf"\(({re.escape(config.SITE_BASE_URL)}[^)]*)\)", _spec_text())
+    assert url == config.ARTICLE_URL_TEMPLATE.format(date="2026-12-04")
 
 
 def test_spec_sources_example_is_parseable_by_count_sources() -> None:

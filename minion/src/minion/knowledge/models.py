@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
-__all__ = ["KnowledgeIndex", "KnownArticle", "KnownFiche"]
+__all__ = ["KnowledgeIndex", "KnownArticle", "KnownFiche", "MemoryEntry"]
 
 
 class KnownArticle(BaseModel):
@@ -36,6 +36,20 @@ class KnownFiche(BaseModel):
     keywords: list[str] = []
     used_in: list[str] = []
     digest: str = ""
+
+
+class MemoryEntry(BaseModel):
+    """One past article as shown to `/generate` (see `catalogue.py`)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    date: str
+    url: str
+    title: str
+    themes: list[str]
+    lead: str
+    sections: list[str]
+    sources: list[str]
 
 
 class KnowledgeIndex(BaseModel):
