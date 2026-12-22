@@ -16,6 +16,7 @@ from minion.generate.fakes import FakeGenerateRunner
 from minion.generate.models import AssembledContext, ValidationError, ValidationReport
 from minion.generate.ports import GenerateTransportError
 from minion.ingest.models import ScrapedSource, SourceOutcome, SourceSet
+from minion.knowledge.fakes import FakeKnowledgeBase
 from minion.logging import bind
 from minion.publish.fakes import FakeContentRepository
 from minion.steps.base import StepContext
@@ -57,7 +58,7 @@ def test_assemble_step_writes_context() -> None:
             ScrapedSource(url="https://s.io/1", outcome=SourceOutcome.ok, title="T", markdown="m")
         ]
     )
-    result = AssembleStep().run(_ctx({"sources": sources}))
+    result = AssembleStep(FakeKnowledgeBase()).run(_ctx({"sources": sources}))
     context = result.payload["context"]
     assert isinstance(context, AssembledContext)
     assert [s.url for s in context.sources] == ["https://s.io/1"]

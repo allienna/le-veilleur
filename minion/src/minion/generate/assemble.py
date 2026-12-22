@@ -60,6 +60,7 @@ def assemble_context(
                 title=title,
                 markdown=markdown,
                 theme_hint=classify(title, markdown),
+                final_url=source.final_url,
             )
         )
 

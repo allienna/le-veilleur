@@ -12,6 +12,7 @@ import base64
 import html
 import re
 from collections.abc import Mapping
+from typing import cast
 from urllib.parse import quote, unquote, urlparse
 
 from minion import secrets
@@ -191,6 +192,7 @@ def _sources_section_html(data: Mapping[str, object], article: GeneratedArticle 
     cited = extract_cited_sources(article.body, read) if article is not None else []
     cited_urls = {s.url for s in cited}
     read_urls = {s.url for s in read}
+    covered = cast("dict[str, str]", data.get("covered") or {})
     podcast_cited = _podcast_cited(data, source_set, read)
 
     excluded = sorted(
@@ -224,7 +226,13 @@ def _sources_section_html(data: Mapping[str, object], article: GeneratedArticle 
         _source_group_html(
             "Écartées avant Claude",
             [
-                _source_item_html(s.url, s.title or "", _EXCLUDED_REASONS[s.outcome])
+                _source_item_html(
+                    s.url,
+                    s.title or "",
+                    f"déjà traitée le {covered[s.url]}"
+                    if s.url in covered
+                    else _EXCLUDED_REASONS[s.outcome],
+                )
                 for s in excluded
             ],
         ),

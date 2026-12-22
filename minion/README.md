@@ -16,7 +16,7 @@ uv run python -m minion run --date 2026-09-01   # defaults to today
 | 2 | `scrape` | Fetch each URL from its origin (`httpx`, browser-like UA) and extract main content to Markdown with `trafilatura`, in-process. Detects paywalls from the raw HTML. |
 | 3 | `validate_input` | Empty mailbox → graceful `skipped/no_sources`. Otherwise require ≥5 sources OK **and** ≥50% of candidates — or ≥30 sources OK regardless of the fraction. |
 | 4 | `archive` | Write every OK source (URL, title, theme hint, 1 500-character excerpt) to a private GCS bucket, cited or not, as raw material for the digests. Before `generate`, so a failed day is still remembered. Non-blocking: soft-fails to a warning. |
-| 5 | `assemble` | De-duplicate by title (syndication guard) and trim to the input-token budget. |
+| 5 | `assemble` | Drop sources an earlier article already covered (same final URL or title, read from the site's `knowledge.json`), de-duplicate by title (syndication guard) and trim to the input-token budget. |
 | 6 | `generate` | `claude -p "/generate <context.json>"` → one JSON artefact: theme, frontmatter, body, LinkedIn post, image prompt. |
 | 7 | `validate_output` | The deterministic gate of record: length caps, frontmatter completeness, and the copyright rules. Failures are fed back and `/generate` is re-invoked. |
 | 8 | `imagen` | Imagen 4 Fast via the Gemini API → PNG. On a moderation block: one softened rewrite, then ship without an image. |

@@ -5,7 +5,8 @@ encapsulated in `GenerateStep` (it owns the runner + feedback); `ValidateOutputS
 deterministic gate of record over the report `GenerateStep` stored.
 
 Data bag contract:
-- `assemble`        -> reads `sources` + `source_weights`, writes `context: AssembledContext`
+- `assemble`        -> reads `sources` + `source_weights`, writes `context: AssembledContext`,
+                       `knowledge: KnowledgeIndex` and `covered` (source URL -> earlier date)
 - `generate`        -> reads `context`, writes `article` + `report` (GeneratedArticle/Report)
 - `validate_output` -> reads `report`, gates the run
 """
@@ -32,6 +33,9 @@ from minion.generate.models import (
 from minion.generate.ports import GenerateRunner, GenerateTransportError
 from minion.generate.validate import validate_article
 from minion.ingest.models import SourceSet
+from minion.knowledge.coverage import find_covered
+from minion.knowledge.models import KnowledgeIndex
+from minion.knowledge.ports import KnowledgeBase, KnowledgeError
 from minion.logging import BoundLogger
 from minion.models import RecentArticle, StepName
 from minion.publish.ports import ContentRepoError, ContentRepository
@@ -77,16 +81,38 @@ def _parse_article(raw: str) -> GeneratedArticle:
 
 @dataclass
 class AssembleStep:
-    """Step 5: package the validated sources into the `/generate` context bundle."""
+    """Step 5: package the validated sources into the `/generate` context bundle, leaving out
+    those an earlier article already covered."""
 
+    knowledge: KnowledgeBase
     name: StepName = StepName.assemble
+
+    def _load_knowledge(self, log: BoundLogger) -> KnowledgeIndex:
+        """What was already published; empty on failure, which only costs the run its memory."""
+        try:
+            return self.knowledge.load()
+        except KnowledgeError as exc:
+            log.warning("knowledge index unavailable", extra={"error": str(exc)[:300]})
+            return KnowledgeIndex()
 
     def run(self, ctx: StepContext) -> StepResult:
         source_set = cast("SourceSet", ctx.data.get("sources") or SourceSet(sources=[]))
         source_weights = cast("dict[str, float]", ctx.data.get("source_weights") or {})
+        knowledge = self._load_knowledge(ctx.log)
+        covered = find_covered(source_set, knowledge, before=ctx.date)
+        if covered:
+            fresh = [s for s in source_set.sources if s.url not in covered]
+            remaining = SourceSet(sources=fresh)
+            if remaining.ok_count < config.MIN_SOURCES_OK:
+                # Repeating a source beats having nothing to write from.
+                ctx.log.warning("too few fresh sources; keeping covered ones")
+                covered = {}
+            else:
+                ctx.log.info("already covered sources dropped", extra={"covered": covered})
+                source_set = remaining
         context = assemble_context(source_set, weights=source_weights, log=ctx.log)
         ctx.log.info("context assembled", extra={"sources": len(context.sources)})
-        return StepResult(payload={"context": context})
+        return StepResult(payload={"context": context, "knowledge": knowledge, "covered": covered})
 
 
 @dataclass

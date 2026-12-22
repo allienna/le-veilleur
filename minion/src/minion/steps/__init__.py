@@ -15,6 +15,7 @@ from minion.fiches.ports import FicheGenerateRunner
 from minion.generate.ports import GenerateRunner
 from minion.ingest.ports import GmailClient, ScraperClient
 from minion.intake.ports import IntakeArchive
+from minion.knowledge.ports import KnowledgeBase
 from minion.models import StepName
 from minion.podcast.ports import AudioStorage, AudioSynthesizer, ScriptWriter
 from minion.publish.ports import ContentRepository, ImageGenerator, PromptRewriter
@@ -44,6 +45,7 @@ def build_pipeline(
     audio_synthesizer: AudioSynthesizer,
     audio_storage: AudioStorage,
     intake_archive: IntakeArchive,
+    knowledge_base: KnowledgeBase,
 ) -> tuple[Step, ...]:
     """The production pipeline — every step real."""
     real: dict[StepName, Step] = {
@@ -51,7 +53,7 @@ def build_pipeline(
         StepName.scrape: ScrapeStep(client=scraper_client),
         StepName.validate_input: ValidateInputStep(),
         StepName.archive: ArchiveStep(archive=intake_archive),
-        StepName.assemble: AssembleStep(),
+        StepName.assemble: AssembleStep(knowledge=knowledge_base),
         StepName.generate: GenerateStep(runner=generate_runner, content_repo=content_repo),
         StepName.validate_output: ValidateOutputStep(),
         StepName.imagen: ImagenStep(

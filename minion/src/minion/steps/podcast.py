@@ -1,7 +1,8 @@
 """Real step: `podcast` (step 11, final).
 
 Data bag contract:
-- reads `sources` (a `SourceSet`, written by `scrape`/`validate_input`)
+- reads `sources` (a `SourceSet`, written by `scrape`/`validate_input`) and `covered` (written by
+  `assemble`: the sources an earlier article already covered, left out here too)
 - writes `podcast` (a `PodcastArtifact`) only when an episode was actually produced and committed
 
 Never raises: disabled via `PODCAST_ENABLED`, no OK sources, a script-writing failure, a
@@ -18,6 +19,7 @@ import os
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import cast
 
 from minion import config
 from minion.ingest.dedupe import dedupe_by_title
@@ -107,7 +109,8 @@ class PodcastStep:
         sources = ctx.data.get("sources")
         if not isinstance(sources, SourceSet):
             raise RuntimeError("podcast step missing a SourceSet in the data bag")
-        ok_sources = sources.ok_sources
+        covered = cast("dict[str, str]", ctx.data.get("covered") or {})
+        ok_sources = [s for s in sources.ok_sources if s.url not in covered]
         if not ok_sources:
             ctx.log.info("no OK sources; skipping podcast episode")
             return StepResult()

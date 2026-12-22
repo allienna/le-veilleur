@@ -19,6 +19,7 @@ from minion.generate.fakes import FakeGenerateRunner
 from minion.ingest.fakes import FakeGmailClient, FakeScraperClient
 from minion.ingest.models import Newsletter, ScrapedSource, SourceOutcome
 from minion.intake.fakes import FakeIntakeArchive
+from minion.knowledge.fakes import FakeKnowledgeBase
 from minion.models import Run, RunStatus
 from minion.orchestrator import run_pipeline
 from minion.podcast.fakes import FakeAudioStorage, FakeAudioSynthesizer, FakeScriptWriter
@@ -71,6 +72,7 @@ def _run(gmail: FakeGmailClient, jina: FakeScraperClient, run_store, lock_store,
         FakeAudioSynthesizer(),
         FakeAudioStorage(),
         FakeIntakeArchive(),
+        FakeKnowledgeBase(),
     )
     return run_pipeline(DATE, run_store=run_store, lock_store=lock_store, clock=clock, steps=steps)
 

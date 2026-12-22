@@ -22,6 +22,7 @@ from minion.generate.fakes import FakeGenerateRunner
 from minion.ingest.fakes import FakeGmailClient, FakeScraperClient
 from minion.ingest.models import Newsletter
 from minion.intake.fakes import FakeIntakeArchive
+from minion.knowledge.fakes import FakeKnowledgeBase
 from minion.models import RunStatus
 from minion.orchestrator import run_pipeline
 from minion.podcast.fakes import FakeAudioStorage, FakeAudioSynthesizer, FakeScriptWriter
@@ -81,6 +82,7 @@ def _pipeline(
         FakeAudioSynthesizer(),
         FakeAudioStorage(),
         FakeIntakeArchive(),
+        FakeKnowledgeBase(),
     )
 
 

@@ -18,6 +18,7 @@ from minion.fiches.ports import FicheGenerateRunner
 from minion.generate.ports import GenerateRunner
 from minion.ingest.ports import GmailClient, ScraperClient
 from minion.intake.ports import IntakeArchive
+from minion.knowledge.ports import KnowledgeBase
 from minion.logging import bind, configure_logging
 from minion.models import RunStatus
 from minion.notify.message import build_message
@@ -63,6 +64,7 @@ def build_clients() -> tuple[
     AudioSynthesizer,
     AudioStorage,
     IntakeArchive,
+    KnowledgeBase,
     Notifier,
 ]:
     """Construct the production ingestion / generation / publishing / podcast / notify clients
@@ -72,6 +74,7 @@ def build_clients() -> tuple[
     from minion.ingest.gmail import GmailReaderClient
     from minion.ingest.scraper import LocalExtractorClient
     from minion.intake.gcs import GcsIntakeArchive
+    from minion.knowledge.http import HttpKnowledgeBase
     from minion.notify.gmail import GmailNotifier
     from minion.podcast.gcs import GcsAudioStorage
     from minion.podcast.script import ClaudeScriptWriter
@@ -91,6 +94,7 @@ def build_clients() -> tuple[
         GoogleCloudTtsSynthesizer(),
         GcsAudioStorage(),
         GcsIntakeArchive(),
+        HttpKnowledgeBase(),
         GmailNotifier(),
     )
 
@@ -125,6 +129,7 @@ def run(date: str | None) -> None:
         audio_synthesizer,
         audio_storage,
         intake_archive,
+        knowledge_base,
         notifier,
     ) = build_clients()
     steps = build_pipeline(
@@ -139,6 +144,7 @@ def run(date: str | None) -> None:
         audio_synthesizer,
         audio_storage,
         intake_archive,
+        knowledge_base,
     )
     data: dict[str, object] = {}
     result = run_pipeline(

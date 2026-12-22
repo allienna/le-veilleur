@@ -50,6 +50,11 @@ adapter is real.
 shapes — if the two drift, `astro build` fails, which is the gate. Fiche frontmatter keys are
 **English** (`url`, `authors`, `keywords`, `theme`, `tone`, `used_in`); French keys break the schema.
 
+**The site serves the pipeline's memory.** `site/src/pages/knowledge.json.ts` derives one JSON index
+from the articles and fiches at each build; `minion/src/minion/knowledge/` reads it back. Git stays
+the source of truth. The two files are a contract: change them together. A run that cannot load the
+index carries on without memory.
+
 **Themes are a closed French vocabulary**, defined once in `config.THEME_PRIORITY`:
 `Data`, `Software`, `Leadership`, `Tech`, `Sécurité`, `Géopolitique`, `IA` (editorial priority
 order; IA may not lead an article — a *soft* `validate_structure` error, retried but tolerated on

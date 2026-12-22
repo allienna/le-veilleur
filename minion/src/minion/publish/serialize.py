@@ -116,6 +116,8 @@ def render_fiche(fiche: FicheDoc) -> str:
         f"date: {fiche.date}",
         f"url: {_yaml_scalar(fiche.url)}",
     ]
+    if fiche.canonical_url and fiche.canonical_url != fiche.url:
+        lines.append(f"canonical_url: {_yaml_scalar(fiche.canonical_url)}")
     if fiche.authors:
         lines.append(f"authors: {_yaml_quoted_seq(fiche.authors)}")
     lines.append(f"keywords: {_yaml_quoted_seq(fiche.keywords)}")
