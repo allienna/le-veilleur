@@ -15,6 +15,8 @@ from minion.ingest.fakes import FakeGmailClient, FakeScraperClient
 from minion.ingest.ports import GmailClient, ScraperClient
 from minion.intake.fakes import FakeIntakeArchive
 from minion.intake.ports import IntakeArchive
+from minion.knowledge.fakes import FakeKnowledgeBase
+from minion.knowledge.ports import KnowledgeBase
 from minion.notify.fakes import FakeNotifier
 from minion.notify.ports import Notifier
 from minion.podcast.fakes import FakeAudioStorage, FakeAudioSynthesizer, FakeScriptWriter
@@ -71,6 +73,7 @@ def _fake_clients(
     AudioSynthesizer,
     AudioStorage,
     IntakeArchive,
+    KnowledgeBase,
     Notifier,
 ]:
     return (
@@ -85,6 +88,7 @@ def _fake_clients(
         FakeAudioSynthesizer(),
         FakeAudioStorage(),
         FakeIntakeArchive(),
+        FakeKnowledgeBase(),
         notifier if notifier is not None else FakeNotifier(),
     )
 

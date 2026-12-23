@@ -106,6 +106,7 @@ class FichesStep:
             title=source.title,
             date=ctx.date,
             url=source.url,
+            canonical_url=source.final_url,
             authors=generated.authors,
             keywords=generated.keywords,
             theme=generated.theme,

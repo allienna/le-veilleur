@@ -37,6 +37,7 @@ class FicheDoc(BaseModel):
     title: str
     date: str
     url: str
+    canonical_url: str | None = None  # `url` after redirects, when the scrape learned it
     authors: list[str] = []
     keywords: list[str] = []
     theme: str = "Autre"

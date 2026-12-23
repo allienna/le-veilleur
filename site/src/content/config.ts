@@ -28,6 +28,7 @@ const fiches = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     url: z.string(),
+    canonical_url: z.string().optional(),
     authors: z.array(z.string()).optional(),
     keywords: z.array(z.string()).default([]),
     theme: z.string().default('Autre'),

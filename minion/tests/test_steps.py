@@ -10,6 +10,7 @@ from minion.fiches.fakes import FakeFicheGenerateRunner
 from minion.generate.fakes import FakeGenerateRunner
 from minion.ingest.fakes import FakeGmailClient, FakeScraperClient
 from minion.intake.fakes import FakeIntakeArchive
+from minion.knowledge.fakes import FakeKnowledgeBase
 from minion.logging import bind
 from minion.models import StepName
 from minion.podcast.fakes import FakeAudioStorage, FakeAudioSynthesizer, FakeScriptWriter
@@ -69,6 +70,7 @@ def test_build_pipeline_wires_real_steps_and_keeps_order() -> None:
         FakeAudioSynthesizer(),
         FakeAudioStorage(),
         FakeIntakeArchive(),
+        FakeKnowledgeBase(),
     )
     assert len(pipeline) == 11
     assert tuple(s.name for s in pipeline) == STEP_ORDER

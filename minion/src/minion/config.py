@@ -496,6 +496,13 @@ NOTEBOOK_MAX_SOURCES: int = 50
 CLOUD_RUN_REGION: str = "europe-west1"
 CLOUD_RUN_JOB_NAME: str = "minion"
 
+# --- Knowledge: what was already published --------------------------------------------------
+# The index the site derives from its own content (site/src/pages/knowledge.json.ts).
+KNOWLEDGE_INDEX_URL: str = f"{SITE_BASE_URL}/knowledge.json"
+KNOWLEDGE_TIMEOUT: timedelta = timedelta(seconds=30)
+# From this many words, an identical title is the same post even at a different final URL.
+COVERED_TITLE_MIN_WORDS: int = 4
+
 # --- Podcast: two-voice script (Claude) + Google Cloud Text-to-Speech --------------------
 # Best-effort, last in STEP_ORDER (see the fiches comment above) — never blocks the article.
 #

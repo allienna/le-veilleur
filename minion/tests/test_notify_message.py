@@ -280,6 +280,21 @@ def test_sources_section_lists_cited_read_and_excluded_sources() -> None:
     assert "down.io" not in body  # failed scrapes are not worth picking from
 
 
+def test_covered_source_says_when_it_was_covered() -> None:
+    url = "https://c.io/again"
+    source = ScrapedSource(url=url, outcome=SourceOutcome.ok, title="Again", markdown="m")
+    _, body = build_message(
+        _run(RunStatus.success, steps=[_github_success()]),
+        {
+            "article": _ARTICLE,
+            "sources": SourceSet(sources=[source]),
+            "context": AssembledContext(sources=[]),
+            "covered": {url: "2026-05-12"},
+        },
+    )
+    assert "déjà traitée le 2026-05-12" in body
+
+
 def _podcast(cited_urls: list[str]) -> PodcastArtifact:
     return PodcastArtifact(
         date=DATE, title="Ep", audio_url="https://x.io/ep.mp3", cited_urls=cited_urls

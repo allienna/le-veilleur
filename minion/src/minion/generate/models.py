@@ -7,7 +7,7 @@ Pydantic models, never a raw dict.
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ContextSource(BaseModel):
@@ -21,6 +21,9 @@ class ContextSource(BaseModel):
     # The keyword classifier's guess (generate/classify.py), shown to /generate so it sees the
     # day's mix. Empty outside `assemble` — fiches and tests build sources without one.
     theme_hint: str = ""
+    # Where `url` lands after redirects, for the fiche. Never serialized: the model must cite `url`
+    # byte for byte, and showing it a second link would invite it to cite the wrong one.
+    final_url: str | None = Field(default=None, exclude=True)
 
 
 class AssembledContext(BaseModel):
