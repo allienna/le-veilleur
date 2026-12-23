@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { withinRetentionWindow } from '../../lib/podcastWindow';
+import { episodeAudioUrl } from '../../lib/podcastWindow';
 
 export async function getStaticPaths() {
   const digests = await getCollection('digests');
@@ -20,10 +20,7 @@ const day = (date: Date, month: boolean) =>
 const sameMonth = start.getUTCMonth() === end.getUTCMonth();
 const period = `Semaine du ${day(start, !sameMonth)} au ${day(end, true)}`;
 
-// The episode shares the digest's slug. It may not exist (audio is best-effort) or be purged.
-const episode = (await getCollection('podcasts')).find((e) => e.slug === digest.slug);
-const audioUrl =
-  episode && withinRetentionWindow(episode.data.date) ? episode.data.audioUrl : undefined;
+const audioUrl = await episodeAudioUrl(digest.slug);
 ---
 
 <ArticleLayout
