@@ -551,8 +551,7 @@ PODCAST_VOICE_B: str = "fr-FR-Chirp3-HD-Puck"  # male
 # is asked to aim for it, not held to it programmatically.
 PODCAST_TARGET_DURATION: timedelta = timedelta(minutes=20)
 # Average spoken-word rate used only to turn PODCAST_TARGET_DURATION into a word-count instruction
-# for the script prompt, and to estimate PodcastArtifact.duration_seconds from the actual script
-# afterwards (no audio-duration inspection library in the dependency set).
+# for the script prompt.
 PODCAST_WORDS_PER_MINUTE: int = 150
 
 PODCAST_SCRIPT_TIMEOUT: timedelta = timedelta(minutes=9)  # one `claude -p` call
