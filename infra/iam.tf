@@ -31,7 +31,8 @@ resource "google_secret_manager_secret_iam_member" "minion_accessor" {
 
 # No project-level roles: image generation goes through the Gemini API key rather than Vertex
 # IAM, and there is no Firestore any more (run state is in-process, artefacts live in the repo).
-# The four secret bindings above are the Minion's entire authority.
+# The four secret bindings above, plus object access on the private intake bucket (intake.tf) and
+# impersonation of podcast-sa (podcast.tf), are the Minion's entire authority.
 
 # ─── Scheduler invoker SA: only run.invoker on the Job (binding lives in job.tf) ──────────
 resource "google_service_account" "scheduler_invoker" {

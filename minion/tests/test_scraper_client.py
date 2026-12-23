@@ -47,6 +47,21 @@ def test_success_returns_ok_with_title_and_markdown() -> None:
     assert src.markdown is not None and "main body paragraph" in src.markdown
 
 
+def test_final_url_follows_redirects_and_drops_campaign_tags() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "track.example":
+            return httpx.Response(302, headers={"location": "https://blog.example/p?utm_source=x"})
+        return httpx.Response(200, text=_ARTICLE_HTML, headers=_HTML_HEADERS)
+
+    client = LocalExtractorClient(
+        client=httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=True),
+        sleep=lambda _s: None,
+    )
+    [src] = client.scrape(["https://track.example/abc"])
+    assert src.url == "https://track.example/abc"  # still the identity key
+    assert src.final_url == "https://blog.example/p"
+
+
 def test_fetches_origin_url_directly() -> None:
     seen: dict[str, str] = {}
 

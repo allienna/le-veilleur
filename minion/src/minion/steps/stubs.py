@@ -18,6 +18,7 @@ _CANNED_PAYLOADS: dict[StepName, dict[str, object]] = {
     StepName.gmail: {"newsletters": []},
     StepName.scrape: {"articles": []},
     StepName.validate_input: {"valid": True, "sources": 0},
+    StepName.archive: {},
     StepName.assemble: {"context": ""},
     StepName.generate: {"article": None, "linkedin": "", "imagePrompt": ""},
     StepName.validate_output: {"valid": True},

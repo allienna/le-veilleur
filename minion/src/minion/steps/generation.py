@@ -1,6 +1,6 @@
 """The generation steps: `assemble`, `generate`, `validate_output`.
 
-Pipeline slots 4 to 6. The agentic retry loop is
+Pipeline slots 5 to 7. The agentic retry loop is
 encapsulated in `GenerateStep` (it owns the runner + feedback); `ValidateOutputStep` is the
 deterministic gate of record over the report `GenerateStep` stored.
 
@@ -77,7 +77,7 @@ def _parse_article(raw: str) -> GeneratedArticle:
 
 @dataclass
 class AssembleStep:
-    """Step 4: package the validated sources into the `/generate` context bundle."""
+    """Step 5: package the validated sources into the `/generate` context bundle."""
 
     name: StepName = StepName.assemble
 
@@ -91,7 +91,7 @@ class AssembleStep:
 
 @dataclass
 class GenerateStep:
-    """Step 5: the agentic call + validation-retry loop.
+    """Step 6: the agentic call + validation-retry loop.
 
     Owns the `GenerateRunner`. Each attempt invokes `/generate` (with its own transport-retry),
     parses + validates the artefact, and on validation failure re-invokes with the errors fed
@@ -216,7 +216,7 @@ class GenerateStep:
 
 @dataclass
 class ValidateOutputStep:
-    """Step 6: the deterministic gate of record over the stored report."""
+    """Step 7: the deterministic gate of record over the stored report."""
 
     name: StepName = StepName.validate_output
 

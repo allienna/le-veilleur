@@ -8,20 +8,21 @@ uv sync
 uv run python -m minion run --date 2026-09-01   # defaults to today
 ```
 
-## The ten steps
+## The eleven steps
 
 | # | Step | What it does |
 |---|---|---|
 | 1 | `gmail` | Pull newsletters from the dedicated inbox over the 24h ending at 06:00 Paris of the run date. Extracts candidate links, strips subscriber identifiers and `utm_*` from them (`ingest/urls.py`), and de-duplicates. |
 | 2 | `scrape` | Fetch each URL from its origin (`httpx`, browser-like UA) and extract main content to Markdown with `trafilatura`, in-process. Detects paywalls from the raw HTML. |
 | 3 | `validate_input` | Empty mailbox → graceful `skipped/no_sources`. Otherwise require ≥5 sources OK **and** ≥50% of candidates — or ≥30 sources OK regardless of the fraction. |
-| 4 | `assemble` | De-duplicate by title (syndication guard) and trim to the input-token budget. |
-| 5 | `generate` | `claude -p "/generate <context.json>"` → one JSON artefact: theme, frontmatter, body, LinkedIn post, image prompt. |
-| 6 | `validate_output` | The deterministic gate of record: length caps, frontmatter completeness, and the copyright rules. Failures are fed back and `/generate` is re-invoked. |
-| 7 | `imagen` | Imagen 4 Fast via the Gemini API → PNG. On a moderation block: one softened rewrite, then ship without an image. |
-| 8 | `github` | Commit the image, the article markdown and the LinkedIn post through the GitHub Contents API. |
-| 9 | `fiches` | One per-source analysis per *cited* source, committed to the site. Non-blocking by design. |
-| 10 | `podcast` | A two-speaker French dialogue script (`claude -p`) from the same validated sources, synthesized by Cloud Text-to-Speech and uploaded to GCS, committed as a site entry. `PODCAST_ENABLED` toggle; non-blocking by design — soft-fails to a warning on any script/TTS/GCS/commit failure. |
+| 4 | `archive` | Write every OK source (URL, title, theme hint, 1 500-character excerpt) to a private GCS bucket, cited or not, as raw material for the digests. Before `generate`, so a failed day is still remembered. Non-blocking: soft-fails to a warning. |
+| 5 | `assemble` | De-duplicate by title (syndication guard) and trim to the input-token budget. |
+| 6 | `generate` | `claude -p "/generate <context.json>"` → one JSON artefact: theme, frontmatter, body, LinkedIn post, image prompt. |
+| 7 | `validate_output` | The deterministic gate of record: length caps, frontmatter completeness, and the copyright rules. Failures are fed back and `/generate` is re-invoked. |
+| 8 | `imagen` | Imagen 4 Fast via the Gemini API → PNG. On a moderation block: one softened rewrite, then ship without an image. |
+| 9 | `github` | Commit the image, the article markdown and the LinkedIn post through the GitHub Contents API. |
+| 10 | `fiches` | One per-source analysis per *cited* source, committed to the site. Non-blocking by design. |
+| 11 | `podcast` | A two-speaker French dialogue script (`claude -p`) from the same validated sources, synthesized by Cloud Text-to-Speech and uploaded to GCS, committed as a site entry. `PODCAST_ENABLED` toggle; non-blocking by design — soft-fails to a warning on any script/TTS/GCS/commit failure. |
 
 Each step records `running` → terminal with timestamps; a raising step halts the run. A step may
 also end the run gracefully (`skipped`) or latch a warning that downgrades the final status to

@@ -47,6 +47,7 @@ class StepName(Enum):
     gmail = "gmail"
     scrape = "scrape"
     validate_input = "validate_input"
+    archive = "archive"
     assemble = "assemble"
     generate = "generate"
     validate_output = "validate_output"

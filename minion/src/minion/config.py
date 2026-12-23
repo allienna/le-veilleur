@@ -19,7 +19,7 @@ RUN_TIMEOUT: timedelta = timedelta(minutes=20)
 PARIS_TZ: ZoneInfo = ZoneInfo("Europe/Paris")
 
 
-# The ten canonical pipeline steps, in execution order (the StepName enum is declaration
+# The eleven canonical pipeline steps, in execution order (the StepName enum is declaration
 # ordered to match the pipeline).
 STEP_ORDER: tuple[StepName, ...] = tuple(StepName)
 
@@ -131,6 +131,15 @@ MIN_SOURCES_FRACTION: float = 0.5
 # (2026-09-05 burn-in: 40/100 ok, 43 failed almost entirely from two tracking-redirect hosts —
 # plenty of real material, gated out anyway).
 MIN_SOURCES_OK_UNCONDITIONAL: int = 30
+
+# --- Intake archive -----------------------------------------------------------------------
+# Every OK source, cited or not, kept for the digests. A private bucket and not this repo, which is
+# public: see minion/intake/ports.py. Created by infra/intake.tf.
+INTAKE_BUCKET_NAME: str = "veilleur-app-intake"
+INTAKE_OBJECT_TEMPLATE: str = "{date}.json"
+INTAKE_EXCERPT_CHARS: int = 1500
+INTAKE_TIMEOUT: timedelta = timedelta(seconds=30)
+INTAKE_UNAVAILABLE_WARNING: str = "intake_archive_unavailable"
 
 # --- Generation / `/generate` ------------------------------------------------------------
 

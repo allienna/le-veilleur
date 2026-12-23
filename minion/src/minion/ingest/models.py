@@ -38,6 +38,8 @@ class ScrapedSource(BaseModel):
 
     `markdown` and `title` are populated only when `outcome is SourceOutcome.ok`; a
     `paywalled` or `failed` source carries the outcome and no usable content.
+    `final_url` is where the fetch landed after redirects, cleaned like any ingested URL. `url`
+    stays the identity key everywhere; this one shows when two tracking links lead to one page.
     `failure_reason` is set only when `outcome is SourceOutcome.failed`, for diagnosing which
     failure mode (bad status, non-HTML, empty extraction, deadline) dominates a given run.
     """
@@ -45,6 +47,7 @@ class ScrapedSource(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     url: str
+    final_url: str | None = None
     outcome: SourceOutcome
     title: str | None = None
     markdown: str | None = None

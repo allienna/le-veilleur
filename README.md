@@ -19,7 +19,7 @@ Cloud Scheduler ──06:00 Europe/Paris──▶ Cloud Run Job ("the Minion")
                                               this repo ──▶ Pages ──▶ site
 ```
 
-Nine steps, each recorded to Cloud Logging. The commit *is* the publication: there is no database
+Eleven steps, each recorded to Cloud Logging. The commit *is* the publication: there is no database
 in the loop, so git is the record and a replay is `--date YYYY-MM-DD`.
 
 | Directory | What it is |
