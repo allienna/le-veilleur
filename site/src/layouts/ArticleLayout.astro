@@ -10,9 +10,10 @@ interface Props {
   minutesRead?: string;
   image?: string;
   body?: string;
+  audioUrl?: string;
 }
 
-const { title, date, themes, minutesRead, image, body } = Astro.props;
+const { title, date, themes, minutesRead, image, body, audioUrl } = Astro.props;
 
 // Parse sources and "pour aller plus loin" from markdown body
 function parseLinks(text: string): { title: string; url: string; domain: string }[] {
@@ -103,6 +104,12 @@ const imageUrl = image ? `${base}/images/${image}` : `${base}/placeholder-veille
         </p>
       </div>
     </div>
+
+    {audioUrl && (
+      <audio controls preload="none" class="w-full mb-10" src={audioUrl}>
+        <a href={audioUrl}>Télécharger l'épisode</a>
+      </audio>
+    )}
 
     {/* Body */}
     <div class="prose prose-slate max-w-none text-lg leading-relaxed
