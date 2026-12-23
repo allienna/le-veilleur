@@ -72,6 +72,7 @@ def _write_context(
         "sources": [s.model_dump() for s in context.sources],
         "feedback": list(feedback),
         "recent_history": [a.model_dump() for a in recent_history],
+        "memory": [m.model_dump() for m in context.memory],
     }
     with tempfile.NamedTemporaryFile(
         "w", suffix=".json", prefix="generate-ctx-", delete=False, encoding="utf-8"
