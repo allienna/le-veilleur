@@ -47,7 +47,7 @@ export const GET: APIRoute = async ({ props }) => {
   const { width = 0, height = 0 } = await image.metadata();
   const [top, bottom] = await bars(image);
   // The image model often leaves a pale smudge in a corner of the editions' pictures.
-  const edge = /^\d{4}-/.test(props.name) ? Math.round(width * 0.025) : 0;
+  const edge = /^\d{4}-/.test(props.name) ? Math.round(width * 0.04) : 0;
   const webp = await image
     .extract({
       left: edge,

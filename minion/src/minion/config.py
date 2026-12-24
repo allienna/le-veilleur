@@ -431,6 +431,7 @@ IMAGEN_RETRIES: int = 1
 # The style of every illustration, appended to the scene the article asks for. It goes with
 # `publish/owl.png`, the reference picture sent along so that the owl is the same one every day.
 # No moon: the page already shows the real one of that night.
+# The model copies whatever the reference picture holds: the owl must stay empty-handed there.
 # "Print", "paper" or "poster" would bring back a beige frame around the scene.
 IMAGEN_BRAND_TEMPLATE: str = (
     "Wide 16:9 flat vector-like illustration, full bleed: the night scene itself reaches all four "
@@ -440,8 +441,10 @@ IMAGEN_BRAND_TEMPLATE: str = (
     "It is always night: dark background from top to bottom, one warm light source. No beige, no "
     "cream, no paper, no frame, no margin, no border, no vignette, no 3D render, no glossy "
     "surfaces. The protagonist is the owl of the reference image, a night watchman: keep exactly "
-    "its design, its proportions, its round amber eyes, ear tufts and single tiny antenna; ignore "
-    "the reference's background and cart. The owl fills about a third of the picture's height. "
+    "its design, its proportions, its round amber eyes, ear tufts and single tiny antenna, but "
+    "change its pose: its body and its wings do what the scene says. It has one small old brass "
+    "lantern, and holds nothing that the scene does not mention. The owl fills about a third of "
+    "the picture's height, and the scene fills the frame. "
     "One clear action, few objects, readable at thumbnail size. No moon in the sky. "
     "No text, no letters, no numbers, no logos."
 )
