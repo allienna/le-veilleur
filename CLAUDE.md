@@ -50,6 +50,16 @@ adapter is real.
 shapes — if the two drift, `astro build` fails, which is the gate. Fiche frontmatter keys are
 **English** (`url`, `authors`, `keywords`, `theme`, `tone`, `used_in`); French keys break the schema.
 
+**The page lays out an article's last sections itself.** `## Aussi dans la veille`, `## Sources` and
+`## Pour aller plus loin` are taken out of the rendered body by `site/remark-article-parts.mjs` and
+read back by `site/src/lib/article.ts`. Those names and their line formats are a contract with the
+`/generate` spec: change the three together.
+
+**The site's idea is a night round.** Night ground to search, day ground to read; each edition carries
+the real moon of its night (`site/src/lib/moon.ts`); amber is for what is lit, never for text on a
+light ground. What the author writes himself (`blog`) gets no moon. Pages use the light WebP versions
+of `public/images` built by `site/src/pages/img/`; the committed PNGs stay as the pipeline made them.
+
 **The site serves the pipeline's memory.** `site/src/pages/knowledge.json.ts` derives one JSON index
 from the articles and fiches at each build; `minion/src/minion/knowledge/` reads it back. Git stays
 the source of truth. The two files are a contract: change them together. A run that cannot load the

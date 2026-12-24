@@ -39,7 +39,7 @@ export function originalUrl(url: string): string {
   }
 }
 
-function siteOf(url: string): string | undefined {
+export function siteOf(url: string): string | undefined {
   try {
     const { hostname, pathname } = new URL(url);
     if (REDIRECTS.test(hostname + pathname)) return undefined;

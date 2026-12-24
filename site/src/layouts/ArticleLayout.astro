@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 import Moon from '../components/Moon.astro';
+import Opening from '../components/Opening.astro';
 import { articleParts, byline, typeset, withNotes } from '../lib/article';
 import { dayMonth, isoDate, longDate, nightOf, tagSlug } from '../lib/night';
 import BaseLayout from './BaseLayout.astro';
@@ -43,44 +44,25 @@ const mention = body.includes(OLD_MENTION)
   ? OLD_MENTION
   : 'Article rédigé automatiquement par une IA, à partir de ma veille et de mes prises de position.';
 
-const picture = image?.replace(/\.png$/, '');
 ---
 
 <BaseLayout title={title} image={image} type="article" publishedDate={date.toISOString()}>
   <article>
-    <header class="opening night">
-      <div class="wrap">
-        <div class="words">
-          <p class="when">
-            <Moon date={date} size={44} />
-            <time datetime={dateStr}>{nightOf(date)}</time>
-          </p>
-          <h1>{typeset(title)}</h1>
-          <p class="facts">
-            {minutesRead && <span>{minutesRead.replace('min read', 'min de lecture')}</span>}
-            {themes.map((theme) => <a href={`${base}/tags/${tagSlug(theme)}`}>{theme}</a>)}
-          </p>
-          {audioUrl && (
-            <div class="listen">
-              <p>Écouter la ronde</p>
-              <audio controls preload="none" src={audioUrl}>
-                <a href={audioUrl}>Télécharger l'épisode</a>
-              </audio>
-            </div>
-          )}
+    <Opening title={title} moon={date} image={image}>
+      <time slot="when" datetime={dateStr}>{nightOf(date)}</time>
+      <p class="facts">
+        {minutesRead && <span>{minutesRead.replace('min read', 'min de lecture')}</span>}
+        {themes.map((theme) => <a href={`${base}/tags/${tagSlug(theme)}`}>{theme}</a>)}
+      </p>
+      {audioUrl && (
+        <div class="listen">
+          <p>Écouter la ronde</p>
+          <audio controls preload="none" src={audioUrl}>
+            <a href={audioUrl}>Télécharger l’épisode</a>
+          </audio>
         </div>
-        {picture && (
-          <img
-            src={`${base}/img/${picture}-1280.webp`}
-            srcset={`${base}/img/${picture}-640.webp 640w, ${base}/img/${picture}-1280.webp 1280w`}
-            sizes="(min-width: 1000px) 36rem, 100vw"
-            alt=""
-            width="1280"
-            height="720"
-          />
-        )}
-      </div>
-    </header>
+      )}
+    </Opening>
 
     <div class="wrap page">
       <div class:list={["reading", { annotated: sources.length > 0 }]} set:html={text} />
@@ -170,46 +152,6 @@ const picture = image?.replace(/\.png$/, '');
 </BaseLayout>
 
 <style>
-  .opening .wrap {
-    display: grid;
-    gap: 2rem 3.5rem;
-    align-items: center;
-    padding-block: 1.5rem 3rem;
-  }
-
-  .when {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    color: var(--on-night-soft);
-    font-size: 1.125rem;
-  }
-
-  h1 {
-    margin-top: 1.25rem;
-    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
-    line-height: 1.1;
-  }
-
-  .facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    margin-top: 1.25rem;
-    color: var(--on-night-soft);
-  }
-
-  .facts a {
-    text-decoration: underline;
-    text-decoration-color: var(--rule-night);
-    text-underline-offset: 0.3em;
-  }
-
-  .facts a:hover {
-    color: var(--on-night);
-    text-decoration-color: currentColor;
-  }
-
   .listen {
     margin-top: 1.75rem;
     max-width: 30rem;
@@ -223,12 +165,6 @@ const picture = image?.replace(/\.png$/, '');
     width: 100%;
     accent-color: var(--amber);
     color-scheme: dark;
-  }
-
-  .opening img {
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
   }
 
   .page {
@@ -442,11 +378,6 @@ const picture = image?.replace(/\.png$/, '');
   }
 
   @media (min-width: 1000px) {
-    .opening .wrap {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      padding-block: 2.5rem 4rem;
-    }
-
     /* The text and its margin, centred together */
     .reading.annotated {
       max-width: 57rem;

@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import Moon from '../components/Moon.astro';
+import NightList from '../components/NightList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { typeset } from '../lib/article';
-import { dayMonth, isoDate, longDate, nightOf, tagSlug, weekday } from '../lib/night';
+import { dayMonth, isoDate, longDate, nightOf, tagSlug } from '../lib/night';
 import { episodeAudioUrl } from '../lib/podcastWindow';
 
 const base = import.meta.env.BASE_URL;
@@ -53,11 +54,11 @@ const themes = [...count].filter(([, total]) => total > 1).sort((a, b) => b[1] -
             <time datetime={isoDate(last.data.date)}>{nightOf(last.data.date)}</time>
           </p>
           <h1><a href={`${base}/articles/${last.slug}`}>{typeset(last.data.title)}</a></h1>
-          <p class="soft">
+          <p class="facts">
             {last.data.sources ? `${last.data.sources} sources retenues` : null}
             {last.data.themes.map((theme) => <a href={`${base}/tags/${tagSlug(theme)}`}>{theme}</a>)}
           </p>
-          <a class="read" href={`${base}/articles/${last.slug}`}>Lire la ronde</a>
+          <a class="action" href={`${base}/articles/${last.slug}`}>Lire la ronde</a>
           {audioUrl && (
             <audio controls preload="none" src={audioUrl} aria-label="Écouter la dernière ronde">
               <a href={audioUrl}>Télécharger l'épisode</a>
@@ -80,20 +81,7 @@ const themes = [...count].filter(([, total]) => total > 1).sort((a, b) => b[1] -
 
       <section class="wrap week">
         <h2>Les nuits d’avant</h2>
-        <ol>
-          {week.map((night) => (
-            <li>
-              <a href={`${base}/articles/${night.slug}`}>
-                <Moon date={night.data.date} size={36} />
-                <time datetime={isoDate(night.data.date)}>
-                  {weekday(night.data.date)} {dayMonth(night.data.date)}
-                </time>
-                <span class="title">{typeset(night.data.title)}</span>
-                <span class="themes">{night.data.themes.join(', ')}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
+        <NightList nights={week} />
       </section>
 
       {posts.length > 0 && (
@@ -127,7 +115,7 @@ const themes = [...count].filter(([, total]) => total > 1).sort((a, b) => b[1] -
             </button>
           ))}
         </div>
-        <p class="readout" id="readout" aria-hidden="true">Survole une lune pour lire son titre.</p>
+        <p class="readout" id="readout" aria-hidden="true">Survolez une lune pour lire son titre.</p>
         <div class="months">
           {months.map(({ label, offset, days }) => (
             <div>
@@ -218,36 +206,8 @@ const themes = [...count].filter(([, total]) => total > 1).sort((a, b) => b[1] -
     text-underline-offset: 0.12em;
   }
 
-  .soft {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    margin-top: 1.25rem;
-    color: var(--on-night-soft);
-  }
-
-  .soft a {
-    text-decoration: underline;
-    text-decoration-color: var(--rule-night);
-    text-underline-offset: 0.3em;
-  }
-
-  .soft a:hover {
-    color: var(--on-night);
-  }
-
-  .read {
-    display: inline-block;
+  .action {
     margin-top: 1.75rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 4px;
-    background: var(--amber);
-    color: var(--night);
-    font-weight: 700;
-  }
-
-  .read:hover {
-    background: #ffc659;
   }
 
   audio {
@@ -269,44 +229,6 @@ const themes = [...count].filter(([, total]) => total > 1).sort((a, b) => b[1] -
 
   .week {
     padding-bottom: 4.5rem;
-  }
-
-  .week ol {
-    margin-top: 1rem;
-  }
-
-  .week li {
-    border-bottom: 1px solid var(--rule-night);
-  }
-
-  .week li a {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 0.125rem 1.25rem;
-    align-items: center;
-    padding-block: 1.125rem;
-  }
-
-  .week time,
-  .week .themes {
-    color: var(--on-night-soft);
-  }
-
-  .week .moon {
-    grid-row: span 3;
-  }
-
-  .week .title {
-    font-family: 'Young Serif', serif;
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-
-  .week a:hover .title {
-    text-decoration: underline;
-    text-decoration-color: var(--amber);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
   }
 
   .personal .wrap {
@@ -470,20 +392,6 @@ const themes = [...count].filter(([, total]) => total > 1).sort((a, b) => b[1] -
 
     .months {
       margin-top: 0.75rem;
-    }
-  }
-
-  @media (min-width: 860px) {
-    .week li a {
-      grid-template-columns: 36px 11rem minmax(0, 1fr) 13rem;
-    }
-
-    .week .moon {
-      grid-row: auto;
-    }
-
-    .week .themes {
-      text-align: right;
     }
   }
 

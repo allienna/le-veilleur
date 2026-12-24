@@ -70,11 +70,16 @@
 
 .night {
   --focus: var(--amber);
+  --soft: var(--on-night-soft);
+  --rule: var(--rule-night);
   background: var(--night);
   color: var(--on-night);
 }
 
 .day {
+  --focus: var(--link);
+  --soft: var(--ink-soft);
+  --rule: var(--rule-day);
   background: var(--dawn);
   color: var(--ink);
 }
@@ -226,6 +231,40 @@
   .site-head nav a {
     font-size: 0.9375rem;
   }
+}
+
+/* Under a title: reading time, authors, themes */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.25rem;
+  color: var(--soft);
+}
+
+.facts a,
+.when a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.3em;
+}
+
+.facts a:hover,
+.when a:hover {
+  text-decoration-color: currentColor;
+}
+
+.action {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  background: var(--amber);
+  color: var(--night);
+  font-weight: 700;
+}
+
+.action:hover {
+  background: #ffc659;
 }
 
 /* An article's own text */

@@ -1,7 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import FicheList from '../../components/FicheList.astro';
+import NightList from '../../components/NightList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
+import { typeset } from '../../lib/article';
+import { newestFirst, notebookLine } from '../../lib/notebook';
 
 export async function getStaticPaths() {
   const [articles, blogPosts, fiches] = await Promise.all([
@@ -10,12 +13,12 @@ export async function getStaticPaths() {
     getCollection('fiches'),
   ]);
 
-  const tagMap = new Map<string, { articles: typeof articles; blogPosts: typeof blogPosts; fiches: typeof fiches }>();
+  const tagMap = new Map<string, { label: string; articles: typeof articles; blogPosts: typeof blogPosts; fiches: typeof fiches }>();
 
   const addTag = (tag: string) => {
     const key = tag.toLowerCase().replace(/\s+/g, '-').replace(/\//g, '-');
     if (!tagMap.has(key)) {
-      tagMap.set(key, { articles: [], blogPosts: [], fiches: [] });
+      tagMap.set(key, { label: tag, articles: [], blogPosts: [], fiches: [] });
     }
     return key;
   };
@@ -47,14 +50,14 @@ export async function getStaticPaths() {
   return Array.from(tagMap.entries()).map(([tag, data]) => ({
     params: { tag },
     props: {
-      tagLabel: tag,
+      tagLabel: data.label,
       matchedArticles: data.articles.sort(
         (a, b) => b.data.date.getTime() - a.data.date.getTime()
       ),
       matchedBlogPosts: data.blogPosts.sort(
         (a, b) => b.data.date.getTime() - a.data.date.getTime()
       ),
-      matchedFiches: data.fiches,
+      matchedFiches: [...new Set(data.fiches)].sort(newestFirst),
     },
   }));
 }
@@ -69,105 +72,90 @@ interface Props {
 const { tagLabel, matchedArticles, matchedBlogPosts, matchedFiches } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
+const SHOWN = 30;
 
-// Human-readable label from slug
-const displayLabel = tagLabel.replace(/-/g, ' ');
-
-const totalArticles = matchedArticles.length + matchedBlogPosts.length;
+const isTheme = matchedFiches.some((fiche) => fiche.data.theme === tagLabel);
+const search = `${base}/fiches?${isTheme ? 'theme' : 'q'}=${encodeURIComponent(tagLabel)}`;
+const label = tagLabel.charAt(0).toUpperCase() + tagLabel.slice(1);
+const plural = (count: number, word: string) => `${count} ${word}${count > 1 ? 's' : ''}`;
+const totals = [
+  matchedArticles.length > 0 && plural(matchedArticles.length, 'nuit'),
+  matchedBlogPosts.length > 0 && plural(matchedBlogPosts.length, 'billet'),
+  matchedFiches.length > 0 && plural(matchedFiches.length, 'fiche'),
+].filter(Boolean);
 ---
 
-<BaseLayout title={`Tag : ${displayLabel}`}>
-  {/* Hero with image */}
-  <section class="w-full bg-slate-200">
-    <div class="aspect-[16/9] w-full max-h-[50vh] relative overflow-hidden">
-      <img
-        src={`${base}/images/tags.png`}
-        alt={`Tag : ${displayLabel}`}
-        class="w-full h-full object-cover"
-        width="1600"
-        height="900"
-        loading="eager"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
-    </div>
-  </section>
+<BaseLayout title={label} ground="night">
+  <div class="wrap page">
+    <h1>{typeset(label)}</h1>
+    <p class="totals">{totals.join(', ')}</p>
 
-  {/* Title card — overlapping hero */}
-  <div class="max-w-6xl mx-auto px-4 -mt-24 relative z-10 bg-background-light rounded-t-3xl pt-12 pb-8">
-    <p class="text-sm font-medium text-amber-500 uppercase tracking-widest mb-3">Tag</p>
-    <h1 class="text-4xl md:text-5xl font-black tracking-tight capitalize text-slate-900">{displayLabel}</h1>
-    <p class="text-slate-500 mt-3 text-lg">
-      {totalArticles} article{totalArticles !== 1 ? 's' : ''}
-      {matchedFiches.length > 0 && ` · ${matchedFiches.length} fiche${matchedFiches.length !== 1 ? 's' : ''}`}
-    </p>
-  </div>
+    {matchedBlogPosts.length > 0 && (
+      <section>
+        <h2>Écrit par Aurélien</h2>
+        {matchedBlogPosts.map((post) => (
+          <p class="post"><a href={`${base}/blog/${post.slug}`}>{typeset(post.data.title)}</a></p>
+        ))}
+      </section>
+    )}
 
-  {/* Content */}
-  <div class="max-w-6xl mx-auto px-6 py-12">
-    {(matchedArticles.length > 0 || matchedBlogPosts.length > 0) && (
-      <section aria-labelledby="articles-heading">
-        <div class="flex items-center justify-between border-b border-slate-200 pb-6 mb-10">
-          <h2 id="articles-heading" class="text-2xl md:text-3xl font-bold tracking-tight">Articles</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {matchedArticles.map((article) => (
-            <ArticleCard
-              slug={article.slug}
-              title={article.data.title}
-              date={article.data.date}
-              themes={article.data.themes}
-              sources={article.data.sources}
-              image={article.data.image}
-              kind="veille"
-            />
-          ))}
-          {matchedBlogPosts.map((post) => (
-            <ArticleCard
-              slug={post.slug}
-              title={post.data.title}
-              date={post.data.date}
-              themes={post.data.themes}
-              image={post.data.image}
-              href={`${base}/blog/${post.slug}`}
-              kind="blog"
-            />
-          ))}
-        </div>
+    {matchedArticles.length > 0 && (
+      <section>
+        <h2>Les nuits</h2>
+        <NightList nights={matchedArticles} years />
       </section>
     )}
 
     {matchedFiches.length > 0 && (
-      <section aria-labelledby="fiches-heading" class={totalArticles > 0 ? 'mt-16' : ''}>
-        <div class="flex items-center justify-between border-b border-slate-200 pb-6 mb-10">
-          <h2 id="fiches-heading" class="text-2xl md:text-3xl font-bold tracking-tight">Fiches sources</h2>
-        </div>
-        <ul class="space-y-3">
-          {matchedFiches.map((fiche) => (
-            <li>
-              <a
-                href={`${base}/fiches/${fiche.slug}`}
-                class="group flex items-start gap-3 p-5 rounded-xl border border-slate-200
-                  hover:border-amber-300 hover:bg-amber-50/50 transition-colors
-                  focus:outline-none focus:ring-2 focus:ring-amber-400"
-              >
-                <div class="flex-1 min-w-0">
-                  <p class="font-semibold text-slate-900 group-hover:text-slate-800">
-                    {fiche.data.title}
-                  </p>
-                  <p class="text-sm text-slate-500 truncate mt-1">{fiche.data.url}</p>
-                </div>
-                <span class="shrink-0 text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full self-start font-medium">
-                  {fiche.data.theme}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+      <section>
+        <h2>Dans le carnet du hibou</h2>
+        <FicheList lines={matchedFiches.slice(0, SHOWN).map(notebookLine)} />
+        {matchedFiches.length > SHOWN && (
+          <p class="all"><a href={search}>Chercher parmi toutes les fiches</a></p>
+        )}
       </section>
-    )}
-
-    {totalArticles === 0 && matchedFiches.length === 0 && (
-      <p class="text-slate-500 text-center py-20 text-lg">Aucun contenu trouvé pour ce tag.</p>
     )}
   </div>
 </BaseLayout>
+
+<style>
+  .page {
+    padding-block: 2.5rem 5rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+    overflow-wrap: break-word;
+  }
+
+  .totals {
+    margin-top: 0.75rem;
+    color: var(--on-night-soft);
+    font-size: 1.125rem;
+  }
+
+  section {
+    margin-top: 3rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .post {
+    margin-top: 0.75rem;
+    font-family: 'Young Serif', serif;
+    font-size: 1.25rem;
+  }
+
+  .post a,
+  .all a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .all {
+    margin-top: 2rem;
+  }
+</style>
