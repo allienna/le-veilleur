@@ -1,0 +1,27 @@
+---
+interface Props {
+  size?: number;
+}
+
+const { size = 44 } = Astro.props;
+---
+
+{/* The mark: an owl's face in the dark. Its eyes close when the round is over (see BaseLayout). */}
+<svg class="owl" width={size} height={size * 0.9} viewBox="0 0 50 45" aria-hidden="true">
+  <path
+    class="owl-head"
+    d="M4 2C11 8 17 9.5 25 9.5S39 8 46 2c2 7 2.5 14 1.5 21C46 36 36 43.5 25 43.5S4 36 2.5 23C1.5 16 2 9 4 2Z"
+  ></path>
+  <g class="owl-eyes">
+    <circle cx="15.5" cy="23.5" r="9"></circle>
+    <circle cx="34.5" cy="23.5" r="9"></circle>
+    <g class="owl-pupils">
+      <circle cx="16.5" cy="23.5" r="4.5"></circle>
+      <circle cx="33.5" cy="23.5" r="4.5"></circle>
+    </g>
+  </g>
+  <g class="owl-lids">
+    <path d="M7.5 24.5q8 6 16 0M26.5 24.5q8 6 16 0"></path>
+  </g>
+  <path class="owl-beak" d="M25 28.5l3 4-3 5-3-5Z"></path>
+</svg>

@@ -1,0 +1,30 @@
+---
+import { moonPhase } from '../lib/moon';
+
+interface Props {
+  date: Date;
+  size?: number;
+  /** Leave out the name of the phase when the text beside it already says enough. */
+  decorative?: boolean;
+}
+
+const { date, size = 24, decorative = false } = Astro.props;
+const { lit, waxing, name } = moonPhase(date);
+
+// The lit side is a half disc closed by the terminator, half an ellipse. Drawn waxing, then mirrored.
+const bulge = (10 * Math.abs(1 - 2 * lit)).toFixed(2);
+const path = `M0 -10A10 10 0 0 1 0 10A${bulge} 10 0 0 ${lit < 0.5 ? 0 : 1} 0 -10Z`;
+---
+
+<svg
+  class="moon"
+  width={size}
+  height={size}
+  viewBox="-11 -11 22 22"
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : name}
+  aria-hidden={decorative ? 'true' : undefined}
+>
+  <circle r="10" class="moon-dark"></circle>
+  <path d={path} class="moon-lit" transform={waxing ? undefined : 'scale(-1 1)'}></path>
+</svg>
