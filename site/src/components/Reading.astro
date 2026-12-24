@@ -1,0 +1,88 @@
+---
+// The text of a page, with room in its margin for the notes that `withNotes` writes.
+interface Props {
+  html: string;
+  annotated?: boolean;
+}
+
+const { html, annotated = false } = Astro.props;
+---
+
+<div class:list={['reading', { annotated }]} set:html={html} />
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.cite').forEach((button) => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+    });
+  });
+</script>
+
+<style>
+  .reading {
+    max-width: 39rem;
+    margin-inline: auto;
+  }
+
+  .reading :global(.cite) {
+    margin-left: 0.2em;
+    padding: 0 0.45em;
+    border-radius: 1em;
+    background: #dbe1f5;
+    color: var(--link);
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1.6;
+    vertical-align: 0.15em;
+  }
+
+  .reading :global(.cite:hover),
+  .reading :global(.cite[aria-expanded='true']) {
+    background: var(--link);
+    color: #fff;
+  }
+
+  .reading :global(.note) {
+    display: none;
+    margin: 0.75rem 0;
+    padding-left: 1rem;
+    border-left: 1px solid var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .reading :global(.note > span) {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .reading :global(.cite[aria-expanded='true'] + .note) {
+    display: block;
+  }
+
+  @media (min-width: 1000px) {
+    /* The text and its margin, centred together */
+    .reading.annotated {
+      max-width: 57rem;
+      padding-right: 18rem;
+    }
+
+    .reading :global(.note:not(.again)) {
+      display: block;
+      float: right;
+      clear: right;
+      width: 15rem;
+      margin: 0.3rem -18rem 1.25rem 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .reading :global(.cite:not(.again)) {
+      pointer-events: none;
+    }
+  }
+</style>

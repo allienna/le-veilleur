@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { publishedPosts } from '../lib/blog';
 import Moon from '../components/Moon.astro';
 import NightList from '../components/NightList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -13,7 +14,7 @@ const DAY = 86_400_000;
 const nights = (await getCollection('articles')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
-const posts = (await getCollection('blog')).sort(
+const posts = (await publishedPosts()).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 

@@ -1,0 +1,67 @@
+---
+import { typeset } from '../lib/article';
+import type { Further } from '../lib/article';
+
+// A list of links to read on, on night ground: « Pour aller plus loin » of an edition, the sources
+// of a blog post.
+interface Props {
+  title: string;
+  id?: string;
+  links: Further[];
+}
+
+const { title, id, links } = Astro.props;
+---
+
+<h2 id={id}>{title}</h2>
+<ul>
+  {links.map((link) => (
+    <li>
+      <a href={link.url} target="_blank" rel="noopener noreferrer">{typeset(link.title)}</a>
+      {link.site && <span class="site">{link.site}</span>}
+      {link.description && <p>{typeset(link.description)}</p>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  h2 {
+    font-size: 1.4375rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 1.25rem 3.5rem;
+    margin-top: 1.25rem;
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--on-night-soft);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-color: var(--amber);
+    text-decoration-thickness: 2px;
+  }
+
+  .site {
+    display: block;
+    color: var(--on-night-soft);
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    color: var(--on-night-soft);
+  }
+
+  @media (min-width: 760px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

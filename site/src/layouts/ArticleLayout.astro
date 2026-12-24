@@ -1,10 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import { marked } from 'marked';
+import Further from '../components/Further.astro';
 import Moon from '../components/Moon.astro';
 import Opening from '../components/Opening.astro';
+import Reading from '../components/Reading.astro';
+import Signature from '../components/Signature.astro';
 import { articleParts, byline, typeset, withNotes } from '../lib/article';
-import { dayMonth, isoDate, longDate, nightOf, tagSlug } from '../lib/night';
+import { dayMonth, isoDate, nightOf, tagSlug } from '../lib/night';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -63,7 +66,7 @@ const mention = positions.length
     </Opening>
 
     <div class="wrap page">
-      <div class:list={["reading", { annotated: sources.length > 0 }]} set:html={text} />
+      <Reading html={text} annotated={sources.length > 0} />
     </div>
 
     {(alsoSeen.length > 0 || further.length > 0) && (
@@ -92,16 +95,7 @@ const mention = positions.length
           )}
           {further.length > 0 && (
             <div class="further">
-              <h2>Pour aller plus loin</h2>
-              <ul>
-                {further.map((source) => (
-                  <li>
-                    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
-                    {source.site && <span class="site">{source.site}</span>}
-                    {source.description && <p>{typeset(source.description)}</p>}
-                  </li>
-                ))}
-              </ul>
+              <Further title="Pour aller plus loin" links={further} />
             </div>
           )}
           {fiches.length > 0 && (
@@ -117,13 +111,7 @@ const mention = positions.length
 
     <footer class="closing">
       <div class="wrap">
-        <div class="signature">
-          <img src={`${base}/img/avatar.webp`} alt="" width="48" height="48" loading="lazy" />
-          <p>
-            <strong>Aurélien Allienne</strong>, {longDate(date)}<br />
-            {typeset(mention)}
-          </p>
-        </div>
+        <Signature date={date} mention={mention} />
         <nav aria-label="Autres nuits">
           {neighbours.map(({ label, night }) => (
             <a href={`${base}/articles/${night.slug}`}>
@@ -138,15 +126,6 @@ const mention = positions.length
       </div>
     </footer>
   </article>
-
-  <script>
-    document.querySelectorAll<HTMLButtonElement>('.cite').forEach((button) => {
-      button.addEventListener('click', () => {
-        const open = button.getAttribute('aria-expanded') !== 'true';
-        button.setAttribute('aria-expanded', String(open));
-      });
-    });
-  </script>
 </BaseLayout>
 
 <style>
@@ -167,50 +146,6 @@ const mention = positions.length
 
   .page {
     padding-block: 3.5rem 4.5rem;
-  }
-
-  .reading {
-    max-width: 39rem;
-    margin-inline: auto;
-  }
-
-  .reading :global(.cite) {
-    margin-left: 0.2em;
-    padding: 0 0.45em;
-    border-radius: 1em;
-    background: #dbe1f5;
-    color: var(--link);
-    font-size: 0.75em;
-    font-weight: 700;
-    line-height: 1.6;
-    vertical-align: 0.15em;
-  }
-
-  .reading :global(.cite:hover),
-  .reading :global(.cite[aria-expanded='true']) {
-    background: var(--link);
-    color: #fff;
-  }
-
-  .reading :global(.note) {
-    display: none;
-    margin: 0.75rem 0;
-    padding-left: 1rem;
-    border-left: 1px solid var(--ink-soft);
-    font-size: 1rem;
-    line-height: 1.4;
-  }
-
-  .reading :global(.note > span) {
-    display: block;
-    margin-top: 0.25rem;
-    color: var(--ink-soft);
-    font-size: 0.9375rem;
-    overflow-wrap: anywhere;
-  }
-
-  .reading :global(.cite[aria-expanded='true'] + .note) {
-    display: block;
   }
 
   .seen .wrap {
@@ -242,7 +177,6 @@ const mention = positions.length
   }
 
   .origin a,
-  .further a,
   .notebook a {
     text-decoration: underline;
     text-decoration-color: var(--on-night-soft);
@@ -251,7 +185,6 @@ const mention = positions.length
   }
 
   .origin a:hover,
-  .further a:hover,
   .notebook a:hover {
     text-decoration-color: var(--amber);
     text-decoration-thickness: 2px;
@@ -288,30 +221,6 @@ const mention = positions.length
     margin-top: 3rem;
   }
 
-  .further h2 {
-    font-size: 1.4375rem;
-  }
-
-  .further ul {
-    display: grid;
-    gap: 1.25rem 3.5rem;
-    margin-top: 1.25rem;
-  }
-
-  .further li a {
-    font-weight: 600;
-  }
-
-  .further .site {
-    display: block;
-    color: var(--on-night-soft);
-    font-size: 0.9375rem;
-  }
-
-  .further li p {
-    color: var(--on-night-soft);
-  }
-
   .notebook {
     margin-top: 2.5rem;
   }
@@ -320,25 +229,6 @@ const mention = positions.length
     display: grid;
     gap: 2.5rem 3.5rem;
     padding-block: 3rem;
-  }
-
-  .signature {
-    display: flex;
-    gap: 1rem;
-    max-width: 34rem;
-    color: var(--ink-soft);
-  }
-
-  .signature strong {
-    color: var(--ink);
-  }
-
-  .signature img {
-    flex: none;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
   }
 
   .closing nav {
@@ -369,31 +259,8 @@ const mention = positions.length
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     }
 
-    .further ul,
     .closing .wrap {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1000px) {
-    /* The text and its margin, centred together */
-    .reading.annotated {
-      max-width: 57rem;
-      padding-right: 18rem;
-    }
-
-    .reading :global(.note:not(.again)) {
-      display: block;
-      float: right;
-      clear: right;
-      width: 15rem;
-      margin: 0.3rem -18rem 1.25rem 0;
-      padding: 0;
-      border: 0;
-    }
-
-    .reading :global(.cite:not(.again)) {
-      pointer-events: none;
     }
   }
 </style>

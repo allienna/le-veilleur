@@ -85,7 +85,8 @@ Confirm the build succeeds and the post is rendered.
 ## 7. Publish
 
 Commit the post and its image on a branch, then open a PR. A push to `main` touching `site/**`
-deploys straight to Pages, so a blog post lands the moment it merges.
+deploys straight to Pages: a blog post lands the moment it merges, or on its `date` if that is later
+(the pipeline's morning commit rebuilds the site).
 
 ```bash
 git switch -c blog/{SLUG}
