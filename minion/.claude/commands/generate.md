@@ -58,6 +58,10 @@ inside the Minion image.
 1. Read the sources and pick **one** subject: the source with the most substance for our readers (a
    mechanism, a measurement, a decision and its consequences), not the most hyped. Many of them
    should have met the problem at work: enter a niche tool through the problem they share with it.
+   Substance is not only infrastructure: how a team decided, reorganised, hired or got it wrong
+   counts as much as a benchmark. When `recent_history` shows two infrastructure articles in a row
+   and today's sources allow it, look at the Leadership and craft ones first. Between two subjects
+   of equal substance, take the one a `position` bears on.
 2. Check `memory`. If an article of the last 14 days already made this point, take another subject,
    unless today's source changes the answer; then the article says what changed.
 3. Search `background_file` for that subject. Each line is a whole fiche, so always cut the output:
@@ -250,7 +254,7 @@ proportion.
 
 ## Article structure (Markdown `body`)
 
-**700 to 1 000 words** before the Sources list, on one subject, built on one main source (two if they
+**700 to 1 000 words** before the Sources list (aim for 850; cut the secondary mechanism first), on one subject, built on one main source (two if they
 answer each other). **1 to 4 sources cited in all**: any other must confirm, contradict or qualify
 the main one. A source that does not serve the thesis goes to « Pour aller plus loin ».
 
