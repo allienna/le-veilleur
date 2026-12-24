@@ -209,7 +209,7 @@ with your community.
 
 These come from our own past articles. Do not write them:
 
-- **The tour of sources**: one source per section, joined by « même logique côté… », « un autre
+- **The tour of sources**: an article that strings one source per section, joined by « même logique côté… », « un autre
   auteur le montre à sa façon ».
 - **Praise instead of content**: « C'est précieux », « les chiffres font réfléchir », « un détail
   marquant ». Give the detail; the reader will judge.
@@ -225,7 +225,7 @@ Before (23 December, the whole treatment of its source):
 > Plus on produit vite, plus ce flou coûte cher.
 
 The figure proves nothing about speed, and nothing is explained. Either the source carries the
-subject and gets a real section, or it goes to « Pour aller plus loin ».
+subject and gets a real section, or its paragraph in « Aussi dans la veille » says what it is worth.
 
 The tone to aim for, from a post written by Aurélien (the tone, not the anecdote):
 
@@ -257,9 +257,17 @@ proportion.
 
 ## Article structure (Markdown `body`)
 
-**700 to 1 000 words** before the Sources list (aim for 850; cut the secondary mechanism first), on one subject, built on one main source (two if they
-answer each other). **1 to 4 sources cited in all**: any other must confirm, contradict or qualify
-the main one. A source that does not serve the thesis goes to « Pour aller plus loin ».
+**Five sources analysed in all**, in two parts:
+
+1. **The article**: 600 to 800 words on one subject, built on one main source (two if they answer
+   each other; a third only to confirm, contradict or qualify). When over, cut the secondary
+   mechanism first.
+2. **`## Aussi dans la veille`**: the other sources needed to reach five, one paragraph of 60 to 100
+   words each. Each is a small analysis that stands alone: what the source shows, by which mechanism
+   or figure, and what it is worth or where it stops. It opens with a bold sentence that states the
+   point, not the topic. No transition between them and no link forced with the main subject. Choose
+   different themes from it, Leadership included when the day offers it. With fewer than five
+   sources worth it, write fewer.
 
 The article moves through three things, in the order that serves it: **the news** (what happened, how
 it works, on what conditions, precisely enough that the reader need not open the source), **the
@@ -277,9 +285,19 @@ it). They are ingredients, not section names.
 
 ### {Intertitre suivant}
 
-{Contenu [[2](URL)].}
+{Contenu.}
 
 {Fin : la conséquence pratique, la limite de la thèse ou ce qu'il faudra surveiller.}
+
+## Aussi dans la veille
+
+**{Ce que cette source établit.}** {Le mécanisme ou le chiffre, puis sa portée ou sa limite [[2](URL)].}
+
+**{…}** {… [[3](URL)].}
+
+**{…}** {… [[4](URL)].}
+
+**{…}** {… [[5](URL)].}
 
 ---
 
@@ -287,6 +305,9 @@ it). They are ingredients, not section names.
 
 1. [Titre original de la source](URL)
 2. [Titre original de la source](URL)
+3. [Titre original de la source](URL)
+4. [Titre original de la source](URL)
+5. [Titre original de la source](URL)
 
 ## Pour aller plus loin
 
@@ -294,7 +315,7 @@ it). They are ingredients, not section names.
 - [Titre original](URL) — …
 ```
 
-- **2 or 3 `###` headings**, no more.
+- **2 or 3 `###` headings**, no more, all in the article itself.
 - **Title and ending: look at the last five `title` and `closing` in `memory` and do something
   else.** A question is allowed only if none of those five is one, and only if it is a real one.
   Avoid the « X. Y, non. » title.
@@ -307,7 +328,7 @@ The title must be repeated as the body's `#` H1 — same text as `frontmatter.ti
 entry must be exactly `N. [Titre](URL)` — a number, a dot, a space, a markdown link, one per line,
 nothing else on the line. It contains only sources actually used in the body.
 
-**Pour aller plus loin** holds 2 to 4 of today's other `sources`, titles in their original language,
+**Pour aller plus loin** holds 1 to 3 of today's remaining `sources`, titles in their original language,
 each with what the reader learns there. Only URLs present in `sources`: never add a link from
 memory. Fewer, or no section at all, if nothing deserves it. These are NOT counted as sources.
 

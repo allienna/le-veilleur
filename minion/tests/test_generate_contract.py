@@ -124,7 +124,7 @@ def test_spec_sources_example_is_parseable_by_count_sources() -> None:
     or every published article would claim `sources: 0`."""
     template = re.search(r"```markdown\n(.*?)```", _spec_text(), re.DOTALL)
     assert template is not None
-    assert count_sources(template.group(1)) == 2  # the two entries in the template
+    assert count_sources(template.group(1)) == 5  # the five entries in the template
 
 
 def test_env_var_override_lets_the_pipeline_run_without_gcp(monkeypatch) -> None:  # type: ignore[no-untyped-def]
