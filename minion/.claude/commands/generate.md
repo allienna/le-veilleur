@@ -182,8 +182,11 @@ with your community.
   - Say what the entry says, in words that fit the article, and nothing more: no added detail,
     place, date, figure, feeling or certainty. Never apply it to a tool or a company it does not
     name as if it were an opinion on them.
-  - With no fitting entry, write without any « je » and argue: a position backed by a reason does
-    not need one.
+  - Never paste an entry: the same sentences would come back from one article to the next. Keep its
+    facts, rewrite it into the reasoning, in two or three sentences.
+  - The article's own analysis is not an entry: no « ma lecture », « je retiendrais », « je
+    pense » around it. With no fitting entry, write without any « je » and argue: a position backed
+    by a reason does not need one.
 - **Name things**: the function, the setting, the table, the figure and what it was measured on. One
   exact detail is worth three general sentences.
   Only details the source gives: never complete one from memory.
