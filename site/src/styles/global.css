@@ -54,30 +54,41 @@
     display: none;
   }
 
-  /* « Aussi dans la veille »: original titles, presented like « Pour aller plus loin » */
+  /* « Aussi dans la veille »: one card per source. The markdown is flat, so the heading draws the
+     top of the card and the text under it draws the rest. */
+  .article-intro > h2#aussi-dans-la-veille {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .article-intro > h2#aussi-dans-la-veille ~ h3,
+  .article-intro > h2#aussi-dans-la-veille ~ p {
+    margin: 0;
+    padding: 0 1.25rem;
+    background: #fff;
+    border: 0 solid theme('colors.primary / 25%');
+    border-inline-width: 1px;
+  }
+
   .article-intro > h2#aussi-dans-la-veille ~ h3 {
-    margin-top: 1.25rem;
-    margin-bottom: 0.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid theme('colors.primary / 20%');
+    margin-top: 1rem;
+    padding-top: 1.125rem;
+    padding-bottom: 0.5rem;
+    border-top-width: 1px;
+    border-radius: 0.75rem 0.75rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.4;
   }
 
-  /* A step below the article itself: these are side readings */
-  .article-intro > h2#aussi-dans-la-veille {
-    font-size: 1.5rem;
-  }
-
   .article-intro > h2#aussi-dans-la-veille ~ p {
-    margin-top: 0;
+    padding-bottom: 1.125rem;
     font-size: 1rem;
     line-height: 1.65;
   }
 
-  .article-intro > h2#aussi-dans-la-veille + h3 {
-    border-top: 0;
-    padding-top: 0;
+  .article-intro > h2#aussi-dans-la-veille ~ p:not(:has(+ p)) {
+    border-bottom-width: 1px;
+    border-radius: 0 0 0.75rem 0.75rem;
   }
 
   .article-intro > h2#aussi-dans-la-veille ~ h3 a {
