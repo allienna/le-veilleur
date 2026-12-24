@@ -262,12 +262,13 @@ proportion.
 1. **The article**: 600 to 800 words on one subject, built on one main source (two if they answer
    each other; a third only to confirm, contradict or qualify). When over, cut the secondary
    mechanism first.
-2. **`## Aussi dans la veille`**: the other sources needed to reach five, one paragraph of 60 to 100
-   words each. Each is a small analysis that stands alone: what the source shows, by which mechanism
-   or figure, and what it is worth or where it stops. Its `###` heading, on a line
-   of its own, states the point in about ten words, not the topic. No transition between them and no link forced with the main subject. Choose
-   different themes from it, Leadership included when the day offers it. With fewer than five
-   sources worth it, write fewer.
+2. **`## Aussi dans la veille`**: the other sources needed to reach five. Each has a `###` heading,
+   its original title linked to its URL, then one paragraph of 60 to 100 words: a small analysis
+   that stands alone. The first sentence states the point; the rest gives the mechanism or the
+   figure, and what it is worth or where it stops. No `[[N](URL)]` there, the heading is the link.
+   No transition between them and no link forced with the main subject. Choose different themes from
+   it, Leadership included when the day offers it. With fewer than five sources worth it, write
+   fewer.
 
 The article moves through three things, in the order that serves it: **the news** (what happened, how
 it works, on what conditions, precisely enough that the reader need not open the source), **the
@@ -291,21 +292,21 @@ it). They are ingredients, not section names.
 
 ## Aussi dans la veille
 
-### {Ce que cette source établit}
+### [Titre original de la source 2](URL)
 
-{Le mécanisme ou le chiffre, puis sa portée ou sa limite [[2](URL)].}
+{Ce que cette source établit. Le mécanisme ou le chiffre, puis sa portée ou sa limite.}
 
-### {…}
+### [Titre original de la source 3](URL)
 
-{… [[3](URL)].}
+{…}
 
-### {…}
+### [Titre original de la source 4](URL)
 
-{… [[4](URL)].}
+{…}
 
-### {…}
+### [Titre original de la source 5](URL)
 
-{… [[5](URL)].}
+{…}
 
 ---
 

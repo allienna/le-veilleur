@@ -38,9 +38,14 @@ def _lead(article: KnownArticle) -> str:
     return ""
 
 
+def _main_text(article: KnownArticle) -> str:
+    """The article itself, without « Aussi dans la veille » and the lists of links."""
+    return re.split(r"\n(?:---|## )", article.body)[0]
+
+
 def _closing(article: KnownArticle) -> str:
     """The last prose paragraph before the Sources list, cut to MEMORY_LEAD_CHARS."""
-    prose = re.split(r"\n(?:---|## )", article.body)[0]
+    prose = _main_text(article)
     blocks = [" ".join(block.split()) for block in re.split(r"\n\s*\n", prose)]
     texts = [block for block in blocks if block and not block.startswith("#")]
     return _INLINE_REF.sub("", texts[-1])[: config.MEMORY_LEAD_CHARS] if texts else ""
@@ -57,7 +62,7 @@ def build_memory(index: KnowledgeIndex, *, before: str) -> list[MemoryEntry]:
             title=article.title,
             themes=article.themes,
             lead=_lead(article),
-            sections=_HEADING.findall(article.body),
+            sections=_HEADING.findall(_main_text(article)),
             closing=_closing(article),
             sources=[f.title for f in index.fiches if article.date in f.used_in],
         )

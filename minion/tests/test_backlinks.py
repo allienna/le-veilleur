@@ -22,6 +22,12 @@ DuckDB tenait sur un laptop [[1](https://s.example/1)]. Plus maintenant.
 ### Le moteur
 
 Texte.
+
+## Aussi dans la veille
+
+### [Une autre source](https://s.example/2)
+
+Son analyse.
 """
 
 
