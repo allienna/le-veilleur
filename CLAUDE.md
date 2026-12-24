@@ -58,7 +58,8 @@ read back by `site/src/lib/article.ts`. Those names and their line formats are a
 the build. A link in the text to one of those URLs gets its numbered note by itself (`withLinkNotes`).
 
 **A blog post waits for its date.** `site/src/lib/blog.ts` leaves posts dated ahead out of the build; the
-pipeline's morning commit rebuilds the site and puts them online. Read posts through `publishedPosts`,
+pipeline's morning commit rebuilds the site and puts them online, and `deploy.yml` also runs daily in
+case there is none. Read posts through `publishedPosts`,
 never `getCollection('blog')`.
 
 **The site's idea is a night round.** Night ground to search, day ground to read; each edition carries
