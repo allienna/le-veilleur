@@ -264,8 +264,8 @@ proportion.
    mechanism first.
 2. **`## Aussi dans la veille`**: the other sources needed to reach five, one paragraph of 60 to 100
    words each. Each is a small analysis that stands alone: what the source shows, by which mechanism
-   or figure, and what it is worth or where it stops. It opens with a bold sentence that states the
-   point, not the topic. No transition between them and no link forced with the main subject. Choose
+   or figure, and what it is worth or where it stops. Its `###` heading, on a line
+   of its own, states the point in about ten words, not the topic. No transition between them and no link forced with the main subject. Choose
    different themes from it, Leadership included when the day offers it. With fewer than five
    sources worth it, write fewer.
 
@@ -291,13 +291,21 @@ it). They are ingredients, not section names.
 
 ## Aussi dans la veille
 
-**{Ce que cette source établit.}** {Le mécanisme ou le chiffre, puis sa portée ou sa limite [[2](URL)].}
+### {Ce que cette source établit}
 
-**{…}** {… [[3](URL)].}
+{Le mécanisme ou le chiffre, puis sa portée ou sa limite [[2](URL)].}
 
-**{…}** {… [[4](URL)].}
+### {…}
 
-**{…}** {… [[5](URL)].}
+{… [[3](URL)].}
+
+### {…}
+
+{… [[4](URL)].}
+
+### {…}
+
+{… [[5](URL)].}
 
 ---
 
@@ -315,7 +323,8 @@ it). They are ingredients, not section names.
 - [Titre original](URL) — …
 ```
 
-- **2 or 3 `###` headings**, no more, all in the article itself.
+- **2 or 3 `###` headings** in the article itself, no more, then one per source in « Aussi dans la
+  veille ».
 - **Title and ending: look at the last five `title` and `closing` in `memory` and do something
   else.** A question is allowed only if none of those five is one, and only if it is a real one.
   Avoid the « X. Y, non. » title.
