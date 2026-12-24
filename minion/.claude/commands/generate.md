@@ -339,7 +339,7 @@ article. Same voice rules, including the first person. 2–3 relevant hashtags. 
 
 ## Image prompt (`image_prompt`)
 
-English, for an image model. 16:9. ≤ 1000 characters. **No text in the image, ever.**
+English, for an image model. 16:9. ≤ 1000 characters: aim for 800. **No text in the image, ever.**
 
 **Always stage the owl mascot "Le Veilleur"** as the protagonist. Character bible to reuse:
 
