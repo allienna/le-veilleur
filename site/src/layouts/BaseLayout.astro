@@ -12,7 +12,10 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   publishedDate?: string;
-  /** The page's own ground. Night is for searching, day for reading. */
+  /**
+   * The page's own ground, set on `main`. Night is for searching, day for reading. The body stays
+   * night like the header: Safari tints the top of the screen with it, not with `theme-color`.
+   */
   ground?: 'night' | 'day';
 }
 
@@ -65,7 +68,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   </head>
-  <body class={ground}>
+  <body class="night">
     <a class="skip" href="#contenu">Aller au contenu</a>
     <header class="site-head night">
       <div class="wrap">
@@ -78,7 +81,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
       </div>
     </header>
 
-    <main id="contenu">
+    <main id="contenu" class={ground}>
       <slot />
     </main>
 
