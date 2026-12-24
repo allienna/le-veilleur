@@ -28,15 +28,21 @@ import tempfile
 
 from minion import config, secrets
 from minion.ingest.models import ScrapedSource
-from minion.podcast.ports import PodcastGenerationError, PodcastScriptParseError, ScriptTurn
+from minion.podcast.ports import (
+    DAILY_BRIEF,
+    PodcastGenerationError,
+    PodcastScriptParseError,
+    ScriptTurn,
+)
 
 _INSTRUCTION = """\
 Read the file at {context_path} using your Read tool. It is a JSON array of objects, each \
 with "id", "url", "title" and "excerpt" (a short excerpt of the source's extracted content — \
 not the full article).
 
-You are writing a French two-host "deep dive" podcast script summarizing today's tech-watch \
-sources, based on those excerpts. Write a natural, conversational French dialogue between two \
+You are writing a French two-host "deep dive" podcast script. {brief}
+
+Base it on those excerpts. Write a natural, conversational French dialogue between two \
 hosts, named only "A" and "B", discussing the most interesting and important stories across \
 these sources — synthesizing across sources, not reading them one by one. Aim for roughly \
 {target_words} words total, split naturally between both speakers.
@@ -137,9 +143,13 @@ def _write_sources(sources: list[ScrapedSource]) -> str:
 class ClaudeScriptWriter:
     """`ScriptWriter` over a one-shot `claude -p` subprocess (OAuth-only env)."""
 
-    def write_script(self, sources: list[ScrapedSource], target_words: int) -> list[ScriptTurn]:
+    def write_script(
+        self, sources: list[ScrapedSource], target_words: int, brief: str = DAILY_BRIEF
+    ) -> list[ScriptTurn]:
         context_path = _write_sources(sources)
-        instruction = _INSTRUCTION.format(context_path=context_path, target_words=target_words)
+        instruction = _INSTRUCTION.format(
+            context_path=context_path, target_words=target_words, brief=brief
+        )
         try:
             result = subprocess.run(
                 [

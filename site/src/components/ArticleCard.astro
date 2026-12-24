@@ -9,7 +9,7 @@ interface Props {
   sources?: number;
   image?: string;
   href?: string;
-  kind?: 'veille' | 'blog';
+  kind?: 'veille' | 'blog' | 'hebdo';
 }
 
 const { slug, title, date, themes, sources, image, href, kind = 'veille' } = Astro.props;
@@ -30,6 +30,7 @@ const isBlog = kind === 'blog';
 
 const badgeConfig = {
   veille: { label: 'Veille', badgeClass: 'bg-primary text-slate-900' },
+  hebdo: { label: 'Hebdo', badgeClass: 'bg-amber-700 text-white' },
   blog: { label: 'Article', badgeClass: 'bg-navy-custom text-white' },
 };
 const badge = badgeConfig[kind];

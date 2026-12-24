@@ -510,6 +510,18 @@ MEMORY_WINDOW: timedelta = timedelta(days=90)
 MEMORY_LEAD_CHARS: int = 400
 MAX_BACKLINKS: int = 2
 
+# --- Weekly digest ------------------------------------------------------------------------
+DIGEST_MD_PATH_TEMPLATE: str = "site/src/content/digests/{week}.md"
+DIGEST_URL_TEMPLATE: str = f"{SITE_BASE_URL}/digests/{{week}}/"
+# Longer than CLAUDE_TIMEOUT: a week of material. Two attempts plus the podcast must fit the
+# digest Job's own timeout (infra/digest.tf).
+DIGEST_TIMEOUT: timedelta = timedelta(minutes=12)
+# Fewer articles than this is not a week worth stepping back from.
+DIGEST_MIN_ARTICLES: int = 3
+DIGEST_MAX_UNCOVERED: int = 80
+# Every daily article may be linked, some of them twice.
+DIGEST_MAX_BACKLINKS: int = 14
+
 # --- Podcast: two-voice script (Claude) + Google Cloud Text-to-Speech --------------------
 # Best-effort, last in STEP_ORDER (see the fiches comment above) — never blocks the article.
 #

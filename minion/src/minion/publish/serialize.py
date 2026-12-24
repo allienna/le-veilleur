@@ -105,6 +105,22 @@ def render_post(article: GeneratedArticle) -> str:
     return _frontmatter(lines, article.body)
 
 
+def render_digest(article: GeneratedArticle, *, start: str, end: str) -> str:
+    """Serialize a weekly digest to `site/src/content/digests/{week}.md`."""
+    fm = article.frontmatter
+    lines = [
+        f"title: {_yaml_scalar(fm.title)}",
+        f"date: {fm.date}",
+        f"start: {start}",
+        f"end: {end}",
+        f"themes: {_yaml_bare_seq(normalize_themes(fm.themes))}",
+        f"sources: {count_sources(article.body)}",
+    ]
+    if fm.image:
+        lines.append(f"image: {fm.image}")
+    return _frontmatter(lines, article.body)
+
+
 def render_fiche(fiche: FicheDoc) -> str:
     """Serialize one fiche to `site/src/content/fiches/{date}-{slug}.md`.
 

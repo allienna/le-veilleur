@@ -4,18 +4,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 
 export async function getStaticPaths() {
-  const [articles, blogPosts, fiches] = await Promise.all([
+  const [articles, blogPosts, digests, fiches] = await Promise.all([
     getCollection('articles'),
     getCollection('blog'),
+    getCollection('digests'),
     getCollection('fiches'),
   ]);
 
-  const tagMap = new Map<string, { articles: typeof articles; blogPosts: typeof blogPosts; fiches: typeof fiches }>();
+  const tagMap = new Map<string, { articles: typeof articles; blogPosts: typeof blogPosts; digests: typeof digests; fiches: typeof fiches }>();
 
   const addTag = (tag: string) => {
     const key = tag.toLowerCase().replace(/\s+/g, '-').replace(/\//g, '-');
     if (!tagMap.has(key)) {
-      tagMap.set(key, { articles: [], blogPosts: [], fiches: [] });
+      tagMap.set(key, { articles: [], blogPosts: [], digests: [], fiches: [] });
     }
     return key;
   };
@@ -31,6 +32,13 @@ export async function getStaticPaths() {
     for (const theme of post.data.themes) {
       const key = addTag(theme);
       tagMap.get(key)!.blogPosts.push(post);
+    }
+  }
+
+  for (const digest of digests) {
+    for (const theme of digest.data.themes) {
+      const key = addTag(theme);
+      tagMap.get(key)!.digests.push(digest);
     }
   }
 
@@ -54,6 +62,9 @@ export async function getStaticPaths() {
       matchedBlogPosts: data.blogPosts.sort(
         (a, b) => b.data.date.getTime() - a.data.date.getTime()
       ),
+      matchedDigests: data.digests.sort(
+        (a, b) => b.data.date.getTime() - a.data.date.getTime()
+      ),
       matchedFiches: data.fiches,
     },
   }));
@@ -63,17 +74,18 @@ interface Props {
   tagLabel: string;
   matchedArticles: Awaited<ReturnType<typeof getCollection<'articles'>>>;
   matchedBlogPosts: Awaited<ReturnType<typeof getCollection<'blog'>>>;
+  matchedDigests: Awaited<ReturnType<typeof getCollection<'digests'>>>;
   matchedFiches: Awaited<ReturnType<typeof getCollection<'fiches'>>>;
 }
 
-const { tagLabel, matchedArticles, matchedBlogPosts, matchedFiches } = Astro.props;
+const { tagLabel, matchedArticles, matchedBlogPosts, matchedDigests, matchedFiches } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
 
 // Human-readable label from slug
 const displayLabel = tagLabel.replace(/-/g, ' ');
 
-const totalArticles = matchedArticles.length + matchedBlogPosts.length;
+const totalArticles = matchedArticles.length + matchedBlogPosts.length + matchedDigests.length;
 ---
 
 <BaseLayout title={`Tag : ${displayLabel}`}>
@@ -104,12 +116,24 @@ const totalArticles = matchedArticles.length + matchedBlogPosts.length;
 
   {/* Content */}
   <div class="max-w-6xl mx-auto px-6 py-12">
-    {(matchedArticles.length > 0 || matchedBlogPosts.length > 0) && (
+    {totalArticles > 0 && (
       <section aria-labelledby="articles-heading">
         <div class="flex items-center justify-between border-b border-slate-200 pb-6 mb-10">
           <h2 id="articles-heading" class="text-2xl md:text-3xl font-bold tracking-tight">Articles</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          {matchedDigests.map((digest) => (
+            <ArticleCard
+              slug={digest.slug}
+              title={digest.data.title}
+              date={digest.data.date}
+              themes={digest.data.themes}
+              sources={digest.data.sources}
+              image={digest.data.image}
+              href={`${base}/digests/${digest.slug}`}
+              kind="hebdo"
+            />
+          ))}
           {matchedArticles.map((article) => (
             <ArticleCard
               slug={article.slug}

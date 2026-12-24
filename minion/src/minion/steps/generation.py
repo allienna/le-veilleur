@@ -75,7 +75,7 @@ def _extract_json_object(raw: str) -> object:
     raise json.JSONDecodeError("no JSON object found in artefact output", raw, 0)
 
 
-def _parse_article(raw: str) -> GeneratedArticle:
+def parse_article(raw: str) -> GeneratedArticle:
     """Parse the runner's artefact text into a `GeneratedArticle` (raises on malformed output)."""
     return GeneratedArticle.model_validate(_extract_json_object(raw))
 
@@ -182,7 +182,7 @@ class GenerateStep:
             if invocation.tokens is not None:
                 tokens = (tokens or 0) + invocation.tokens
             try:
-                article = _parse_article(invocation.text)
+                article = parse_article(invocation.text)
             except (json.JSONDecodeError, PydanticValidationError) as exc:
                 last_errors = [ValidationError(code="unparseable_output", message=str(exc)[:200])]
                 feedback = [e.message for e in last_errors]
@@ -212,7 +212,11 @@ class GenerateStep:
                     extra={"attempt": attempt, "errors": [e.code for e in report.errors]},
                 )
                 article = article.model_copy(
-                    update={"body": strip_invalid_backlinks(article.body, context.memory)}
+                    update={
+                        "body": strip_invalid_backlinks(
+                            article.body, {entry.url for entry in context.memory}
+                        )
+                    }
                 )
                 report = ValidationReport(errors=[])
             if report.ok:

@@ -12,6 +12,11 @@ default:
 run DATE="":
     uv --project minion run python -m minion run {{ if DATE == "" { "" } else { "--date " + DATE } }}
 
+# Runs inside minion/, where `claude` finds the /digest command.
+# Write WEEK's digest (e.g. 2026-W51) under data/digest/ without publishing anything.
+digest-dry-run WEEK:
+    cd minion && uv run python -m minion digest --week {{ WEEK }} --dry-run ../data/digest
+
 # Lint, format-check, type-check and test the pipeline — the same gates CI runs.
 check:
     cd minion && uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run pytest
@@ -34,7 +39,7 @@ image:
     docker buildx build --platform linux/amd64 -t le-veilleur-minion:dev --load minion/
     ./scripts/image-smoke.sh le-veilleur-minion:dev
 
-# Build, push, and bump the Cloud Run Job image.
+# Build, push, and bump the image of both Cloud Run Jobs.
 deploy:
     ./scripts/deploy-minion.sh
 
@@ -46,6 +51,11 @@ secrets:
 run-cloud DATE="":
     gcloud run jobs execute minion --region=europe-west1 --wait \
       {{ if DATE == "" { "" } else { "--args=run,--date," + DATE } }}
+
+# Execute the deployed digest Job once for WEEK (defaults to the current ISO week). Publishes.
+digest-cloud WEEK="":
+    gcloud run jobs execute minion-digest --region=europe-west1 --wait \
+      {{ if WEEK == "" { "" } else { "--args=digest,--week," + WEEK } }}
 
 # ── Infra ─────────────────────────────────────────────────────────
 

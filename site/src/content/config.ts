@@ -47,4 +47,18 @@ const podcasts = defineCollection({
   }),
 });
 
-export const collections = { articles, blog, fiches, podcasts };
+// One digest per ISO week, filed as `2026-w51.md`. Kept out of `articles`, whose slugs are dates.
+const digests = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    start: z.coerce.date(),
+    end: z.coerce.date(),
+    themes: z.array(z.string()).default([]),
+    sources: z.number().optional(),
+    image: z.string().optional(),
+  }),
+});
+
+export const collections = { articles, blog, digests, fiches, podcasts };

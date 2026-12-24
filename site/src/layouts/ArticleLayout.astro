@@ -10,10 +10,12 @@ interface Props {
   minutesRead?: string;
   image?: string;
   body?: string;
+  /** Set on a weekly digest: the period it covers, e.g. « Semaine du 14 au 20 décembre ». */
+  period?: string;
   audioUrl?: string;
 }
 
-const { title, date, themes, minutesRead, image, body, audioUrl } = Astro.props;
+const { title, date, themes, minutesRead, image, body, period, audioUrl } = Astro.props;
 
 // Parse sources and "pour aller plus loin" from markdown body
 function parseLinks(text: string): { title: string; url: string; domain: string }[] {
@@ -52,7 +54,8 @@ const base = import.meta.env.BASE_URL;
 const dateStr = date.toISOString().slice(0, 10);
 
 const allFiches = await getCollection('fiches');
-const linkedFiches = allFiches.filter((f) => f.data.used_in.includes(dateStr));
+// A digest is dated like its Sunday, whose fiches belong to that day's article.
+const linkedFiches = period ? [] : allFiches.filter((f) => f.data.used_in.includes(dateStr));
 
 const formattedDate = date.toLocaleDateString('fr-FR', {
   day: '2-digit',
@@ -84,7 +87,7 @@ const imageUrl = image ? `${base}/images/${image}` : `${base}/placeholder-veille
 
     {/* Badge + Tags */}
     <div class="flex flex-wrap items-center gap-2 mb-6">
-      <span class="px-3 py-1 rounded-full bg-primary/20 text-amber-700 text-xs font-bold uppercase tracking-widest">Veille</span>
+      <span class="px-3 py-1 rounded-full bg-primary/20 text-amber-700 text-xs font-bold uppercase tracking-widest">{period ? 'Hebdo' : 'Veille'}</span>
       {themes.map((theme) => <TagPill tag={theme} />)}
     </div>
 
@@ -99,6 +102,7 @@ const imageUrl = image ? `${base}/images/${image}` : `${base}/placeholder-veille
       <div>
         <p class="font-bold text-slate-900">Aurélien Allienne</p>
         <p class="text-sm text-slate-500">
+          {period && <span>{period} • </span>}
           Publié le <time datetime={dateStr}>{formattedDate}</time>
           {minutesRead && <span> • {minutesRead.replace('min read', 'min de lecture')}</span>}
         </p>

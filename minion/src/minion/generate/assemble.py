@@ -19,7 +19,7 @@ from minion.ingest.models import SourceSet
 from minion.logging import BoundLogger
 
 
-def _ai_cap(non_ai: int) -> int:
+def ai_cap(non_ai: int) -> int:
     """How many IA-hinted sources keep the context at or under MAX_AI_SOURCE_FRACTION.
 
     Floored at MIN_AI_SOURCES_KEPT, so a day whose inbox is nearly all GenAI still yields
@@ -44,7 +44,7 @@ def assemble_context(
     title-attribution check flag the other, uncited duplicate as "referenced but not linked"
     (2026-07-31 burn-in).
 
-    Each survivor gets a keyword `theme_hint`; IA-hinted sources beyond `_ai_cap` are dropped,
+    Each survivor gets a keyword `theme_hint`; IA-hinted sources beyond `ai_cap` are dropped,
     lowest weight first, so GenAI cannot crowd out the Data/Software/Leadership material the
     editorial line asks for.
     """
@@ -65,7 +65,7 @@ def assemble_context(
         )
 
     ai_total = sum(c.theme_hint == "IA" for c in candidates)
-    ai_allowed = _ai_cap(len(candidates) - ai_total)
+    ai_allowed = ai_cap(len(candidates) - ai_total)
     if ai_total > ai_allowed:
         kept_ai = 0
         mixed: list[ContextSource] = []

@@ -52,13 +52,13 @@ def test_memory_keeps_the_window_most_recent_first() -> None:
 
 
 def test_strip_keeps_valid_links_and_unlinks_the_rest() -> None:
-    memory = [_entry("2026-12-01"), _entry("2026-12-02"), _entry("2026-12-03")]
+    known = {_url("2026-12-01"), _url("2026-12-02"), _url("2026-12-03")}
     body = (
         f"[un]({_url('2026-12-01')}) [faux]({_url('2020-01-01')}) [deux]({_url('2026-12-02')}) "
         f"[trois]({_url('2026-12-03')}) [ext](https://x.io)\n\n## Sources\n\n"
         f"1. [Passé]({_url('2026-12-01')})\n"
     )
-    assert strip_invalid_backlinks(body, memory) == (
+    assert strip_invalid_backlinks(body, known) == (
         f"[un]({_url('2026-12-01')}) faux [deux]({_url('2026-12-02')}) trois [ext](https://x.io)"
         "\n\n## Sources\n\n1. Passé\n"
     )
