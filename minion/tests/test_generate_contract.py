@@ -14,7 +14,7 @@ from pathlib import Path
 
 from minion import config
 from minion.generate.models import GeneratedArticle
-from minion.knowledge.models import MemoryEntry
+from minion.knowledge.models import BackgroundFiche, MemoryEntry
 from minion.publish.serialize import count_sources
 
 SPEC = Path(__file__).resolve().parents[1] / ".claude" / "commands" / "generate.md"
@@ -95,6 +95,9 @@ def test_spec_documents_memory_and_its_limits() -> None:
     spec = _spec_text()
     for field in MemoryEntry.model_fields:
         assert f'"{field}"' in spec, f"memory field {field!r} missing from the spec's input shape"
+    for field in BackgroundFiche.model_fields:
+        assert f'"{field}"' in spec, f"background field {field!r} missing from the spec"
+    assert '"background_file"' in spec
     assert f"**0 to {config.MAX_BACKLINKS} rappels" in spec
 
 

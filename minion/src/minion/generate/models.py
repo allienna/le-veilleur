@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from minion.knowledge.models import MemoryEntry
+from minion.knowledge.models import BackgroundFiche, MemoryEntry
 
 
 class ContextSource(BaseModel):
@@ -36,6 +36,13 @@ class AssembledContext(BaseModel):
     sources: list[ContextSource]
     # Past articles today's one may point back to; empty when the knowledge index is unavailable.
     memory: list[MemoryEntry] = []
+    # Every past fiche, for /generate to search; written to a file of its own (generate/runner.py).
+    background: list[BackgroundFiche] = []
+
+    @property
+    def past_urls(self) -> set[str]:
+        """The past articles today's one may link to."""
+        return {m.url for m in self.memory} | {u for f in self.background for u in f.articles}
 
 
 class ArticleFrontmatter(BaseModel):

@@ -508,7 +508,7 @@ COVERED_TITLE_MIN_WORDS: int = 4
 # The past articles /generate may point back to, and how many of them one article may link.
 MEMORY_WINDOW: timedelta = timedelta(days=90)
 MEMORY_LEAD_CHARS: int = 400
-MAX_BACKLINKS: int = 2
+MAX_BACKLINKS: int = 3
 
 # --- Podcast: two-voice script (Claude) + Google Cloud Text-to-Speech --------------------
 # Best-effort, last in STEP_ORDER (see the fiches comment above) — never blocks the article.
