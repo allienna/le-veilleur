@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { publishedPosts } from '../../lib/blog';
 import FicheList from '../../components/FicheList.astro';
 import NightList from '../../components/NightList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -9,7 +10,7 @@ import { newestFirst, notebookLine } from '../../lib/notebook';
 export async function getStaticPaths() {
   const [articles, blogPosts, fiches] = await Promise.all([
     getCollection('articles'),
-    getCollection('blog'),
+    publishedPosts(),
     getCollection('fiches'),
   ]);
 

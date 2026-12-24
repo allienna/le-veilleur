@@ -1,11 +1,12 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
+import { publishedPosts } from '../lib/blog';
 
 export async function GET(context: APIContext) {
   const [articles, blogPosts] = await Promise.all([
     getCollection('articles'),
-    getCollection('blog'),
+    publishedPosts(),
   ]);
 
   // context.site is the origin only; the site lives under `base` (/le-veilleur).
