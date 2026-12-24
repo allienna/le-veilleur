@@ -3,7 +3,7 @@ import { toString } from 'mdast-util-to-string';
 const LAID_OUT_BY_THE_PAGE = ['Aussi dans la veille', 'Sources', 'Pour aller plus loin'];
 
 // Keeps the article itself: its title and the sections above are rendered by ArticleLayout (see
-// src/lib/article.ts), as is the mention of AI that older articles end with.
+// src/lib/article.ts), and the mention of AI that older articles end with is dropped.
 export function remarkArticleParts() {
   return function (tree, file) {
     if (!file.path?.includes('/content/articles/')) return;

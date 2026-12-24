@@ -15,9 +15,10 @@ interface Props {
   image?: string;
   body?: string;
   audioUrl?: string;
+  positions?: string[];
 }
 
-const { title, date, themes, minutesRead, image, body = '', audioUrl } = Astro.props;
+const { title, date, themes, minutesRead, image, body = '', audioUrl, positions = [] } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
 const dateStr = isoDate(date);
@@ -36,14 +37,11 @@ const neighbours = [
 
 const text = withNotes(typeset(await Astro.slots.render('default')), sources);
 
-// Older articles end with their own mention, which `remark-article-parts.mjs` takes out of the body:
-// they keep showing that one.
-const OLD_MENTION =
-  "Cet article a été rédigé en m'appuyant sur une IA pour m'aider à synthétiser et structurer ma veille. Les idées, le choix des sources et la relecture restent les miens.";
-const mention = body.includes(OLD_MENTION)
-  ? OLD_MENTION
-  : 'Article rédigé automatiquement par une IA, à partir de ma veille et de mes prises de position.';
-
+// The only place that says how articles are written. The mention older articles end with, which
+// claimed a human proofreading, is taken out of the body by `remark-article-parts.mjs`.
+const mention = positions.length
+  ? 'Article rédigé automatiquement par une IA, à partir de ma veille et de mes prises de position.'
+  : 'Article rédigé automatiquement par une IA, à partir de ma veille.';
 ---
 
 <BaseLayout title={title} image={image} type="article" publishedDate={date.toISOString()}>
