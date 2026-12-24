@@ -64,8 +64,23 @@ def _build_env() -> dict[str, str]:
     return env
 
 
+def _write_background(context: AssembledContext) -> str | None:
+    """Write the past fiches one JSON object per line, so a grep returns whole fiches."""
+    if not context.background:
+        return None
+    with tempfile.NamedTemporaryFile(
+        "w", suffix=".jsonl", prefix="generate-bg-", delete=False, encoding="utf-8"
+    ) as handle:
+        for fiche in context.background:
+            handle.write(json.dumps(fiche.model_dump(), ensure_ascii=False) + "\n")
+        return handle.name
+
+
 def _write_context(
-    context: AssembledContext, feedback: list[str], recent_history: list[RecentArticle]
+    context: AssembledContext,
+    feedback: list[str],
+    recent_history: list[RecentArticle],
+    background_path: str | None = None,
 ) -> str:
     """Serialize the context + feedback + recent history to a temp JSON file; return its path."""
     payload = {
@@ -73,6 +88,8 @@ def _write_context(
         "feedback": list(feedback),
         "recent_history": [a.model_dump() for a in recent_history],
         "memory": [m.model_dump() for m in context.memory],
+        "positions": [p.model_dump() for p in context.positions],
+        "background_file": background_path,
     }
     with tempfile.NamedTemporaryFile(
         "w", suffix=".json", prefix="generate-ctx-", delete=False, encoding="utf-8"
@@ -90,7 +107,8 @@ class ClaudeGenerateRunner:
         feedback: list[str],
         recent_history: list[RecentArticle] | None = None,
     ) -> GenerateInvocation:
-        context_path = _write_context(context, feedback, recent_history or [])
+        background_path = _write_background(context)
+        context_path = _write_context(context, feedback, recent_history or [], background_path)
         argv = [
             f"/generate {context_path}" if part == "/generate" else part
             for part in config.CLAUDE_CMD
@@ -110,8 +128,9 @@ class ClaudeGenerateRunner:
             raise GenerateTransportError("claude /generate timed out") from exc
         finally:
             # Don't let cleanup mask a subprocess/timeout error if the temp file is already gone.
-            with contextlib.suppress(FileNotFoundError):
-                os.unlink(context_path)
+            for path in filter(None, (context_path, background_path)):
+                with contextlib.suppress(FileNotFoundError):
+                    os.unlink(path)
 
         if result.returncode != 0:
             # claude `--output-format json` reports auth / usage / API errors in the stdout

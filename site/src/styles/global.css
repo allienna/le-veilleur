@@ -49,6 +49,46 @@
     display: none;
   }
 
+  /* The rule before the hidden Sources would double the border of « Pour aller plus loin » */
+  .article-intro > hr:has(+ h2#sources) {
+    display: none;
+  }
+
+  /* « Aussi dans la veille »: original titles, presented like « Pour aller plus loin » */
+  .article-intro > h2#aussi-dans-la-veille ~ h3 {
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid theme('colors.primary / 20%');
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  /* A step below the article itself: these are side readings */
+  .article-intro > h2#aussi-dans-la-veille {
+    font-size: 1.5rem;
+  }
+
+  .article-intro > h2#aussi-dans-la-veille ~ p {
+    margin-top: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .article-intro > h2#aussi-dans-la-veille + h3 {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .article-intro > h2#aussi-dans-la-veille ~ h3 a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .article-intro > h2#aussi-dans-la-veille ~ h3 a:hover {
+    text-decoration: underline;
+  }
+
   .article-intro>p:first-child {
     font-weight: 300 !important;
     font-style: italic;

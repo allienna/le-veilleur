@@ -70,6 +70,13 @@ from what the article actually cites — which means the Sources list format
 runtime executes and what ships in the image. `tests/test_generate_contract.py` asserts it agrees
 with the Pydantic models, the caps and the theme allowlist — keep them in step.
 
+**An article's « je » comes from the notebook, never from the model.**
+`minion/src/minion/voice/positions.md` holds the author's positions, each validated by the author; the
+article declares the ones it used (`positions` in its frontmatter), and a `vécu` rests for 60 days.
+The repo is public: only what could be published goes there, with no recognisable client. The AI
+mention lives only in `site/src/layouts/ArticleLayout.astro`. Style is measured in the `article
+style` log line (`generate/style.py`), never enforced; `unbackedFirstPerson` should stay at 0.
+
 **`ANTHROPIC_API_KEY` must stay absent.** `secrets.py` raises at import if it is set, and every
 `claude` subprocess strips it and injects `CLAUDE_CODE_OAUTH_TOKEN` instead. The API-key path is a
 documented break-glass (`infra/RUNBOOK.md` §3c), not a toggle.

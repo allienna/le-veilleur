@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from minion.knowledge.models import MemoryEntry
+from minion.knowledge.models import BackgroundFiche, MemoryEntry
+from minion.voice import OfferedPosition
 
 
 class ContextSource(BaseModel):
@@ -36,6 +37,20 @@ class AssembledContext(BaseModel):
     sources: list[ContextSource]
     # Past articles today's one may point back to; empty when the knowledge index is unavailable.
     memory: list[MemoryEntry] = []
+    # Every past fiche, for /generate to search; written to a file of its own (generate/runner.py).
+    background: list[BackgroundFiche] = []
+    # What the author thinks and lived: the only source of a « je ».
+    positions: list[OfferedPosition] = []
+
+    @property
+    def past_urls(self) -> set[str]:
+        """The past articles today's one may link to."""
+        return {m.url for m in self.memory} | {u for f in self.background for u in f.articles}
+
+    @property
+    def position_ids(self) -> set[str]:
+        """The notebook entries today's article may declare."""
+        return {p.id for p in self.positions}
 
 
 class ArticleFrontmatter(BaseModel):
@@ -52,6 +67,8 @@ class ArticleFrontmatter(BaseModel):
     title: str
     date: str
     themes: list[str]
+    # Ids of the notebook entries (minion/voice) the article draws on.
+    positions: list[str] = []
     image: str = ""
 
 

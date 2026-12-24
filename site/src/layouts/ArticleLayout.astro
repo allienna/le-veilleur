@@ -60,6 +60,14 @@ const formattedDate = date.toLocaleDateString('fr-FR', {
   year: 'numeric',
 });
 
+// Older articles end with their own mention, which the stylesheet hides with everything after
+// « Sources »: they keep showing that one.
+const OLD_MENTION =
+  "Cet article a été rédigé en m'appuyant sur une IA pour m'aider à synthétiser et structurer ma veille. Les idées, le choix des sources et la relecture restent les miens.";
+const mention = body?.includes(OLD_MENTION)
+  ? OLD_MENTION
+  : 'Article rédigé automatiquement par une IA, à partir de ma veille et de mes prises de position.';
+
 const imageUrl = image ? `${base}/images/${image}` : `${base}/placeholder-veilleur.svg`;
 ---
 
@@ -120,6 +128,7 @@ const imageUrl = image ? `${base}/images/${image}` : `${base}/placeholder-veille
       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-4 prose-blockquote:py-2 prose-blockquote:italic prose-blockquote:text-2xl prose-blockquote:font-light prose-blockquote:text-slate-600
       prose-p:text-slate-700 prose-p:leading-relaxed
       prose-li:text-slate-700
+      prose-code:before:content-none prose-code:after:content-none
       article-intro
       prose-h1:hidden">
       <slot />
@@ -163,7 +172,7 @@ const imageUrl = image ? `${base}/images/${image}` : `${base}/placeholder-veille
 
     {/* Disclaimer */}
     <p class="mt-16 pt-8 border-t border-slate-200 text-sm italic text-slate-400">
-      Cet article a été rédigé en m'appuyant sur une IA pour m'aider à synthétiser et structurer ma veille. Les idées, le choix des sources et la relecture restent les miens.
+      {mention}
     </p>
   </article>
 

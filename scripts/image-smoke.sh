@@ -35,6 +35,9 @@ run "mkdir -p \"\$HOME/.claude/session-env\" && echo '~/.claude writable'"
 echo ">> minion CLI resolves"
 run "python -m minion --help >/dev/null && echo 'minion --help ok'"
 
+echo ">> notebook of positions packaged"
+run "python -c 'from minion.voice import load_positions; load_positions()' && echo 'positions ok'"
+
 echo ">> running as non-root"
 run "test \"\$(id -u)\" != '0' && echo \"uid=\$(id -u) ($(whoami 2>/dev/null || echo minion))\""
 

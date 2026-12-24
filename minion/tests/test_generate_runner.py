@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import subprocess
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -17,6 +18,7 @@ from minion.generate import runner as runner_mod
 from minion.generate.models import AssembledContext, ContextSource
 from minion.generate.ports import GenerateTransportError
 from minion.generate.runner import ClaudeGenerateRunner
+from minion.knowledge.models import BackgroundFiche
 from minion.models import RecentArticle
 
 CONTEXT = AssembledContext(
@@ -48,6 +50,8 @@ def _capture(monkeypatch: pytest.MonkeyPatch, result: Any) -> dict[str, Any]:
         ctx_arg = next(a for a in argv if a.startswith("/generate "))
         with open(ctx_arg.split(" ", 1)[1], encoding="utf-8") as handle:
             captured["payload"] = json.load(handle)
+        if background := captured["payload"]["background_file"]:
+            captured["background"] = Path(background).read_text(encoding="utf-8").splitlines()
         if isinstance(result, Exception):
             raise result
         return result
@@ -126,6 +130,25 @@ def test_missing_recent_history_defaults_to_empty_list(monkeypatch: pytest.Monke
     cap = _capture(monkeypatch, _Completed(returncode=0, stdout="{}"))
     ClaudeGenerateRunner().invoke(CONTEXT, [])
     assert cap["payload"]["recent_history"] == []
+
+
+def test_background_is_a_searchable_file_removed_afterwards(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fiche = BackgroundFiche(
+        date="2026-12-04", title="Été", theme="Data", keywords=[], digest="a\nb", articles=["u"]
+    )
+    cap = _capture(monkeypatch, _Completed(returncode=0, stdout="{}"))
+    ClaudeGenerateRunner().invoke(CONTEXT.model_copy(update={"background": [fiche] * 2}), [])
+    assert [json.loads(line) for line in cap["background"]] == [fiche.model_dump()] * 2
+    assert "Été" in cap["background"][0]  # accents unescaped, or a French grep finds nothing
+    assert not Path(cap["payload"]["background_file"]).exists()
+
+
+def test_no_background_gives_a_null_path(monkeypatch: pytest.MonkeyPatch) -> None:
+    cap = _capture(monkeypatch, _Completed(returncode=0, stdout="{}"))
+    ClaudeGenerateRunner().invoke(CONTEXT, [])
+    assert cap["payload"]["background_file"] is None
 
 
 def test_binary_missing_raises_transport_error(monkeypatch: pytest.MonkeyPatch) -> None:
