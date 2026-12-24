@@ -205,9 +205,10 @@ NON_DOMINANT_THEME: str = "IA"
 
 # Validation codes that trigger the retry loop but are tolerated on the last attempt: an
 # editorial preference is not worth losing the day's article over.
-# `invalid_backlink` is tolerated differently: the offending links are removed first.
+# `invalid_backlink` and `unknown_position` are tolerated differently: the offending links and
+# declarations are removed first.
 SOFT_VALIDATION_CODES: frozenset[str] = frozenset(
-    {"ai_dominant_theme", "weekly_framing", "invalid_backlink"}
+    {"ai_dominant_theme", "weekly_framing", "invalid_backlink", "unknown_position"}
 )
 
 # Le Veilleur is a daily, but many of its sources are weekly digests ("this week in…") and the
@@ -509,6 +510,8 @@ COVERED_TITLE_MIN_WORDS: int = 4
 MEMORY_WINDOW: timedelta = timedelta(days=90)
 MEMORY_LEAD_CHARS: int = 400
 MAX_BACKLINKS: int = 3
+# How long a lived scene of the notebook (voice/positions.md) rests before it may be told again.
+ANECDOTE_REST: timedelta = timedelta(days=60)
 
 # --- Podcast: two-voice script (Claude) + Google Cloud Text-to-Speech --------------------
 # Best-effort, last in STEP_ORDER (see the fiches comment above) — never blocks the article.

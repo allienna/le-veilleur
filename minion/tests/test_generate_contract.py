@@ -16,6 +16,7 @@ from minion import config
 from minion.generate.models import GeneratedArticle
 from minion.knowledge.models import BackgroundFiche, MemoryEntry
 from minion.publish.serialize import count_sources
+from minion.voice import OfferedPosition
 
 SPEC = Path(__file__).resolve().parents[1] / ".claude" / "commands" / "generate.md"
 
@@ -99,6 +100,18 @@ def test_spec_documents_memory_and_its_limits() -> None:
         assert f'"{field}"' in spec, f"background field {field!r} missing from the spec"
     assert '"background_file"' in spec
     assert f"**0 to {config.MAX_BACKLINKS} rappels" in spec
+
+
+def test_spec_documents_positions() -> None:
+    spec = _spec_text()
+    for field in OfferedPosition.model_fields:
+        assert f'"{field}"' in spec, f"position field {field!r} missing from the spec"
+    assert "**The first person singular comes only from `positions`.**" in spec
+
+
+def test_spec_leaves_the_ai_mention_to_the_site() -> None:
+    """It lives in site/src/layouts/ArticleLayout.astro alone."""
+    assert "m'appuyant sur une IA" not in _spec_text()
 
 
 def test_spec_backlink_example_passes_validation() -> None:

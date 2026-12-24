@@ -88,6 +88,7 @@ def _write_context(
         "feedback": list(feedback),
         "recent_history": [a.model_dump() for a in recent_history],
         "memory": [m.model_dump() for m in context.memory],
+        "positions": [p.model_dump() for p in context.positions],
         "background_file": background_path,
     }
     with tempfile.NamedTemporaryFile(

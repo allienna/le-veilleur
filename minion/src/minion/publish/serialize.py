@@ -100,6 +100,8 @@ def render_post(article: GeneratedArticle) -> str:
         f"themes: {_yaml_bare_seq(normalize_themes(fm.themes))}",
         f"sources: {count_sources(article.body)}",
     ]
+    if fm.positions:
+        lines.append(f"positions: {_yaml_quoted_seq(fm.positions)}")
     if fm.image:
         lines.append(f"image: {fm.image}")
     return _frontmatter(lines, article.body)

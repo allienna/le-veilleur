@@ -27,6 +27,7 @@ export async function GET() {
         date: isoDay(data.date),
         title: data.title,
         themes: data.themes,
+        positions: data.positions ?? [],
         body,
       }))
       .sort((a, b) => a.date.localeCompare(b.date)),

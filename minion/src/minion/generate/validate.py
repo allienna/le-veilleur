@@ -298,10 +298,26 @@ def strip_invalid_backlinks(body: str, known: set[str]) -> str:
     return body
 
 
+def validate_positions(article: GeneratedArticle, known: set[str]) -> list[ValidationError]:
+    """A declared position must be one of those offered."""
+    return [
+        ValidationError(
+            code="unknown_position",
+            message=(
+                f"position {name!r} is not in `positions`: remove it, and any first person "
+                "it was meant to back"
+            ),
+        )
+        for name in article.frontmatter.positions
+        if name not in known
+    ]
+
+
 def validate_article(
     article: GeneratedArticle,
     sources: list[ContextSource],
     past_urls: set[str] | None = None,
+    position_ids: set[str] | None = None,
 ) -> ValidationReport:
     """Combine every validation into a single report (the gate of record)."""
     return ValidationReport(
@@ -309,5 +325,6 @@ def validate_article(
             *validate_structure(article),
             *validate_copyright(article, sources),
             *validate_backlinks(article, past_urls or set()),
+            *validate_positions(article, position_ids or set()),
         ]
     )

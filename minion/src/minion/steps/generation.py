@@ -31,6 +31,7 @@ from minion.generate.models import (
     ValidationReport,
 )
 from minion.generate.ports import GenerateRunner, GenerateTransportError
+from minion.generate.style import measure_style
 from minion.generate.validate import strip_invalid_backlinks, validate_article
 from minion.ingest.models import SourceSet
 from minion.knowledge.catalogue import build_background, build_memory
@@ -41,6 +42,7 @@ from minion.logging import BoundLogger
 from minion.models import RecentArticle, StepName
 from minion.publish.ports import ContentRepoError, ContentRepository
 from minion.steps.base import StepContext, StepResult
+from minion.voice import load_positions, offer_positions
 
 
 class GenerationFailedError(RuntimeError):
@@ -116,6 +118,7 @@ class AssembleStep:
             update={
                 "memory": build_memory(knowledge, before=ctx.date),
                 "background": build_background(knowledge, before=ctx.date),
+                "positions": offer_positions(load_positions(), knowledge, before=ctx.date),
             }
         )
         ctx.log.info(
@@ -124,6 +127,7 @@ class AssembleStep:
                 "sources": len(context.sources),
                 "memory": len(context.memory),
                 "background": len(context.background),
+                "positions": len(context.positions),
             },
         )
         return StepResult(payload={"context": context, "knowledge": knowledge, "covered": covered})
@@ -211,7 +215,9 @@ class GenerateStep:
             if article.theme not in config.THEME_ALLOWLIST:
                 article = article.model_copy(update={"theme": config.DEFAULT_THEME})
 
-            report = validate_article(article, context.sources, context.past_urls)
+            report = validate_article(
+                article, context.sources, context.past_urls, context.position_ids
+            )
             last_attempt = attempt == config.MAX_GENERATE_RETRIES
             soft_only = all(e.code in config.SOFT_VALIDATION_CODES for e in report.errors)
             if not report.ok and last_attempt and soft_only:
@@ -220,14 +226,19 @@ class GenerateStep:
                     "article accepted despite soft validation errors",
                     extra={"attempt": attempt, "errors": [e.code for e in report.errors]},
                 )
+                kept = [p for p in article.frontmatter.positions if p in context.position_ids]
                 article = article.model_copy(
-                    update={"body": strip_invalid_backlinks(article.body, context.past_urls)}
+                    update={
+                        "body": strip_invalid_backlinks(article.body, context.past_urls),
+                        "frontmatter": article.frontmatter.model_copy(update={"positions": kept}),
+                    }
                 )
                 report = ValidationReport(errors=[])
             if report.ok:
                 ctx.log.info(
                     "article generated", extra={"attempt": attempt, "theme": article.theme}
                 )
+                ctx.log.info("article style", extra=measure_style(article))
                 return StepResult(
                     payload={
                         "article": article,

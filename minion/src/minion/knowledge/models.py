@@ -19,6 +19,7 @@ class KnownArticle(BaseModel):
     date: str
     title: str
     themes: list[str] = []
+    positions: list[str] = []
     body: str = ""
 
 
