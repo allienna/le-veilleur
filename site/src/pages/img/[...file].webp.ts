@@ -46,8 +46,15 @@ export const GET: APIRoute = async ({ props }) => {
   }
   const { width = 0, height = 0 } = await image.metadata();
   const [top, bottom] = await bars(image);
+  // The image model often leaves a pale smudge in a corner of the editions' pictures.
+  const edge = /^\d{4}-/.test(props.name) ? Math.round(width * 0.025) : 0;
   const webp = await image
-    .extract({ left: 0, top, width, height: height - top - bottom })
+    .extract({
+      left: edge,
+      top: top + edge,
+      width: width - 2 * edge,
+      height: height - top - bottom - 2 * edge,
+    })
     .resize(props.width, Math.round((props.width * 9) / 16), { fit: 'cover' })
     .webp({ quality: 78 })
     .toBuffer();

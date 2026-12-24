@@ -428,11 +428,22 @@ IMAGE_MODEL: str = "gemini-2.5-flash-image"
 IMAGEN_ASPECT_RATIO: str = "16:9"  # every hero image is 16:9
 # One agentic prompt-rewrite retry on a moderation rejection before giving up on the image.
 IMAGEN_RETRIES: int = 1
-# The Le Veilleur brand template appended to the article's image_prompt. Keeps the mascot
-# on-brand and moderation-safe even if the model's own prompt drifts.
+# The style of every illustration, appended to the scene the article asks for. It goes with
+# `publish/owl.png`, the reference picture sent along so that the owl is the same one every day.
+# No moon: the page already shows the real one of that night.
+# "Print", "paper" or "poster" would bring back a beige frame around the scene.
 IMAGEN_BRAND_TEMPLATE: str = (
-    "Featuring the mascot 'Le Veilleur' — a cartoon owl with navy plumage, large amber eyes, "
-    "friendly Pixar 3D style, soft studio lighting. 16:9 aspect ratio."
+    "Wide 16:9 flat vector-like illustration, full bleed: the night scene itself reaches all four "
+    "edges and corners. Large simple shapes with crisp edges and flat colours. Palette: midnight "
+    "navy #10183a covering at least half of the picture, dusk blue #2c3a78 for the forms, pale "
+    "cold moonlight #e9ecfa for the few highlights, warm amber #ffb224 only for what gives light. "
+    "It is always night: dark background from top to bottom, one warm light source. No beige, no "
+    "cream, no paper, no frame, no margin, no border, no vignette, no 3D render, no glossy "
+    "surfaces. The protagonist is the owl of the reference image, a night watchman: keep exactly "
+    "its design, its proportions, its round amber eyes, ear tufts and single tiny antenna; ignore "
+    "the reference's background and cart. The owl fills about a third of the picture's height. "
+    "One clear action, few objects, readable at thumbnail size. No moon in the sky. "
+    "No text, no letters, no numbers, no logos."
 )
 
 # GitHub Contents API target — this very repo. The Minion runs in Cloud Run with no checkout,

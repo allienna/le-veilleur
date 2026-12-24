@@ -60,6 +60,10 @@ the real moon of its night (`site/src/lib/moon.ts`); amber is for what is lit, n
 light ground. What the author writes himself (`blog`) gets no moon. Pages use the light WebP versions
 of `public/images` built by `site/src/pages/img/`; the committed PNGs stay as the pipeline made them.
 
+**The owl is the same one every day because its picture is sent.** `publish/owl.png` goes with every
+image request, next to `config.IMAGEN_BRAND_TEMPLATE` (the style). `/generate` writes the scene only:
+one idea, one gesture, at night. Changing the style means changing those three together.
+
 **The site serves the pipeline's memory.** `site/src/pages/knowledge.json.ts` derives one JSON index
 from the articles and fiches at each build; `minion/src/minion/knowledge/` reads it back. Git stays
 the source of truth. The two files are a contract: change them together. A run that cannot load the

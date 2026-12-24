@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 from datetime import datetime
+from types import SimpleNamespace
 from typing import Any
+
+import pytest
 
 from minion import config
 from minion.clock import FrozenClock
@@ -11,6 +14,7 @@ from minion.config import PARIS_TZ
 from minion.generate.models import ArticleFrontmatter, GeneratedArticle
 from minion.logging import bind
 from minion.publish.fakes import FakeImageGenerator, FakePromptRewriter
+from minion.publish.imagen import GeminiImageGenerator
 from minion.publish.models import ImageArtifact
 from minion.publish.ports import ImagenBlockedError
 from minion.steps.base import StepContext
@@ -54,6 +58,25 @@ def test_happy_generation_writes_artifact_and_backfills_image() -> None:
     # frontmatter.image is back-filled on the article passed downstream.
     assert result.payload["article"].frontmatter.image == f"{DATE}.png"  # type: ignore[union-attr]
     assert rewriter.calls == []  # no rewrite on the happy path
+
+
+def test_every_request_carries_the_reference_owl(monkeypatch: pytest.MonkeyPatch) -> None:
+    requests: list[dict[str, Any]] = []
+
+    def generate_content(**request: Any) -> SimpleNamespace:
+        requests.append(request)
+        part = SimpleNamespace(inline_data=SimpleNamespace(data=b"PNG"))
+        return SimpleNamespace(candidates=[SimpleNamespace(content=SimpleNamespace(parts=[part]))])
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    generator = GeminiImageGenerator()
+    monkeypatch.setattr(generator, "_get_client", lambda: client)
+
+    assert generator.generate("a scene") == b"PNG"
+    owl, prompt = requests[0]["contents"]
+    assert owl.inline_data.mime_type == "image/png"
+    assert owl.inline_data.data.startswith(b"\x89PNG")
+    assert prompt == "a scene"
 
 
 def test_rejection_then_rewrite_succeeds() -> None:
