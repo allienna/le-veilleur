@@ -2,97 +2,365 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --night: #10183a;
+  --night-high: #1a2452;
+  --dusk: #2c3a78;
+  --dawn: #f3f5fb;
+  --amber: #ffb224; /* what is lit: eyes, moons, playback. Never text on a light ground. */
+  --ink: #161d3f;
+  --ink-soft: #505a82;
+  --link: #2b3fae;
+  --on-night: #e9ecfa;
+  --on-night-soft: #aab4dc;
+  --rule-day: #cfd5ea;
+  --rule-night: #37457f;
+}
+
 @layer base {
   html {
+    background: var(--night);
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply antialiased;
+    @apply antialiased font-sans;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  main {
+    flex: 1;
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
+  h4 {
     @apply font-display;
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-primary ring-offset-2;
+    outline: 3px solid var(--focus, var(--link));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 }
 
-@layer components {
-  .prose-veilleur a {
-    @apply text-navy-custom underline hover:text-primary transition-colors;
+.night {
+  --focus: var(--amber);
+  --soft: var(--on-night-soft);
+  --rule: var(--rule-night);
+  background: var(--night);
+  color: var(--on-night);
+}
+
+.day {
+  --focus: var(--link);
+  --soft: var(--ink-soft);
+  --rule: var(--rule-day);
+  background: var(--dawn);
+  color: var(--ink);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: max(1.25rem, env(safe-area-inset-left, 0px));
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--amber);
+  color: var(--night);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Moon and owl */
+.moon {
+  flex: none;
+  display: block;
+}
+
+.moon-dark {
+  fill: var(--dusk);
+}
+
+.moon-lit {
+  fill: var(--amber);
+}
+
+.owl {
+  flex: none;
+  display: block;
+}
+
+.owl-head {
+  fill: var(--dusk);
+}
+
+.owl-eyes {
+  fill: var(--amber);
+  transform-origin: 25px 24px;
+  transition: transform 0.35s ease-in;
+}
+
+.owl-pupils {
+  fill: var(--night);
+}
+
+.owl-lids {
+  fill: none;
+  stroke: var(--on-night-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.1s 0.3s;
+}
+
+.owl-beak {
+  fill: var(--on-night);
+}
+
+.round-over .owl-eyes {
+  transform: scaleY(0);
+}
+
+.round-over .owl-lids {
+  opacity: 1;
+}
+
+/* Header and footer */
+.site-head .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1rem;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Young Serif', serif;
+  font-size: 1.375rem;
+}
+
+.site-head nav,
+.site-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.site-head nav a,
+.site-foot nav a {
+  padding-block: 0.625rem;
+  color: var(--on-night-soft);
+  font-size: 1rem;
+}
+
+.site-head nav a:hover,
+.site-head nav a[aria-current],
+.site-foot nav a:hover {
+  color: var(--on-night);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.site-foot {
+  border-top: 1px solid var(--rule-night);
+}
+
+.site-foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding-block: 2.5rem;
+}
+
+.site-foot .end {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: 'Young Serif', serif;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  .site-head nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 0.75rem;
   }
 
-  .prose-veilleur h1,
-  .prose-veilleur h2,
-  .prose-veilleur h3,
-  .prose-veilleur h4 {
-    @apply font-bold tracking-tight;
-  }
-
-  .prose-veilleur blockquote {
-    @apply border-l-4 border-primary pl-4 italic;
+  .site-head nav a {
+    font-size: 0.9375rem;
   }
 }
 
-@layer utilities {
-  /* Hide ## Sources and ## Pour aller plus loin from rendered markdown (shown as styled cards instead) */
-  .article-intro > h2#sources,
-  .article-intro > h2#sources ~ * {
-    display: none;
-  }
+/* Under a title: reading time, authors, themes */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.25rem;
+  color: var(--soft);
+}
 
-  /* The rule before the hidden Sources would double the border of « Pour aller plus loin » */
-  .article-intro > hr:has(+ h2#sources) {
-    display: none;
-  }
+.facts a,
+.when a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.3em;
+}
 
-  /* « Aussi dans la veille »: original titles, presented like « Pour aller plus loin » */
-  .article-intro > h2#aussi-dans-la-veille ~ h3 {
-    margin-top: 1.25rem;
-    margin-bottom: 0.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid theme('colors.primary / 20%');
-    font-size: 1.0625rem;
-    line-height: 1.4;
-  }
+.facts a:hover,
+.when a:hover {
+  text-decoration-color: currentColor;
+}
 
-  /* A step below the article itself: these are side readings */
-  .article-intro > h2#aussi-dans-la-veille {
-    font-size: 1.5rem;
-  }
+.action {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  background: var(--amber);
+  color: var(--night);
+  font-weight: 700;
+}
 
-  .article-intro > h2#aussi-dans-la-veille ~ p {
-    margin-top: 0;
-    font-size: 1rem;
-    line-height: 1.65;
-  }
+.action:hover {
+  background: #ffc659;
+}
 
-  .article-intro > h2#aussi-dans-la-veille + h3 {
-    border-top: 0;
-    padding-top: 0;
-  }
+/* An article's own text */
+.reading {
+  font-size: 1.1875rem;
+  line-height: 1.65;
+}
 
-  .article-intro > h2#aussi-dans-la-veille ~ h3 a {
-    font-weight: 700;
-    text-decoration: none;
-  }
+.reading > * + * {
+  margin-top: 1.25em;
+}
 
-  .article-intro > h2#aussi-dans-la-veille ~ h3 a:hover {
-    text-decoration: underline;
-  }
+.reading > p:first-child {
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
 
-  .article-intro>p:first-child {
-    font-weight: 300 !important;
-    font-style: italic;
-    font-size: 1.25rem;
-    color: theme('colors.slate.500');
-  }
+.reading h2,
+.reading h3 {
+  margin-top: 2.25em;
+  font-size: 1.625rem;
+}
+
+.reading h2 + *,
+.reading h3 + * {
+  margin-top: 0.75em;
+}
+
+.reading a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.reading a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.reading strong {
+  font-weight: 700;
+}
+
+.reading ul,
+.reading ol {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.reading ol {
+  list-style: decimal;
+}
+
+.reading li + li {
+  margin-top: 0.4em;
+}
+
+.reading blockquote {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--ink-soft);
+  font-family: 'Young Serif', serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.reading code {
+  font-size: 0.9em;
+  background: #e2e7f6;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+
+.reading pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.reading pre code {
+  padding: 0;
+  background: none;
+  overflow-wrap: normal;
+}
+
+.reading table {
+  display: block;
+  overflow-x: auto;
+  font-size: 1rem;
+}
+
+.reading th,
+.reading td {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule-day);
+  text-align: left;
+  vertical-align: top;
 }

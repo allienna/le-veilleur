@@ -10,6 +10,9 @@ the Gemini API with an API key rather than to Vertex AI with GCP IAM, so the sam
 runs in Cloud Run and on a laptop with no GCP credentials. Imagen already returns PNG, so
 there is no re-encoding step and no image library in the dependency set.
 
+Every request carries `owl.png`, the reference picture of the mascot: words alone gave a different
+owl each time. It is package data, so it ships with the code.
+
 The rewrite-then-omit-image fallback lives in the `imagen` step, not here.
 
 `ClaudePromptRewriter` softens a rejected prompt via a one-shot `claude -p` call under the same
@@ -20,9 +23,10 @@ from __future__ import annotations
 
 import os
 import subprocess
+from importlib.resources import files
 
 from google import genai
-from google.genai.types import GenerateContentConfig, ImageConfig
+from google.genai.types import GenerateContentConfig, ImageConfig, Part
 
 from minion import config, secrets
 from minion.publish.ports import ImagenBlockedError
@@ -48,9 +52,10 @@ class GeminiImageGenerator:
 
     def generate(self, prompt: str) -> bytes:
         try:
+            owl = files("minion.publish").joinpath("owl.png").read_bytes()
             response = self._get_client().models.generate_content(
                 model=config.IMAGE_MODEL,
-                contents=prompt,
+                contents=[Part.from_bytes(data=owl, mime_type="image/png"), prompt],
                 config=GenerateContentConfig(
                     response_modalities=["IMAGE"],
                     image_config=ImageConfig(aspect_ratio=config.IMAGEN_ASPECT_RATIO),

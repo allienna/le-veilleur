@@ -1,7 +1,11 @@
 ---
-import BaseLayout from './BaseLayout.astro';
-import TagPill from '../components/TagPill.astro';
 import { getCollection } from 'astro:content';
+import { marked } from 'marked';
+import Moon from '../components/Moon.astro';
+import Opening from '../components/Opening.astro';
+import { articleParts, byline, typeset, withNotes } from '../lib/article';
+import { dayMonth, isoDate, longDate, nightOf, tagSlug } from '../lib/night';
+import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   title: string;
@@ -11,260 +15,385 @@ interface Props {
   image?: string;
   body?: string;
   audioUrl?: string;
+  positions?: string[];
 }
 
-const { title, date, themes, minutesRead, image, body, audioUrl } = Astro.props;
-
-// Parse sources and "pour aller plus loin" from markdown body
-function parseLinks(text: string): { title: string; url: string; domain: string }[] {
-  const links: { title: string; url: string; domain: string }[] = [];
-  const regex = /[-\d.]+\s*\[(.+?)\]\((.+?)\)/gm;
-  let match;
-  while ((match = regex.exec(text)) !== null) {
-    const url = match[2];
-    let domain = '';
-    try { domain = new URL(url).hostname.replace('www.', ''); } catch {}
-    links.push({ title: match[1], url, domain });
-  }
-  return links;
-}
-
-let sourceLinks: { title: string; url: string; domain: string }[] = [];
-let furtherLinks: { title: string; url: string; domain: string; description: string }[] = [];
-if (body) {
-  const sourcesMatch = body.match(/## Sources\n([\s\S]*?)(?=\n## |$)/);
-  if (sourcesMatch) sourceLinks = parseLinks(sourcesMatch[1]);
-
-  const furtherMatch = body.match(/## Pour aller plus loin\n([\s\S]*?)(?=\n## |$)/);
-  if (furtherMatch) {
-    const regex = /[-\d.]+\s*\[(.+?)\]\((.+?)\)(?:\s*—\s*(.+))?/gm;
-    let match;
-    while ((match = regex.exec(furtherMatch[1])) !== null) {
-      const url = match[2];
-      let domain = '';
-      try { domain = new URL(url).hostname.replace('www.', ''); } catch {}
-      furtherLinks.push({ title: match[1], url, domain, description: match[3]?.trim() || '' });
-    }
-  }
-}
+const { title, date, themes, minutesRead, image, body = '', audioUrl, positions = [] } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
-const dateStr = date.toISOString().slice(0, 10);
+const dateStr = isoDate(date);
 
-const allFiches = await getCollection('fiches');
-const linkedFiches = allFiches.filter((f) => f.data.used_in.includes(dateStr));
+const fiches = (await getCollection('fiches')).filter((f) => f.data.used_in.includes(dateStr));
+const { sources, alsoSeen, further } = articleParts(body, fiches);
 
-const formattedDate = date.toLocaleDateString('fr-FR', {
-  day: '2-digit',
-  month: 'long',
-  year: 'numeric',
-});
+const nights = (await getCollection('articles')).sort(
+  (a, b) => a.data.date.getTime() - b.data.date.getTime()
+);
+const position = nights.findIndex((a) => isoDate(a.data.date) === dateStr);
+const neighbours = [
+  { label: 'Nuit précédente', night: nights[position - 1] },
+  { label: 'Nuit suivante', night: nights[position + 1] },
+].filter(({ night }) => night);
 
-// Older articles end with their own mention, which the stylesheet hides with everything after
-// « Sources »: they keep showing that one.
-const OLD_MENTION =
-  "Cet article a été rédigé en m'appuyant sur une IA pour m'aider à synthétiser et structurer ma veille. Les idées, le choix des sources et la relecture restent les miens.";
-const mention = body?.includes(OLD_MENTION)
-  ? OLD_MENTION
-  : 'Article rédigé automatiquement par une IA, à partir de ma veille et de mes prises de position.';
+const text = withNotes(typeset(await Astro.slots.render('default')), sources);
 
-const imageUrl = image ? `${base}/images/${image}` : `${base}/placeholder-veilleur.svg`;
+// The only place that says how articles are written. The mention older articles end with, which
+// claimed a human proofreading, is taken out of the body by `remark-article-parts.mjs`.
+const mention = positions.length
+  ? 'Article rédigé automatiquement par une IA, à partir de ma veille et de mes prises de position.'
+  : 'Article rédigé automatiquement par une IA, à partir de ma veille.';
 ---
 
 <BaseLayout title={title} image={image} type="article" publishedDate={date.toISOString()}>
-  {/* Hero image — full width with gradient overlay */}
-  <section class="w-full bg-slate-200">
-    <div class="aspect-[16/9] w-full max-h-[70vh] relative overflow-hidden">
-      <img
-        src={imageUrl}
-        alt={image ? title : 'Illustration Le Veilleur'}
-        class="w-full h-full object-cover"
-        width="1600"
-        height="900"
-        loading="eager"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
-    </div>
-  </section>
+  <article>
+    <Opening title={title} moon={date} image={image}>
+      <time slot="when" datetime={dateStr}>{nightOf(date)}</time>
+      <p class="facts">
+        {minutesRead && <span>{minutesRead.replace('min read', 'min de lecture')}</span>}
+        {themes.map((theme) => <a href={`${base}/tags/${tagSlug(theme)}`}>{theme}</a>)}
+      </p>
+      {audioUrl && (
+        <div class="listen">
+          <p>Écouter la ronde</p>
+          <audio controls preload="none" src={audioUrl}>
+            <a href={audioUrl}>Télécharger l’épisode</a>
+          </audio>
+        </div>
+      )}
+    </Opening>
 
-  {/* Article card — overlapping the hero */}
-  <article class="max-w-[800px] mx-auto px-4 -mt-24 relative z-10 bg-background-light rounded-t-3xl pt-12 pb-20">
-
-    {/* Badge + Tags */}
-    <div class="flex flex-wrap items-center gap-2 mb-6">
-      <span class="px-3 py-1 rounded-full bg-primary/20 text-amber-700 text-xs font-bold uppercase tracking-widest">Veille</span>
-      {themes.map((theme) => <TagPill tag={theme} />)}
+    <div class="wrap page">
+      <div class:list={["reading", { annotated: sources.length > 0 }]} set:html={text} />
     </div>
 
-    {/* Title */}
-    <h1 class="text-4xl md:text-6xl font-black leading-[1.1] mb-6 text-slate-900 tracking-tight">
-      {title}
-    </h1>
-
-    {/* Author bar */}
-    <div class="flex items-center gap-4 mb-10">
-      <img src={`${base}/images/avatar.jpg`} alt="Aurélien Allienne" class="size-12 rounded-full object-cover shrink-0" />
-      <div>
-        <p class="font-bold text-slate-900">Aurélien Allienne</p>
-        <p class="text-sm text-slate-500">
-          Publié le <time datetime={dateStr}>{formattedDate}</time>
-          {minutesRead && <span> • {minutesRead.replace('min read', 'min de lecture')}</span>}
-        </p>
-      </div>
-    </div>
-
-    {audioUrl && (
-      <audio controls preload="none" class="w-full mb-10" src={audioUrl}>
-        <a href={audioUrl}>Télécharger l'épisode</a>
-      </audio>
-    )}
-
-    {/* Body */}
-    <div class="prose prose-slate max-w-none text-lg leading-relaxed
-      prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-slate-900 
-      prose-h2:text-3xl prose-h2:pt-4 prose-h3:text-2xl prose-h3:pt-6 prose-h3:mt-2
-      prose-a:text-primary prose-a:underline prose-a:decoration-primary/30 hover:prose-a:decoration-primary
-      prose-strong:text-slate-900
-      prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-4 prose-blockquote:py-2 prose-blockquote:italic prose-blockquote:text-2xl prose-blockquote:font-light prose-blockquote:text-slate-600
-      prose-p:text-slate-700 prose-p:leading-relaxed
-      prose-li:text-slate-700
-      prose-code:before:content-none prose-code:after:content-none
-      article-intro
-      prose-h1:hidden">
-      <slot />
-    </div>
-
-    {/* Pour aller plus loin */}
-    {furtherLinks.length > 0 && (
-      <section class="mt-12 pt-8 border-t border-slate-200">
-        <h2 class="text-xl font-bold text-slate-900 mb-6">Pour aller plus loin</h2>
-        <div class="divide-y divide-primary/20">
-          {furtherLinks.map((link) => (
-            <div class="py-5">
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-bold text-primary hover:underline"
-              >
-                {link.title}
-              </a>
-              {link.description && (
-                <p class="text-sm text-slate-500 mt-1">— {link.description}</p>
-              )}
+    {(alsoSeen.length > 0 || further.length > 0) && (
+      <section class="seen night" aria-label="Autres lectures de la nuit">
+        <div class="wrap">
+          {alsoSeen.length > 0 && (
+            <>
+              <h2>Vu aussi cette nuit</h2>
+              {alsoSeen.map(async (source) => (
+                <div class="source">
+                  <div class="origin">
+                    <h3>
+                      <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
+                    </h3>
+                    {byline(source) && <p>{byline(source)}</p>}
+                    <p>
+                      <a href={source.url} target="_blank" rel="noopener noreferrer" aria-label={`Lire l’original : ${source.title}`}>
+                        Lire l’original
+                      </a>
+                    </p>
+                  </div>
+                  <div class="analysis" set:html={typeset(await marked.parse(source.analysis))} />
+                </div>
+              ))}
+            </>
+          )}
+          {further.length > 0 && (
+            <div class="further">
+              <h2>Pour aller plus loin</h2>
+              <ul>
+                {further.map((source) => (
+                  <li>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
+                    {source.site && <span class="site">{source.site}</span>}
+                    {source.description && <p>{typeset(source.description)}</p>}
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
+          )}
+          {fiches.length > 0 && (
+            <p class="notebook">
+              <a href={`${base}/fiches?article=${dateStr}`}>
+                Ouvrir le carnet du hibou : {fiches.length} fiche{fiches.length > 1 && 's'} de lecture sur cette nuit
+              </a>
+            </p>
+          )}
         </div>
       </section>
     )}
 
-    {/* CTA fiches */}
-    {linkedFiches.length > 0 && (
-      <div class="mt-2 pt-2 text-center">
-        <a
-          href={`${base}/fiches?article=${dateStr}`}
-          class="inline-block px-8 py-4 bg-primary text-slate-900 font-black text-sm uppercase tracking-widest rounded-xl hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-        >
-          Consulter toutes les analyses de cet article
-        </a>
+    <footer class="closing">
+      <div class="wrap">
+        <div class="signature">
+          <img src={`${base}/img/avatar.webp`} alt="" width="48" height="48" loading="lazy" />
+          <p>
+            <strong>Aurélien Allienne</strong>, {longDate(date)}<br />
+            {typeset(mention)}
+          </p>
+        </div>
+        <nav aria-label="Autres nuits">
+          {neighbours.map(({ label, night }) => (
+            <a href={`${base}/articles/${night.slug}`}>
+              <Moon date={night.data.date} size={32} decorative />
+              <span>
+                <small>{label}, {dayMonth(night.data.date)}</small>
+                {typeset(night.data.title)}
+              </span>
+            </a>
+          ))}
+        </nav>
       </div>
-    )}
-
-    {/* Disclaimer */}
-    <p class="mt-16 pt-8 border-t border-slate-200 text-sm italic text-slate-400">
-      {mention}
-    </p>
+    </footer>
   </article>
 
-  <script define:vars={{ sourceLinks }}>
-    document.addEventListener('DOMContentLoaded', () => {
-      const prose = document.querySelector('.prose');
-      if (!prose) return;
-
-      // Build a map: url → { title, domain, url }
-      const sourceByUrl = new Map();
-      sourceLinks.forEach((s, i) => {
-        sourceByUrl.set(s.url, { index: i + 1, title: s.title, domain: s.domain, url: s.url });
-      });
-
-      // Collect all matching links first, then modify (avoid textContent pollution)
-      const matches = [];
-      prose.querySelectorAll('a').forEach((a) => {
-        const text = a.textContent.trim();
-        if (!/^\d+$/.test(text)) return;
-        const source = sourceByUrl.get(a.href);
-        if (!source) return;
-        matches.push({ a, source });
-      });
-
-      const tooltip = document.createElement('div');
-      tooltip.className = 'source-tooltip';
-      document.body.appendChild(tooltip);
-
-      matches.forEach(({ a, source }) => {
-        a.addEventListener('mouseenter', () => {
-          tooltip.innerHTML = `
-            <span class="source-tooltip-body">
-              <span class="source-tooltip-title">${source.title.replace(/</g, '&lt;')}</span>
-              <span class="source-tooltip-domain">${source.domain}</span>
-            </span>
-          `;
-          tooltip.style.display = 'flex';
-        });
-
-        a.addEventListener('mousemove', (e) => {
-          tooltip.style.left = e.clientX + 12 + 'px';
-          tooltip.style.top = e.clientY + 16 + 'px';
-        });
-
-        a.addEventListener('mouseleave', () => {
-          tooltip.style.display = 'none';
-        });
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('.cite').forEach((button) => {
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
       });
     });
   </script>
-
-  <style is:global>
-    .source-tooltip {
-      display: none;
-      position: fixed;
-      width: 220px;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 50;
-      font-weight: 400;
-      text-decoration: none;
-      font-style: normal;
-      flex-direction: column;
-      box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-    }
-
-    .source-tooltip-body {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      padding: 0.625rem 0.75rem;
-    }
-
-    .source-tooltip-title {
-      color: #0f172a;
-      font-size: 0.75rem;
-      font-weight: 700;
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      white-space: normal;
-    }
-
-    .source-tooltip-domain {
-      color: #94a3b8;
-      font-size: 0.625rem;
-      text-transform: uppercase;
-    }
-  </style>
 </BaseLayout>
+
+<style>
+  .listen {
+    margin-top: 1.75rem;
+    max-width: 30rem;
+  }
+
+  .listen p {
+    margin-bottom: 0.5rem;
+  }
+
+  audio {
+    width: 100%;
+    accent-color: var(--amber);
+    color-scheme: dark;
+  }
+
+  .page {
+    padding-block: 3.5rem 4.5rem;
+  }
+
+  .reading {
+    max-width: 39rem;
+    margin-inline: auto;
+  }
+
+  .reading :global(.cite) {
+    margin-left: 0.2em;
+    padding: 0 0.45em;
+    border-radius: 1em;
+    background: #dbe1f5;
+    color: var(--link);
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1.6;
+    vertical-align: 0.15em;
+  }
+
+  .reading :global(.cite:hover),
+  .reading :global(.cite[aria-expanded='true']) {
+    background: var(--link);
+    color: #fff;
+  }
+
+  .reading :global(.note) {
+    display: none;
+    margin: 0.75rem 0;
+    padding-left: 1rem;
+    border-left: 1px solid var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .reading :global(.note > span) {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .reading :global(.cite[aria-expanded='true'] + .note) {
+    display: block;
+  }
+
+  .seen .wrap {
+    padding-block: 4rem;
+  }
+
+  .seen h2 {
+    font-size: 2rem;
+  }
+
+  .source {
+    display: grid;
+    gap: 0.875rem 3.5rem;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--rule-night);
+  }
+
+  h2 + .source {
+    padding-top: 1.5rem;
+  }
+
+  .origin h3 {
+    font-size: 1.4375rem;
+    line-height: 1.25;
+  }
+
+  .origin h3 a {
+    color: var(--on-night);
+  }
+
+  .origin a,
+  .further a,
+  .notebook a {
+    text-decoration: underline;
+    text-decoration-color: var(--on-night-soft);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .origin a:hover,
+  .further a:hover,
+  .notebook a:hover {
+    text-decoration-color: var(--amber);
+    text-decoration-thickness: 2px;
+  }
+
+  .origin p {
+    margin-top: 0.625rem;
+    color: var(--on-night-soft);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .analysis {
+    max-width: 40rem;
+  }
+
+  .analysis :global(p + p) {
+    margin-top: 1em;
+  }
+
+  .analysis :global(a) {
+    text-decoration: underline;
+  }
+
+  .analysis :global(code) {
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    background: var(--dusk);
+    font-size: 0.9em;
+  }
+
+  .source + .further,
+  .source ~ .further {
+    margin-top: 3rem;
+  }
+
+  .further h2 {
+    font-size: 1.4375rem;
+  }
+
+  .further ul {
+    display: grid;
+    gap: 1.25rem 3.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .further li a {
+    font-weight: 600;
+  }
+
+  .further .site {
+    display: block;
+    color: var(--on-night-soft);
+    font-size: 0.9375rem;
+  }
+
+  .further li p {
+    color: var(--on-night-soft);
+  }
+
+  .notebook {
+    margin-top: 2.5rem;
+  }
+
+  .closing .wrap {
+    display: grid;
+    gap: 2.5rem 3.5rem;
+    padding-block: 3rem;
+  }
+
+  .signature {
+    display: flex;
+    gap: 1rem;
+    max-width: 34rem;
+    color: var(--ink-soft);
+  }
+
+  .signature strong {
+    color: var(--ink);
+  }
+
+  .signature img {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .closing nav {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .closing nav a {
+    display: flex;
+    gap: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .closing nav a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .closing small {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 760px) {
+    .source {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .further ul,
+    .closing .wrap {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    /* The text and its margin, centred together */
+    .reading.annotated {
+      max-width: 57rem;
+      padding-right: 18rem;
+    }
+
+    .reading :global(.note:not(.again)) {
+      display: block;
+      float: right;
+      clear: right;
+      width: 15rem;
+      margin: 0.3rem -18rem 1.25rem 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .reading :global(.cite:not(.again)) {
+      pointer-events: none;
+    }
+  }
+</style>

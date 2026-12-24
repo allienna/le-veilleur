@@ -20,8 +20,8 @@ export default {
         'background-dark': '#221c10',
       },
       fontFamily: {
-        display: ['"Poppins"', 'sans-serif'],
-        sans: ['"Work Sans"', 'sans-serif'],
+        display: ['"Young Serif"', 'Georgia', 'serif'],
+        sans: ['"Atkinson Hyperlegible Next Variable"', 'system-ui', 'sans-serif'],
       },
     },
   },

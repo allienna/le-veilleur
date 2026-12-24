@@ -1,148 +1,404 @@
 ---
 import { getCollection } from 'astro:content';
+import Moon from '../components/Moon.astro';
+import NightList from '../components/NightList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import TagPill from '../components/TagPill.astro';
-
-const [articles, blogPosts] = await Promise.all([
-  getCollection('articles'),
-  getCollection('blog'),
-]);
-
-type UnifiedEntry = {
-  slug: string;
-  title: string;
-  date: Date;
-  themes: string[];
-  sources?: number;
-  image?: string;
-  href: string;
-  kind: 'veille' | 'blog';
-};
+import { typeset } from '../lib/article';
+import { dayMonth, isoDate, longDate, nightOf, tagSlug } from '../lib/night';
+import { episodeAudioUrl } from '../lib/podcastWindow';
 
 const base = import.meta.env.BASE_URL;
+const DAY = 86_400_000;
 
-const unified: UnifiedEntry[] = [
-  ...articles.map((a) => ({
-    slug: a.slug,
-    title: a.data.title,
-    date: a.data.date,
-    themes: a.data.themes,
-    sources: a.data.sources,
-    image: a.data.image,
-    href: `${base}/articles/${a.slug}`,
-    kind: 'veille' as const,
-  })),
-  ...blogPosts.map((p) => ({
-    slug: p.slug,
-    title: p.data.title,
-    date: p.data.date,
-    themes: p.data.themes,
-    sources: undefined,
-    image: p.data.image,
-    href: `${base}/blog/${p.slug}`,
-    kind: 'blog' as const,
-  })),
-].sort((a, b) => b.date.getTime() - a.date.getTime());
+const nights = (await getCollection('articles')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
 
-const hero = unified[0];
-const rest = unified.slice(1);
+const last = nights[0];
+const week = nights.slice(1, 8);
+const audioUrl = last && (await episodeAudioUrl(last.slug));
+const picture = last?.data.image?.replace(/\.png$/, '');
 
-const heroImageUrl = hero?.image
-  ? `${base}/images/${hero.image}`
-  : `${base}/placeholder-veilleur.svg`;
+// One cell per day from the first edition to the last, so that a night without one stays dark.
+const byDay = new Map(nights.map((night) => [isoDate(night.data.date), night]));
+const months: { label: string; offset: number; days: Date[] }[] = [];
+if (last) {
+  for (let time = nights[nights.length - 1].data.date.getTime(); time <= last.data.date.getTime(); time += DAY) {
+    const day = new Date(time);
+    if (months.length === 0 || day.getUTCDate() === 1) {
+      const label = day.toLocaleDateString('fr-FR', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+      months.push({ label, offset: ((day.getUTCDay() + 6) % 7) + 1, days: [] });
+    }
+    months[months.length - 1].days.push(day);
+  }
+  months.reverse();
+}
 
-const heroDate = hero?.date.toLocaleDateString('fr-FR', {
-  day: '2-digit',
-  month: 'long',
-  year: 'numeric',
-});
-
-const heroBadge = hero?.kind === 'blog'
-  ? { label: 'Article', class: 'bg-navy-custom text-white' }
-  : { label: 'Veille', class: 'bg-primary text-slate-900' };
+const count = new Map<string, number>();
+for (const night of nights) for (const theme of night.data.themes) count.set(theme, (count.get(theme) ?? 0) + 1);
+const themes = [...count].filter(([, total]) => total > 1).sort((a, b) => b[1] - a[1]);
 ---
 
-<BaseLayout>
-  {unified.length === 0 ? (
-    <div class="text-center py-40 text-slate-400">
-      <p class="text-6xl mb-6" aria-hidden="true">🦉</p>
-      <p class="text-xl font-semibold">Aucun article disponible pour l'instant.</p>
-      <p class="text-sm mt-2">Les articles seront publiés après le premier cycle de génération.</p>
-    </div>
+<BaseLayout ground="night">
+  {!last ? (
+    <p class="wrap empty">Le hibou n’a pas encore fait sa première ronde.</p>
   ) : (
     <>
-      {/* Hero — same style as article page */}
-      <section class="w-full bg-slate-200">
-        <a
-          href={hero.href}
-          class="block aspect-[16/9] w-full max-h-[60vh] relative overflow-hidden group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-inset"
-        >
-          <img
-            src={heroImageUrl}
-            alt={hero.title}
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            width="1600"
-            height="900"
-            loading="eager"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
-        </a>
+      <section class="wrap last" aria-label="Dernière ronde">
+        <div>
+          <p class="when">
+            <Moon date={last.data.date} size={44} />
+            <time datetime={isoDate(last.data.date)}>{nightOf(last.data.date)}</time>
+          </p>
+          <h1><a href={`${base}/articles/${last.slug}`}>{typeset(last.data.title)}</a></h1>
+          <p class="facts">
+            {last.data.sources ? `${last.data.sources} sources retenues` : null}
+            {last.data.themes.map((theme) => <a href={`${base}/tags/${tagSlug(theme)}`}>{theme}</a>)}
+          </p>
+          <a class="action" href={`${base}/articles/${last.slug}`}>Lire la ronde</a>
+          {audioUrl && (
+            <audio controls preload="none" src={audioUrl} aria-label="Écouter la dernière ronde">
+              <a href={audioUrl}>Télécharger l'épisode</a>
+            </audio>
+          )}
+        </div>
+        {picture && (
+          <a href={`${base}/articles/${last.slug}`} tabindex="-1" aria-hidden="true">
+            <img
+              src={`${base}/img/${picture}-1280.webp`}
+              srcset={`${base}/img/${picture}-640.webp 640w, ${base}/img/${picture}-1280.webp 1280w`}
+              sizes="(min-width: 1000px) 40rem, 100vw"
+              alt=""
+              width="1280"
+              height="720"
+            />
+          </a>
+        )}
       </section>
 
-      {/* Hero card — overlapping */}
-      <div class="max-w-[800px] mx-auto px-4 -mt-24 relative z-10 bg-background-light rounded-t-3xl pt-12 pb-8">
-        <div class="flex flex-wrap items-center gap-2 mb-6">
-          <span class={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest ${heroBadge.class}`}>
-            {heroBadge.label}
-          </span>
-          {hero.themes.map((t) => <TagPill tag={t} />)}
-        </div>
-        <h1 class="text-4xl md:text-6xl font-black leading-[1.1] mb-6 text-slate-900 tracking-tight">
-          <a
-            href={hero.href}
-            class="hover:text-primary transition-colors"
-          >
-            {hero.title}
-          </a>
-        </h1>
-        <div class="flex items-center gap-4 pb-8 border-b border-slate-200">
-          <img src={`${base}/images/avatar.jpg`} alt="Aurélien Allienne" class="size-12 rounded-full object-cover shrink-0" />
-          <div>
-            <p class="font-bold text-slate-900">Aurélien Allienne</p>
-            <p class="text-sm text-slate-500">Publié le {heroDate}</p>
-          </div>
-        </div>
-      </div>
+      <section class="wrap week">
+        <h2>Les nuits d’avant</h2>
+        <NightList nights={week} />
+      </section>
 
-      {/* Grille articles */}
-      <div class="w-full max-w-6xl px-6 pt-16 pb-20 mx-auto">
-        <div class="flex items-center justify-between border-b border-slate-200 pb-6 mb-10">
-          <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Dernières Analyses</h2>
-          <div class="hidden md:flex gap-3">
-            <a href={base} class="px-4 py-1.5 rounded-full bg-primary text-navy-custom font-semibold text-sm">Tous</a>
-            <a href={`${base}/tags/ia`} class="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-primary/20 transition-colors text-sm font-medium">IA</a>
-            <a href={`${base}/tags/leadership`} class="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-primary/20 transition-colors text-sm font-medium">Leadership</a>
-            <a href={`${base}/tags/data`} class="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-primary/20 transition-colors text-sm font-medium">Data</a>
-          </div>
-        </div>
-        <section aria-label="Liste des articles">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {(rest.length > 0 ? rest : unified).map((entry) => (
-              <ArticleCard
-                slug={entry.slug}
-                title={entry.title}
-                date={entry.date}
-                themes={entry.themes}
-                sources={entry.sources}
-                image={entry.image}
-                href={entry.href}
-                kind={entry.kind}
-              />
-            ))}
+      {posts.length > 0 && (
+        <section class="personal day">
+          <div class="wrap">
+            <img src={`${base}/img/avatar.webp`} alt="" width="72" height="72" loading="lazy" />
+            <div>
+              <h2>Écrit par Aurélien, sans le hibou</h2>
+              {posts.map((post) => (
+                <p>
+                  <a href={`${base}/blog/${post.slug}`}>{typeset(post.data.title)}</a>
+                  <span>{longDate(post.data.date)}</span>
+                </p>
+              ))}
+            </div>
           </div>
         </section>
-      </div>
+      )}
+
+      <section class="wrap archives" id="archives">
+        <h2>Toutes les lunes</h2>
+        <p class="lead">
+          {nights.length} nuits de veille, une lune par édition, dans sa vraie phase. Les points sont les
+          nuits sans ronde.
+        </p>
+        <div class="filter" role="group" aria-label="N'éclairer qu'un thème">
+          <button type="button" data-theme="" aria-pressed="true">Toutes</button>
+          {themes.map(([theme, total]) => (
+            <button type="button" data-theme={theme} aria-pressed="false">
+              {theme} <span>{total}</span>
+            </button>
+          ))}
+        </div>
+        <p class="readout" id="readout" aria-hidden="true">Survolez une lune pour lire son titre.</p>
+        <div class="months">
+          {months.map(({ label, offset, days }) => (
+            <div>
+              <h3>{label}</h3>
+              <ol>
+                {days.map((day, i) => {
+                  const night = byDay.get(isoDate(day));
+                  const start = i === 0 ? `grid-column-start:${offset}` : undefined;
+                  return (
+                    <li style={start}>
+                      {night ? (
+                        <a
+                          href={`${base}/articles/${night.slug}`}
+                          data-themes={night.data.themes.join('|')}
+                          aria-label={`${dayMonth(day)} : ${typeset(night.data.title)}`}
+                        >
+                          <Moon date={day} size={26} decorative />
+                          {day.getUTCDate()}
+                        </a>
+                      ) : (
+                        <i />
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </section>
     </>
   )}
+
+  <script>
+    const readout = document.getElementById('readout');
+    const moons = document.querySelectorAll<HTMLAnchorElement>('.months a');
+    moons.forEach((moon) => {
+      const show = () => {
+        if (readout) readout.textContent = moon.getAttribute('aria-label');
+      };
+      moon.addEventListener('mouseenter', show);
+      moon.addEventListener('focus', show);
+    });
+
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter button');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        const theme = button.dataset.theme;
+        moons.forEach((moon) => {
+          moon.classList.toggle('out', !!theme && !moon.dataset.themes?.split('|').includes(theme));
+        });
+      });
+    });
+  </script>
 </BaseLayout>
+
+<style>
+  .empty {
+    padding-block: 8rem;
+  }
+
+  .last {
+    display: grid;
+    gap: 2rem 3.5rem;
+    align-items: center;
+    padding-block: 1.5rem 4rem;
+  }
+
+  .when {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    color: var(--on-night-soft);
+    font-size: 1.125rem;
+  }
+
+  h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+    line-height: 1.1;
+  }
+
+  h1 a:hover,
+  .personal a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+
+  .action {
+    margin-top: 1.75rem;
+  }
+
+  audio {
+    width: 100%;
+    max-width: 30rem;
+    margin-top: 1.5rem;
+    color-scheme: dark;
+  }
+
+  .last img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .week {
+    padding-bottom: 4.5rem;
+  }
+
+  .personal .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 1.75rem;
+    align-items: center;
+    padding-block: 2.75rem;
+  }
+
+  .personal .wrap > div {
+    flex: 1 1 18rem;
+  }
+
+  .personal img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .personal h2 {
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 1.0625rem;
+  }
+
+  .personal p {
+    margin-top: 0.375rem;
+  }
+
+  .personal a {
+    font-family: 'Young Serif', serif;
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .personal span {
+    display: block;
+    color: var(--ink-soft);
+  }
+
+  .archives {
+    padding-block: 4.5rem;
+  }
+
+  .lead {
+    max-width: 40rem;
+    margin-top: 0.75rem;
+    color: var(--on-night-soft);
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .filter button {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--rule-night);
+    border-radius: 4px;
+  }
+
+  .filter button span {
+    color: var(--on-night-soft);
+  }
+
+  .filter button:hover {
+    border-color: var(--on-night-soft);
+  }
+
+  .filter button[aria-pressed='true'] {
+    border-color: var(--on-night);
+    background: var(--on-night);
+    color: var(--night);
+  }
+
+  .filter button[aria-pressed='true'] span {
+    color: var(--ink-soft);
+  }
+
+  .readout {
+    display: none;
+  }
+
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 2.5rem 3rem;
+    margin-top: 2rem;
+  }
+
+  .months h3 {
+    font-size: 1.1875rem;
+  }
+
+  .months h3::first-letter {
+    text-transform: uppercase;
+  }
+
+  .months ol {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin-top: 0.5rem;
+  }
+
+  .months li {
+    display: grid;
+    place-items: center;
+    height: 56px;
+  }
+
+  .months a {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 2px;
+    color: var(--on-night-soft);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.25s;
+  }
+
+  .months a :global(.moon) {
+    transition: transform 0.15s;
+  }
+
+  .months a:hover :global(.moon) {
+    transform: scale(1.35);
+  }
+
+  .months a.out {
+    opacity: 0.22;
+  }
+
+  .months i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--rule-night);
+  }
+
+  @media (hover: hover) {
+    .readout {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      min-height: 3.25rem;
+      margin-top: 1rem;
+      padding-block: 0.75rem;
+      background: var(--night);
+      font-family: 'Young Serif', serif;
+      font-size: 1.1875rem;
+    }
+
+    .months {
+      margin-top: 0.75rem;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .last {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      padding-block: 2.5rem 5rem;
+    }
+  }
+</style>

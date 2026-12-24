@@ -24,6 +24,7 @@ const audioUrl = await episodeAudioUrl(article.slug);
   image={article.data.image}
   body={article.body}
   audioUrl={audioUrl}
+  positions={article.data.positions}
 >
   <Content />
 </ArticleLayout>

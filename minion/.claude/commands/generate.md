@@ -349,30 +349,31 @@ article. Same voice rules, including the first person. 2–3 relevant hashtags. 
 
 ## Image prompt (`image_prompt`)
 
-English, for an image model. 16:9. ≤ 1000 characters: aim for 800. **No text in the image, ever.**
+English, for an image model. 16:9. ≤ 1000 characters: aim for 400. **No text in the image, ever.**
 
-**Always stage the owl mascot "Le Veilleur"** as the protagonist. Character bible to reuse:
+**Describe the scene only.** The pipeline adds the style (flat shapes, night palette) and a reference
+picture of the owl: say nothing about style, colours, or what the owl looks like.
 
-> An expressive cartoon owl mascot called "Le Veilleur": deep navy blue body, large expressive
-> amber eyes, small antenna on top of the head, white chest feathers. Animated cartoon style —
-> think Pixar short or Saturday morning cartoon, colorful, dynamic, full of personality. The
-> character is always the protagonist of the scene.
+**The owl "Le Veilleur" is always the protagonist.** It is a night watchman on its round, with a brass
+lantern. It is always night, and the lantern, or the thing that matters most, gives the only light.
 
-Make it a **cartoon scene, not a character portrait**. The scene must:
-- depict the article's one subject, through 2–3 of its facets;
-- tell something even without text — the action, the posture and the setting carry the message;
-- be dynamic and expressive, never static.
+**One idea, one action**, understood in a second at thumbnail size:
+- show the article's thesis, not its list of facts: one physical situation that means the same thing;
+- give the owl one gesture, with a visible effort or hesitation;
+- at most three things besides the owl and its lantern, each one named precisely (« a square cardboard
+  parcel », not « a parcel »);
+- when a detail carries the meaning, state it exactly (« exactly one machine still glows, all the
+  others are switched off »);
+- no moon: the page shows the real one of that night;
+- no screens full of data, no dashboards, no crowd of robots, no second scene in a corner.
 
-Staging examples by theme:
-- **Sécurité / bugs** → the owl as a detective or ethical hacker, magnifying glass in hand,
-  surrounded by red bugs scurrying away
-- **Software / architecture** → the owl as an architect leaning over blueprints of services,
-  queues and databases, pencil in beak
-- **Leadership / emploi** → the owl in a meeting facing a whiteboard covered in arrows and
-  questions
-- **Data** → the owl surfing a wave of charts and pipelines
-
-Always include `wide 16:9 aspect ratio` in the prompt.
+Examples:
+- a tool nobody owns any more → « A long dark hall of switched-off machines, their screens black.
+  Exactly one, in the foreground, still glows, in front of an empty chair. The owl, lantern in one
+  wing, reaches for its big lever with the other, hesitating. »
+- a runtime dropped for a lighter one → « The owl speeds along a rail on a tiny handcar, lantern hung
+  at the front as a headlight. Far behind it on the track, left behind, a gigantic locomotive stands
+  still in the dark. »
 
 ## Final reminder
 

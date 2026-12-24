@@ -50,8 +50,10 @@ Present the structured post and ask for validation before writing.
 Generate an image prompt for the blog post.
 
 **The mascot bible is `minion/.claude/commands/generate.md` — read its "Image prompt" section and
-follow it.** It is the single source of truth for Le Veilleur's appearance and staging, because
-the daily pipeline executes it in production; a second copy here would drift from it silently.
+follow it.** It is the single source of truth for Le Veilleur's staging, because the daily pipeline
+executes it in production; a second copy here would drift from it silently. That section describes
+the scene only: append `IMAGEN_BRAND_TEMPLATE` (`minion/src/minion/config.py`) to it for the style,
+and tell the user to attach `minion/src/minion/publish/owl.png`, the reference picture of the owl.
 The only differences for a blog post: illustrate the post's own theme rather than the day's
 sources, and there is no source list to draw topics from.
 
