@@ -21,6 +21,7 @@ const { Content, remarkPluginFrontmatter } = await post.render();
   description={post.data.description}
   minutesRead={remarkPluginFrontmatter.minutesRead}
   image={post.data.image}
+  body={post.body}
 >
   <Content />
 </BlogLayout>

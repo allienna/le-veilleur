@@ -1,0 +1,46 @@
+---
+import { typeset } from '../lib/article';
+import { longDate } from '../lib/night';
+
+// Who signs a page, at its foot, and how it was written when that needs saying.
+interface Props {
+  date: Date;
+  mention?: string;
+}
+
+const { date, mention } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<div class:list={['signature', { short: !mention }]}>
+  <img src={`${base}/img/avatar.webp`} alt="" width="48" height="48" loading="lazy" />
+  <p>
+    <strong>Aurélien Allienne</strong>, {longDate(date)}
+    {mention && <><br />{typeset(mention)}</>}
+  </p>
+</div>
+
+<style>
+  .signature {
+    display: flex;
+    gap: 1rem;
+    max-width: 34rem;
+    color: var(--ink-soft);
+  }
+
+  .short {
+    align-items: center;
+  }
+
+  strong {
+    color: var(--ink);
+  }
+
+  img {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+</style>

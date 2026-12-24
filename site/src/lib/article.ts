@@ -15,6 +15,13 @@ export interface Source {
   fiche?: string;
 }
 
+export interface Further {
+  title: string;
+  url: string;
+  site?: string;
+  description: string;
+}
+
 export interface ArticleParts {
   sources: Source[];
   alsoSeen: (Source & { analysis: string })[];
@@ -77,6 +84,30 @@ export function articleParts(body: string, fiches: CollectionEntry<'fiches'>[]):
   };
 }
 
+/**
+ * The « Sources » of a blog post, one per line: `- Author, [Title](URL), date`. A line may hold
+ * several links, each with its own date: `- Author, [One](URL), date, et [two](URL), date`.
+ */
+export function blogSources(body: string): (Source & Further)[] {
+  const lines = section(body, 'Sources').split('\n').filter((line) => line.trim());
+  return lines.flatMap((line) => {
+    const links = [...line.matchAll(/\[([^\]]+)\]\((\S+?)\)([^[]*)/g)];
+    // The page shows nothing but links here: rather fail the build than lose what the author wrote.
+    if (!/^- /.test(line) || !links.length) throw new Error(`Blog source without a link: ${line}`);
+    const author = line.slice(2, links[0].index).replace(/,\s*$/, '').trim();
+    return links.map(([, title, url, rest]) => {
+      const date = rest.replace(/,?\s+et\s*$/, '').replace(/^,\s*/, '').trim();
+      return {
+        title: capitalize(title),
+        url,
+        site: siteOf(url),
+        authors: author ? [author] : [],
+        description: [author, date].filter(Boolean).join(', '),
+      };
+    });
+  });
+}
+
 export const byline = ({ authors, site }: Source) =>
   [authors.join(', '), site].filter(Boolean).join(' · ');
 
@@ -121,4 +152,27 @@ export function withNotes(html: string, sources: Source[]): string {
       '</span>'
     );
   });
+}
+
+/**
+ * A blog post links its sources from its own words: each of those links gets its note, numbered in
+ * reading order. Not in a table, which has no margin to put a note in.
+ */
+export function withLinkNotes(html: string, sources: Source[]): string {
+  const cited: Source[] = [];
+  const numbered = html
+    .split(/(<table[\s\S]*?<\/table>)/)
+    .map((part) =>
+      part.startsWith('<table')
+        ? part
+        : part.replace(/<a href="([^"]*)"[^>]*>[\s\S]*?<\/a>/g, (link, href: string) => {
+            const url = href.replace(/&(?:amp|#x26|#38);/g, '&');
+            const source = sources.find((candidate) => candidate.url === url);
+            if (!source) return link;
+            if (!cited.includes(source)) cited.push(source);
+            return `${link}[<a href="${href}">${cited.indexOf(source) + 1}</a>]`;
+          })
+    )
+    .join('');
+  return withNotes(numbered, cited);
 }

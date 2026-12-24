@@ -1,6 +1,9 @@
 ---
+import Further from '../components/Further.astro';
 import Opening from '../components/Opening.astro';
-import { typeset } from '../lib/article';
+import Reading from '../components/Reading.astro';
+import Signature from '../components/Signature.astro';
+import { blogSources, typeset, withLinkNotes } from '../lib/article';
 import { isoDate, longDate, tagSlug } from '../lib/night';
 import BaseLayout from './BaseLayout.astro';
 
@@ -11,14 +14,16 @@ interface Props {
   description: string;
   minutesRead?: string;
   image?: string;
+  body?: string;
 }
 
-const { title, date, themes, description, minutesRead, image } = Astro.props;
+const { title, date, themes, description, minutesRead, image, body = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const text = typeset(await Astro.slots.render('default'));
+const sources = blogSources(body);
+const text = withLinkNotes(typeset(await Astro.slots.render('default')), sources);
 ---
 
-{/* Written by Aurélien, not by the owl: daylight from top to bottom, and no moon. */}
+{/* Written by Aurélien, not by the owl: daylight for the text, night for its sources, and no moon. */}
 <BaseLayout title={title} description={description} image={image} type="article" publishedDate={date.toISOString()}>
   <article>
     <Opening title={title} image={image} ground="day">
@@ -33,8 +38,18 @@ const text = typeset(await Astro.slots.render('default'));
       </p>
     </Opening>
     <div class="wrap page">
-      <div class="reading" set:html={text} />
+      <Reading html={text} annotated={sources.length > 0} />
     </div>
+    {sources.length > 0 && (
+      <section class="sources night" aria-labelledby="sources">
+        <div class="wrap">
+          <Further title="Sources" id="sources" links={sources} />
+        </div>
+      </section>
+    )}
+    <footer class="wrap closing">
+      <Signature date={date} />
+    </footer>
   </article>
 </BaseLayout>
 
@@ -55,12 +70,15 @@ const text = typeset(await Astro.slots.render('default'));
     padding-block: 1rem 5rem;
   }
 
-  .reading {
-    max-width: 39rem;
-    margin-inline: auto;
+  .sources .wrap {
+    padding-block: 4rem;
   }
 
-  .reading :global(img) {
+  .closing {
+    padding-block: 3rem;
+  }
+
+  .page :global(.reading img) {
     max-width: 100%;
     height: auto;
     border-radius: 6px;

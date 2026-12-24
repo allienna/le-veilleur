@@ -53,7 +53,9 @@ shapes — if the two drift, `astro build` fails, which is the gate. Fiche front
 **The page lays out an article's last sections itself.** `## Aussi dans la veille`, `## Sources` and
 `## Pour aller plus loin` are taken out of the rendered body by `site/remark-article-parts.mjs` and
 read back by `site/src/lib/article.ts`. Those names and their line formats are a contract with the
-`/generate` spec: change the three together.
+`/generate` spec: change the three together. A blog post's `## Sources` is laid out by the page too
+(`blogSources`), one `- Author, [Title](URL), date` per line; a line without a link fails
+the build. A link in the text to one of those URLs gets its numbered note by itself (`withLinkNotes`).
 
 **The site's idea is a night round.** Night ground to search, day ground to read; each edition carries
 the real moon of its night (`site/src/lib/moon.ts`); amber is for what is lit, never for text on a
