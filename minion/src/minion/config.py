@@ -486,11 +486,12 @@ FICHE_BACKOFF_BASE: timedelta = timedelta(seconds=2)
 # IO-bound `claude` subprocess calls, run concurrently so N cited sources don't cost N times the
 # per-call wall-clock time end to end.
 FICHE_MAX_CONCURRENCY: int = 3
-# Calibrated against the 411 fiches already on the site (median 744 words, p90 1413,
-# max 5198): `## Analyse approfondie` is an *integral* French translation of the source,
-# not a summary, so long sources legitimately run long. 1500 would have rejected 8% of
-# the existing corpus. This is a runaway-output guard, not an editorial limit.
-MAX_FICHE_WORDS: int = 6000
+# The analysis is asked for in 800-1200 words, 1500 at most, the whole fiche in about 300 more. The
+# cap leaves some room and still catches the translation of a long source, which is what fiches
+# were until 2026-12-25.
+MAX_FICHE_WORDS: int = 2200
+# Validation failures are fed back once: a rejected fiche is also lost to the memory.
+FICHE_VALIDATION_RETRIES: int = 1
 
 # --- Notify: post-run email ---------------------------------------------------------------
 # Not a pipeline step (STEP_ORDER halts on the first failure/terminal status, which is exactly
@@ -501,6 +502,8 @@ MAX_FICHE_WORDS: int = 6000
 # site/src/pages/articles/[date].astro (slug = the date-keyed filename).
 SITE_BASE_URL: str = "https://allienne.fr/le-veilleur"
 ARTICLE_URL_TEMPLATE: str = f"{SITE_BASE_URL}/articles/{{date}}/"
+# site/src/pages/fiches/[slug].astro; the slug starts with the date.
+FICHE_URL_TEMPLATE: str = f"{SITE_BASE_URL}/fiches/{{slug}}/"
 
 # Fixed, not a secret: this is a solo personal project, and the address isn't sensitive.
 NOTIFY_TO_ADDRESS: str = "aurelien.allienne@gmail.com"
@@ -520,7 +523,8 @@ KNOWLEDGE_INDEX_URL: str = f"{SITE_BASE_URL}/knowledge.json"
 KNOWLEDGE_TIMEOUT: timedelta = timedelta(seconds=30)
 # From this many words, an identical title is the same post even at a different final URL.
 COVERED_TITLE_MIN_WORDS: int = 4
-# The past articles /generate may point back to, and how many of them one article may link.
+# The past articles /generate may point back to, and how many links to this site one article or
+# fiche may carry.
 MEMORY_WINDOW: timedelta = timedelta(days=90)
 MEMORY_LEAD_CHARS: int = 400
 MAX_BACKLINKS: int = 3

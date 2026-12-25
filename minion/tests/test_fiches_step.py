@@ -15,6 +15,7 @@ from minion.generate.models import (
     ContextSource,
     GeneratedArticle,
 )
+from minion.knowledge.models import KnowledgeIndex, KnownFiche
 from minion.logging import bind
 from minion.publish.fakes import FakeContentRepository
 from minion.steps.base import StepContext
@@ -168,3 +169,75 @@ def test_a_fiche_that_cannot_be_committed_is_skipped_not_fatal() -> None:
         _ctx(article=_article([SOURCE_A]), context=AssembledContext(sources=[SOURCE_A]))
     )
     assert result.warning == FICHE_PARTIAL_FAILURE_WARNING
+
+
+def _body(analysis: str) -> str:
+    return (
+        "## Résumé\nx\n\n## Points clés\n- a\n\n"
+        f"## Analyse approfondie\n{analysis}\n\n## Pourquoi ça compte\nz"
+    )
+
+
+def _known(date: str, title: str, url: str) -> KnownFiche:
+    slug = f"{date}-{title.lower().replace(' ', '-')}"
+    return KnownFiche(slug=slug, date=date, title=title, url=url, digest="## Résumé\nx")
+
+
+def _run(runner: FakeFicheGenerateRunner, **data: Any) -> str:
+    repo = FakeContentRepository()
+    FichesStep(runner=runner, content_repo=repo).run(
+        _ctx(article=_article([SOURCE_A]), context=AssembledContext(sources=[SOURCE_A]), **data)
+    )
+    return (_committed(repo, "source-a") or b"").decode()
+
+
+def test_offers_past_fiches_but_neither_later_ones_nor_the_same_source() -> None:
+    index = KnowledgeIndex(
+        fiches=[
+            _known("2026-05-01", "Older", "https://o.example/1"),
+            _known("2026-05-20", "Newer", "https://o.example/2"),
+            _known(DATE, "Today", "https://o.example/3"),
+            _known("2026-05-02", "Source A", "https://o.example/4"),  # same title
+            _known("2026-05-03", "Renamed", "https://www.a.example/1/"),  # same page
+        ]
+    )
+    runner = FakeFicheGenerateRunner(outputs={SOURCE_A.url: _fiche_json()})
+    _run(runner, knowledge=index)
+    assert [f.url for f in runner.related[SOURCE_A.url]] == [
+        "https://allienne.fr/le-veilleur/fiches/2026-05-20-newer/",
+        "https://allienne.fr/le-veilleur/fiches/2026-05-01-older/",
+    ]
+
+
+def test_without_a_knowledge_index_the_source_is_analysed_alone() -> None:
+    runner = FakeFicheGenerateRunner(outputs={SOURCE_A.url: _fiche_json()})
+    assert "Une analyse." in _run(runner)
+    assert runner.related[SOURCE_A.url] == []
+
+
+def test_keeps_links_to_offered_fiches_and_unlinks_the_others() -> None:
+    known = "https://allienne.fr/le-veilleur/fiches/2026-05-01-older/"
+    invented = "https://allienne.fr/le-veilleur/fiches/2026-05-09-nope/"
+    body = _body(f"Comme [vu en mai]({known}), mais [pas ici]({invented}).")
+    runner = FakeFicheGenerateRunner(outputs={SOURCE_A.url: _fiche_json(body=body)})
+    index = KnowledgeIndex(fiches=[_known("2026-05-01", "Older", "https://o.example/1")])
+    fiche = _run(runner, knowledge=index)
+    assert f"Comme [vu en mai]({known}), mais pas ici." in fiche
+
+
+def test_a_translation_length_fiche_is_sent_back_once_with_the_reason() -> None:
+    runner = FakeFicheGenerateRunner(
+        outputs={SOURCE_A.url: _fiche_json(body=_body("mot " * 3000))},
+        retry_outputs={SOURCE_A.url: _fiche_json()},
+    )
+    assert "Une analyse." in _run(runner)
+    assert len(runner.calls) == 2
+    assert "words" in runner.feedback[1][0]
+
+
+def test_a_stray_heading_that_the_page_would_cut_at_is_refused() -> None:
+    runner = FakeFicheGenerateRunner(
+        outputs={SOURCE_A.url: _fiche_json(body=_body("Début.\n\n## Contexte\nSuite."))}
+    )
+    assert _run(runner) == ""
+    assert "## Contexte" in runner.feedback[1][0]

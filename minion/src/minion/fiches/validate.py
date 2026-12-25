@@ -2,10 +2,12 @@
 
 No copyright/quote-overlap logic here (unlike `minion.generate.validate`): each fiche call has
 exactly one source, so there is nothing to cross-check between sources. Just the structural
-minimum — the four required sections present, a non-empty theme, a length cap.
+minimum — the four required sections and no other, a non-empty theme, a length cap.
 """
 
 from __future__ import annotations
+
+import re
 
 from minion import config
 from minion.fiches.models import GeneratedFiche
@@ -18,9 +20,11 @@ REQUIRED_SECTIONS: tuple[str, ...] = (
     "## Pourquoi ça compte",
 )
 
+_H2_RE = re.compile(r"^## .*\S", re.MULTILINE)
+
 
 def validate_fiche(fiche: GeneratedFiche) -> ValidationReport:
-    """Structural gate: required sections present, theme non-empty, body under the length cap."""
+    """Structural gate: the four sections and no other, a theme, body under the length cap."""
     errors: list[ValidationError] = []
 
     if not fiche.theme.strip():
@@ -31,6 +35,16 @@ def validate_fiche(fiche: GeneratedFiche) -> ValidationReport:
             errors.append(
                 ValidationError(
                     code="section_missing", message=f"fiche body is missing '{section}'"
+                )
+            )
+
+    # The site cuts a section at the next `## `: a stray one would hide the rest of the analysis.
+    for heading in _H2_RE.findall(fiche.body):
+        if heading not in REQUIRED_SECTIONS:
+            errors.append(
+                ValidationError(
+                    code="unexpected_section",
+                    message=f"'{heading}' is not one of the four sections: use '###' inside them",
                 )
             )
 

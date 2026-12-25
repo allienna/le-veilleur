@@ -12,6 +12,7 @@ from typing import Protocol
 
 from minion.fiches.models import FicheInvocation
 from minion.generate.models import ContextSource
+from minion.knowledge.models import RelatedFiche
 
 
 class FicheGenerateTransportError(RuntimeError):
@@ -25,8 +26,14 @@ class FicheGenerateTransportError(RuntimeError):
 class FicheGenerateRunner(Protocol):
     """Runs one per-source fiche invocation and returns its artefact text plus usage telemetry."""
 
-    def invoke(self, source: ContextSource) -> FicheInvocation:
-        """Invoke the fiche prompt for `source`, returning the artefact text and (when reported)
+    def invoke(
+        self,
+        source: ContextSource,
+        related: list[RelatedFiche] | None = None,
+        feedback: list[str] | None = None,
+    ) -> FicheInvocation:
+        """Invoke the fiche prompt for `source`, with the past fiches it may compare it to and the
+        validation errors of a previous attempt, returning the artefact text and (when reported)
         the call's USD cost + token count. Raises `FicheGenerateTransportError` on a transport
         failure; the caller parses + validates the returned text."""
         ...
