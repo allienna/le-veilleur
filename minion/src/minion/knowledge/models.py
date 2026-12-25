@@ -8,7 +8,14 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
-__all__ = ["BackgroundFiche", "KnowledgeIndex", "KnownArticle", "KnownFiche", "MemoryEntry"]
+__all__ = [
+    "BackgroundFiche",
+    "KnowledgeIndex",
+    "KnownArticle",
+    "KnownFiche",
+    "MemoryEntry",
+    "RelatedFiche",
+]
 
 
 class KnownArticle(BaseModel):
@@ -64,6 +71,19 @@ class BackgroundFiche(BaseModel):
     theme: str
     keywords: list[str]
     articles: list[str]
+    digest: str  # last, so that a truncated line still shows the rest
+
+
+class RelatedFiche(BaseModel):
+    """One past fiche as searched by the fiche call, which links to it (see `catalogue.py`)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    date: str
+    url: str  # the fiche's own page on the site
+    title: str
+    theme: str
+    keywords: list[str]
     digest: str  # last, so that a truncated line still shows the rest
 
 

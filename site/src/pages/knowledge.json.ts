@@ -9,8 +9,8 @@ const WHY = '\n## Pourquoi ça compte';
 
 const isoDay = (date: Date) => date.toISOString().slice(0, 10);
 
-// A fiche without its « Analyse approfondie »: that section translates the whole source and makes
-// up most of the file. It may hold headings of its own, hence the last « Pourquoi » heading.
+// A fiche without its « Analyse approfondie »: that section makes up most of the file, and until
+// 2026-12-25 it translated the whole source. It may hold headings of its own, hence the last « Pourquoi » heading.
 function digest(body: string): string {
   const start = body.indexOf(DEEP_DIVE);
   if (start === -1) return body.trim();

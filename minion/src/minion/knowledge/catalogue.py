@@ -1,4 +1,4 @@
-"""What `/generate` knows of the past: a compact memory, and the background it can search.
+"""What the model calls know of the past: a compact memory, and the background they can search.
 
 The memory is the recent articles, reduced to a few lines each and read whole. The model picks which
 of them, if any, today's article should point back to, and `generate/validate.py` checks the links
@@ -6,7 +6,8 @@ it writes. There is no retrieval step: ninety days fit in
 the prompt, and the sources (mostly English) match the fiches (French) poorly on keywords.
 
 The background is every past fiche, digest included: far too much for a prompt, so it is a file the
-model greps once it has chosen its subject.
+model greps once it has chosen its subject. The fiche call searches the same fiches, but links to
+their own pages.
 
 Pure, no I/O.
 """
@@ -22,6 +23,7 @@ from minion.knowledge.models import (
     KnowledgeIndex,
     KnownArticle,
     MemoryEntry,
+    RelatedFiche,
 )
 
 _HEADING = re.compile(r"^### +(.+?)\s*$", re.MULTILINE)
@@ -88,3 +90,19 @@ def build_background(index: KnowledgeIndex, *, before: str) -> list[BackgroundFi
                 )
             )
     return entries
+
+
+def build_related(index: KnowledgeIndex, *, before: str) -> list[RelatedFiche]:
+    """Every fiche dated strictly before `before`, most recent first."""
+    return [
+        RelatedFiche(
+            date=fiche.date,
+            url=config.FICHE_URL_TEMPLATE.format(slug=fiche.slug),
+            title=fiche.title,
+            theme=fiche.theme,
+            keywords=fiche.keywords,
+            digest=fiche.digest,
+        )
+        for fiche in sorted(index.fiches, key=lambda f: f.date, reverse=True)
+        if fiche.date < before and fiche.digest
+    ]
