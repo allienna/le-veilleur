@@ -77,8 +77,8 @@ the source of truth. The two files are a contract: change them together. A run t
 index carries on without memory.
 
 **A fiche analyses its source, it does not translate it.** The prompt is in `fiches/runner.py`. It
-searches the past fiches and links to one to three of them (`config.FICHE_URL_TEMPLATE`) when they
-bring something, none otherwise; `steps/fiches.py` unlinks any other. `MAX_FICHE_WORDS` is what catches a
+searches the past fiches and links to one (`config.FICHE_URL_TEMPLATE`) only when it changes what the
+reader concludes, three at most, often none; `steps/fiches.py` unlinks any other. `MAX_FICHE_WORDS` is what catches a
 translation, sent back once. Fiches dated up to 2026-12-25 are often translations: they stay as they are.
 
 **Themes are a closed French vocabulary**, defined once in `config.THEME_PRIORITY`:
