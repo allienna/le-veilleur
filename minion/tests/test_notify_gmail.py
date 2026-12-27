@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import base64
 from email import message_from_bytes
-from email.header import decode_header
+from email.header import decode_header, make_header
 from typing import Any
 
 import pytest
 
 from minion.notify.gmail import GmailNotifier
-from minion.notify.ports import NotifyError
+from minion.notify.ports import Email, InlineImage, NotifyError
 
 
 class _RaisingHttpError(Exception):
@@ -63,14 +63,15 @@ def test_send_encodes_mime_and_calls_users_messages_send() -> None:
     service, rec = _build_service()
     notifier = GmailNotifier(service=service)  # type: ignore[arg-type]
 
-    notifier.send(subject="Le Veilleur — 2026-06-01 — OK", body="hello\nworld")
+    notifier.send(Email("Nuit calme, pas d'édition", "hello\nworld"), to="reader@example.com")
 
     assert rec["userId"] == "me"
     decoded = base64.urlsafe_b64decode(rec["raw"])
     parsed = message_from_bytes(decoded)
-    subject_bytes, encoding = decode_header(parsed["subject"])[0]
-    subject = subject_bytes.decode(encoding or "ascii")
-    assert subject == "Le Veilleur — 2026-06-01 — OK"
+    subject = str(make_header(decode_header(parsed["subject"])))
+    assert subject == "Nuit calme, pas d'édition"
+    assert parsed["to"] == "reader@example.com"
+    assert parsed["from"].startswith("Le Veilleur <")
     assert parsed.get_content_type() == "text/html"
     assert parsed.get_payload(decode=True).decode("utf-8").strip() == "hello\nworld"
 
@@ -84,4 +85,19 @@ def test_send_wraps_http_errors_as_notify_error() -> None:
     notifier = GmailNotifier(service=service)  # type: ignore[arg-type]
 
     with pytest.raises(NotifyError):
-        notifier.send(subject="s", body="b")
+        notifier.send(Email("s", "b"), to="reader@example.com")
+
+
+def test_pictures_travel_with_the_mail_and_match_the_body() -> None:
+    service, rec = _build_service()
+    notifier = GmailNotifier(service=service)  # type: ignore[arg-type]
+    image = InlineImage(cid="hibou", png=b"\x89PNGbytes")
+
+    notifier.send(Email("s", '<img src="cid:hibou">', (image,)), to="reader@example.com")
+
+    parsed = message_from_bytes(base64.urlsafe_b64decode(rec["raw"]))
+    assert parsed.get_content_type() == "multipart/related"
+    body, picture = parsed.get_payload()  # type: ignore[misc]
+    assert "cid:hibou" in body.get_payload(decode=True).decode()  # type: ignore[union-attr]
+    assert picture["Content-ID"] == "<hibou>"  # type: ignore[index]
+    assert picture.get_payload(decode=True) == b"\x89PNGbytes"  # type: ignore[union-attr]

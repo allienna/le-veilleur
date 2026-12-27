@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pytest
 from click.testing import CliRunner
 
 from minion import cli as cli_mod
@@ -10,6 +11,7 @@ from minion.clock import Clock, SystemClock
 from minion.fiches.fakes import FakeFicheGenerateRunner
 from minion.fiches.ports import FicheGenerateRunner
 from minion.generate.fakes import FakeGenerateRunner
+from minion.generate.models import ArticleFrontmatter, GeneratedArticle
 from minion.generate.ports import GenerateRunner
 from minion.ingest.fakes import FakeGmailClient, FakeScraperClient
 from minion.ingest.ports import GmailClient, ScraperClient
@@ -17,6 +19,7 @@ from minion.intake.fakes import FakeIntakeArchive
 from minion.intake.ports import IntakeArchive
 from minion.knowledge.fakes import FakeKnowledgeBase
 from minion.knowledge.ports import KnowledgeBase
+from minion.models import Run, RunStatus, RunStep, StepName
 from minion.notify.fakes import FakeNotifier
 from minion.notify.ports import Notifier
 from minion.podcast.fakes import FakeAudioStorage, FakeAudioSynthesizer, FakeScriptWriter
@@ -108,7 +111,7 @@ def test_wired_run_notifies_on_success(monkeypatch) -> None:  # type: ignore[no-
     result = CliRunner().invoke(cli, ["run", "--date", "2026-06-01"])
     assert result.exit_code == 0, result.output
     assert len(notifier.sent) == 1
-    assert "SKIPPED" in notifier.sent[0].subject
+    assert notifier.sent[0].subject.startswith("Nuit calme")  # and no letter to the readers
 
 
 def test_wired_run_notifies_on_failure_and_still_exits_nonzero(monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -121,7 +124,7 @@ def test_wired_run_notifies_on_failure_and_still_exits_nonzero(monkeypatch) -> N
     result = CliRunner().invoke(cli, ["run", "--date", "2026-06-01"])
     assert result.exit_code == 1
     assert len(notifier.sent) == 1
-    assert "KO" in notifier.sent[0].subject
+    assert notifier.sent[0].subject.startswith("Échec")
     assert "gmail boom" in notifier.sent[0].body
 
 
@@ -132,3 +135,31 @@ def test_notify_failure_is_swallowed_and_does_not_change_exit_code(monkeypatch) 
     result = CliRunner().invoke(cli, ["run", "--date", "2026-06-01"])
     assert result.exit_code == 0, result.output  # the skipped run, not the failed send
     assert len(notifier.sent) == 1  # send was attempted
+
+
+@pytest.mark.parametrize("fail_times", [0, 1])
+def test_a_published_edition_sends_the_letter_then_the_authors_mail(
+    monkeypatch: pytest.MonkeyPatch, fail_times: int
+) -> None:
+    notifier = FakeNotifier(fail_times=fail_times)
+
+    def published(date: str, *, data_out: dict[str, object], **_: object) -> Run:
+        data_out["article"] = GeneratedArticle(
+            theme="Data",
+            frontmatter=ArticleFrontmatter(title="Un titre", date=date, themes=["Data"]),
+            body="# Un titre\n\nLe début.",
+            linkedin="Post.",
+            image_prompt="p",
+        )
+        step = RunStep(name=StepName.github, status=RunStatus.success)
+        return Run(run_id="r", date=date, status=RunStatus.success, steps=[step])
+
+    monkeypatch.setattr(cli_mod, "build_stores", _fake_build)
+    monkeypatch.setattr(cli_mod, "build_clients", lambda: _fake_clients(notifier=notifier))
+    monkeypatch.setattr(cli_mod, "run_pipeline", published)
+    result = CliRunner().invoke(cli, ["run", "--date", "2026-06-01"])
+    assert result.exit_code == 0, result.output
+    letter, backstage = notifier.sent
+    assert letter.subject == "Un titre"
+    assert backstage.subject.startswith("Coulisses du 1er juin : édition en ligne")
+    assert backstage.subject.endswith("lettre non envoyée") is bool(fail_times)

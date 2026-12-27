@@ -2,7 +2,7 @@
 # ^ google-api-python-client builds its Resource chain dynamically and ships incomplete stubs
 # (see pyproject reportMissingTypeStubs); this SDK-boundary client is dropped to basic checking,
 # matching ingest/gmail.py. Behaviour is covered by this module's tests via a fake Resource.
-"""Production `Notifier` — sends the post-run email over the Gmail API.
+"""Production `Notifier` — sends the post-run mails over the Gmail API.
 
 Reuses the shared refresh-token OAuth chain (`google_oauth.gmail_credentials`), now including
 the `gmail.send` scope alongside the ingestion `gmail.readonly` one — see `config.GMAIL_SCOPES`.
@@ -11,7 +11,8 @@ the `gmail.send` scope alongside the ingestion `gmail.readonly` one — see `con
 from __future__ import annotations
 
 import base64
-from email.mime.text import MIMEText
+from email.message import EmailMessage
+from email.utils import formataddr
 from typing import Any
 
 from googleapiclient.discovery import build
@@ -19,7 +20,7 @@ from googleapiclient.errors import HttpError
 
 from minion import config
 from minion.google_oauth import gmail_credentials
-from minion.notify.ports import NotifyError
+from minion.notify.ports import Email, NotifyError
 
 
 class GmailNotifier:
@@ -39,10 +40,20 @@ class GmailNotifier:
             )
         return self._service
 
-    def send(self, *, subject: str, body: str) -> None:
-        message = MIMEText(body, "html")
-        message["to"] = config.NOTIFY_TO_ADDRESS
-        message["subject"] = subject
+    def send(self, email: Email, *, to: str) -> None:
+        message = EmailMessage()
+        message["From"] = formataddr((config.MAIL_FROM_NAME, config.MAIL_FROM_ADDRESS))
+        message["To"] = to
+        message["Subject"] = email.subject
+        message.set_content(email.body, subtype="html")
+        for image in email.images:
+            message.add_related(
+                image.png,
+                maintype="image",
+                subtype="png",
+                cid=f"<{image.cid}>",
+                disposition="inline",
+            )
         raw = base64.urlsafe_b64encode(message.as_bytes()).decode("ascii")
         try:
             self._resource().users().messages().send(userId="me", body={"raw": raw}).execute()

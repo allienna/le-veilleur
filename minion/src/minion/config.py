@@ -507,6 +507,11 @@ FICHE_URL_TEMPLATE: str = f"{SITE_BASE_URL}/fiches/{{slug}}/"
 
 # Fixed, not a secret: this is a solo personal project, and the address isn't sensitive.
 NOTIFY_TO_ADDRESS: str = "aurelien.allienne@gmail.com"
+# The letter's only reader until it opens to subscribers, who must never be listed in this repo.
+LETTER_TO_ADDRESS: str = NOTIFY_TO_ADDRESS
+# The account behind the Gmail refresh token (infra/RUNBOOK.md §3a).
+MAIL_FROM_NAME: str = "Le Veilleur"
+MAIL_FROM_ADDRESS: str = "veilleur.allienne@gmail.com"
 
 # Gemini Notebook's free-plan cap on sources per notebook: the email's copyable link block stops
 # there, so one paste fits an empty notebook.
@@ -516,6 +521,7 @@ NOTEBOOK_MAX_SOURCES: int = 50
 # Where the Job runs (infra/job.tf) — used only to build a Cloud Logging console URL, no API call.
 CLOUD_RUN_REGION: str = "europe-west1"
 CLOUD_RUN_JOB_NAME: str = "minion"
+CLOUD_RUN_DIGEST_JOB_NAME: str = "minion-digest"
 
 # --- Knowledge: what was already published --------------------------------------------------
 # The index the site derives from its own content (site/src/pages/knowledge.json.ts).

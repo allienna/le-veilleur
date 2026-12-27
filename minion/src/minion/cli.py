@@ -9,26 +9,32 @@ credentials at all.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable, Mapping
 from datetime import datetime
 from pathlib import Path
 
 import click
 
+from minion import config
 from minion.clock import Clock, SystemClock, new_run_id
 from minion.digest.message import build_digest_message
 from minion.digest.pipeline import DigestPipeline, DigestResult
 from minion.digest.week import Week
 from minion.fiches.ports import FicheGenerateRunner
+from minion.generate.models import GeneratedArticle
 from minion.generate.ports import GenerateRunner
 from minion.ingest.ports import GmailClient, ScraperClient
 from minion.intake.ports import IntakeArchive
 from minion.knowledge.ports import KnowledgeBase
-from minion.logging import bind, configure_logging
+from minion.logging import BoundLogger, bind, configure_logging
 from minion.models import RunStatus
-from minion.notify.message import build_message
-from minion.notify.ports import Notifier, NotifyError
+from minion.notify.letter import build_daily_letter, build_weekly_letter
+from minion.notify.message import build_message, is_published
+from minion.notify.ports import Email, Notifier, NotifyError
 from minion.orchestrator import run_pipeline
+from minion.podcast.models import PodcastArtifact
 from minion.podcast.ports import AudioStorage, AudioSynthesizer, ScriptWriter
+from minion.publish.models import ImageArtifact
 from minion.publish.ports import ContentRepository, ImageGenerator, PromptRewriter
 from minion.steps import build_pipeline
 from minion.store.memory import InMemoryLockStore, InMemoryRunStore
@@ -163,13 +169,47 @@ def run(date: str | None) -> None:
         # aborted means the concurrency guard refused to start a run at all — nothing happened,
         # nothing to report. Every other terminal status is notified, success or not: a notify
         # failure is logged and swallowed, never allowed to change the pipeline's own outcome.
+        log = bind(result.run_id)
+        letter_failed = is_published(result) and not send_letter(
+            notifier, log, lambda: _daily_letter(result.date, data)
+        )
         try:
-            subject, body = build_message(result, data)
-            notifier.send(subject=subject, body=body)
+            message = build_message(result, data, letter_failed=letter_failed)
+            notifier.send(message, to=config.NOTIFY_TO_ADDRESS)
         except NotifyError:
-            bind(result.run_id).exception("notify failed")
+            log.exception("notify failed")
     if result.status is RunStatus.failure:
         raise SystemExit(1)
+
+
+def send_letter(notifier: Notifier, log: BoundLogger, build: Callable[[], Email]) -> bool:
+    """Send the readers' letter. Whatever goes wrong is logged and returned, never raised: the
+    edition is already online, and the author's own mail must still leave to say so."""
+    try:
+        notifier.send(build(), to=config.LETTER_TO_ADDRESS)
+    except Exception:
+        log.exception("letter failed")
+        return False
+    log.info("letter sent")
+    return True
+
+
+def _daily_letter(date: str, data: Mapping[str, object]) -> Email:
+    article, image, episode = data.get("article"), data.get("image"), data.get("podcast")
+    assert isinstance(article, GeneratedArticle)
+    return build_daily_letter(
+        date,
+        article,
+        image if isinstance(image, ImageArtifact) else None,
+        episode if isinstance(episode, PodcastArtifact) else None,
+    )
+
+
+def _weekly_letter(result: DigestResult) -> Email:
+    assert result.article is not None
+    return build_weekly_letter(
+        result.week, result.article, result.image, result.episode, result.days
+    )
 
 
 def _validate_week(ctx: click.Context, param: click.Parameter, value: str | None) -> Week | None:
@@ -264,9 +304,16 @@ def digest(week: Week | None, dry_run: Path | None) -> None:
         log.exception("digest failed")
         error = str(exc) or type(exc).__name__
     if dry_run is None:
+        notifier = build_notifier()
+        published = result if result is not None and result.article is not None else None
+        letter_failed = published is not None and not send_letter(
+            notifier, log, lambda: _weekly_letter(published)
+        )
         try:
-            subject, body = build_digest_message(target, result, error)
-            build_notifier().send(subject=subject, body=body)
+            message = build_digest_message(
+                target, result, error, run_id=run_id, letter_failed=letter_failed
+            )
+            notifier.send(message, to=config.NOTIFY_TO_ADDRESS)
         except NotifyError:
             log.exception("notify failed")
     if error is not None:

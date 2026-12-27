@@ -8,18 +8,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from minion.notify.ports import NotifyError
+from minion.notify.ports import Email, NotifyError
 
 
-@dataclass
-class SentEmail:
-    """One recorded `send` call."""
-
-    subject: str
-    body: str
-
-
-def _no_sent() -> list[SentEmail]:
+def _no_sent() -> list[Email]:
     return []
 
 
@@ -29,9 +21,9 @@ class FakeNotifier:
     calls (to exercise the caller's swallow-and-log path), then succeeds."""
 
     fail_times: int = 0
-    sent: list[SentEmail] = field(default_factory=_no_sent)
+    sent: list[Email] = field(default_factory=_no_sent)
 
-    def send(self, *, subject: str, body: str) -> None:
-        self.sent.append(SentEmail(subject=subject, body=body))
+    def send(self, email: Email, *, to: str) -> None:
+        self.sent.append(email)
         if len(self.sent) <= self.fail_times:
             raise NotifyError(f"fake notify failure ({len(self.sent)}/{self.fail_times})")

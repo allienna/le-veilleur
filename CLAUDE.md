@@ -85,6 +85,12 @@ searches the past fiches and links to one (`config.FICHE_URL_TEMPLATE`) only whe
 reader concludes, three at most, often none; `steps/fiches.py` unlinks any other. `MAX_FICHE_WORDS` is what catches a
 translation, sent back once. Fiches dated up to 2026-12-25 are often translations: they stay as they are.
 
+**Two mails follow a run, and they must not mix.** `notify/letter.py` is the newsletter: sent only when
+an edition is online, and written for subscribers to come, so nothing about the run or the author's
+tools goes in it. `notify/message.py` (and `digest/message.py`) is the author's « coulisses », sent
+whatever the outcome; it is the only failure signal. Gmail drops SVG, web fonts and `data:` images:
+pictures are attached (`InlineImage`). `notify/moon.py` mirrors `site/src/lib/moon.ts`.
+
 **Themes are a closed French vocabulary**, defined once in `config.THEME_PRIORITY`:
 `Data`, `Software`, `Leadership`, `Tech`, `Sécurité`, `Géopolitique`, `IA` (editorial priority
 order; IA may not lead an article — a *soft* `validate_structure` error, retried but tolerated on
