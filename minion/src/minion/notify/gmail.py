@@ -45,7 +45,7 @@ class GmailNotifier:
         message["From"] = formataddr((config.MAIL_FROM_NAME, config.MAIL_FROM_ADDRESS))
         message["To"] = to
         message["Subject"] = email.subject
-        message.set_content(email.body, subtype="html")
+        message.set_content(email.body, subtype="html", cte="quoted-printable")
         for image in email.images:
             message.add_related(
                 image.png,
@@ -58,8 +58,6 @@ class GmailNotifier:
         # the upload path is the one documented to take up to 35 MB.
         media = MediaInMemoryUpload(message.as_bytes(), mimetype="message/rfc822")
         try:
-            self._resource().users().messages().send(
-                userId="me", body={}, media_body=media
-            ).execute()
+            self._resource().users().messages().send(userId="me", media_body=media).execute()
         except HttpError as exc:
             raise NotifyError(f"Gmail send failed: {exc}") from exc
