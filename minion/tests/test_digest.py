@@ -304,12 +304,39 @@ def test_an_unavailable_index_is_fatal(clock: FrozenClock) -> None:
 
 def test_message_covers_every_outcome() -> None:
     article = GeneratedArticle.model_validate_json(_output())
-    subject, body = build_digest_message(W51, DigestResult(W51, article=article))
-    assert subject.endswith("2026-W51 — OK") and "digests/2026-w51/" in body
-    subject, _ = build_digest_message(W51, DigestResult(W51))
-    assert subject.endswith("SKIPPED")
-    subject, body = build_digest_message(W51, None, "boom <x>")
-    assert subject.endswith("KO") and "boom &lt;x&gt;" in body
+    email = build_digest_message(
+        W51, DigestResult(W51, article=article, warnings=[config.PODCAST_UNAVAILABLE_WARNING])
+    )
+    assert email.subject == (
+        "Coulisses de la semaine du 14 au 20 décembre : condensé en ligne, sans audio"
+    )
+    assert "/digests/2026-w51/" in email.body and "Post." in email.body
+    email = build_digest_message(W51, DigestResult(W51))
+    assert email.subject == "Semaine courte, pas de condensé"
+    email = build_digest_message(W51, None, "boom <x>")
+    assert email.subject == "Échec : pas de condensé cette semaine"
+    assert "boom &lt;x&gt;" in email.body and "just digest-cloud 2026-W51" in email.body
+
+
+@pytest.mark.parametrize("fail_times", [0, 1])
+def test_a_published_digest_sends_the_letter_then_the_authors_mail(
+    clock: FrozenClock, monkeypatch: pytest.MonkeyPatch, fail_times: int
+) -> None:
+    notifier = FakeNotifier(fail_times=fail_times)
+    monkeypatch.setattr(
+        cli,
+        "build_digest_pipeline",
+        lambda *_: _pipeline(clock, FakeContentRepository(), _output()),
+    )
+    monkeypatch.setattr(cli, "build_notifier", lambda: notifier)
+    result = CliRunner().invoke(cli.cli, ["digest", "--week", "2026-W51"])
+    assert result.exit_code == 0
+    letter, backstage = notifier.sent
+    assert letter.subject == "La semaine : L'idée de la semaine"
+    assert [i.cid for i in letter.images] == ["hibou", "illustration"]
+    assert "Article 2026-12-14" in letter.body
+    assert backstage.subject.startswith("Coulisses de la semaine du 14 au 20 décembre")
+    assert backstage.subject.endswith("lettre non envoyée") is bool(fail_times)
 
 
 # ── The spec ─────────────────────────────────────────────────────────────────────────────
@@ -374,7 +401,7 @@ def test_a_failed_digest_is_notified_and_exits_nonzero(
     monkeypatch.setattr(cli, "build_notifier", lambda: notifier)
     result = CliRunner().invoke(cli.cli, ["digest", "--week", "2026-W51"])
     assert result.exit_code == 1
-    assert notifier.sent[0].subject.endswith("KO")
+    assert [e.subject for e in notifier.sent] == ["Échec : pas de condensé cette semaine"]
 
 
 def test_a_bad_week_is_refused() -> None:

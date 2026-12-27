@@ -15,7 +15,7 @@ from pydantic import ValidationError as PydanticValidationError
 from minion import config
 from minion.clock import Clock
 from minion.digest.assemble import build_context
-from minion.digest.models import DigestContext
+from minion.digest.models import DigestContext, PublishedArticle
 from minion.digest.ports import DigestRunner
 from minion.digest.week import Week
 from minion.fiches.extract import extract_cited_sources
@@ -51,13 +51,19 @@ def _no_warnings() -> list[str]:
     return []
 
 
+def _no_days() -> list[PublishedArticle]:
+    return []
+
+
 @dataclass
 class DigestResult:
     """What a digest run did. `article` is None when the week had nothing to digest."""
 
     week: Week
     article: GeneratedArticle | None = None
+    image: ImageArtifact | None = None
     episode: PodcastArtifact | None = None
+    days: list[PublishedArticle] = field(default_factory=_no_days)  # the week's articles
     warnings: list[str] = field(default_factory=_no_warnings)
 
 
@@ -220,7 +226,7 @@ class DigestPipeline:
                 result.warnings.append(step.warning)
         assert isinstance(article, GeneratedArticle)
         self._publish(week, article, image)
-        result.article = article
+        result.article, result.image, result.days = article, image, context.articles
         log.info("digest published", extra={"week": week.key})
 
         result.episode, warning = self._voice(week, context, article, log)

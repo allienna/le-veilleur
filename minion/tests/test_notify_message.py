@@ -1,10 +1,18 @@
-"""`build_message` — pure formatting of a finished `Run` into the notify email."""
+"""The author's own mail about a daily run."""
 
 from __future__ import annotations
 
 from datetime import datetime
 
-from minion.config import NOTEBOOK_MAX_SOURCES, PARIS_TZ
+import pytest
+
+from minion.config import (
+    IMAGEN_FALLBACK_WARNING,
+    INTAKE_UNAVAILABLE_WARNING,
+    NOTEBOOK_MAX_SOURCES,
+    PARIS_TZ,
+    PODCAST_UNAVAILABLE_WARNING,
+)
 from minion.generate.models import (
     ArticleFrontmatter,
     AssembledContext,
@@ -13,9 +21,10 @@ from minion.generate.models import (
 )
 from minion.ingest.models import ScrapedSource, SourceOutcome, SourceSet
 from minion.models import Run, RunStatus, RunStep, StepName
-from minion.notify.message import build_message
+from minion.notify import message
+from minion.notify.ports import Email
 from minion.podcast.models import PodcastArtifact
-from minion.publish.models import ImageArtifact
+from minion.steps.fiches import FICHE_PARTIAL_FAILURE_WARNING
 
 DATE = "2026-06-01"
 T0 = datetime(2026, 6, 1, 6, 0, tzinfo=PARIS_TZ)
@@ -53,44 +62,50 @@ def _run(
     )
 
 
+def build_message(run: Run, data: dict[str, object]) -> tuple[str, str]:
+    email: Email = message.build_message(run, data)
+    return email.subject, email.body.replace("\u00a0", " ")
+
+
 def _github_success() -> RunStep:
     return RunStep(name=StepName.github, status=RunStatus.success, started_at=T0, ended_at=T1)
 
 
-def test_success_includes_article_link_and_linkedin_text() -> None:
+def test_a_published_edition_comes_with_the_authors_tools() -> None:
     run = _run(RunStatus.success, steps=[_github_success()], cost_usd=0.42, tokens=1200)
     subject, body = build_message(run, {"article": _ARTICLE})
-    assert DATE in subject and "OK" in subject
-    assert "Statut : OK (success)" in body
+    assert subject == "Coulisses du 1er juin : édition en ligne"
+    assert "Lundi 1er juin" in body
     assert f"articles/{DATE}/" in body
     assert "Share-worthy LinkedIn post text." in body
     assert "0.42 $" in body and "1200 tokens" in body
     assert "4m12s" in body
     assert "runId%3D%2201ARZ3NDEKTSV4RRFFQ69G5FAV%22" in body  # logs link, URL-encoded
+    assert "Pour relancer" not in body
 
 
-def test_failure_before_generate_has_no_article_or_link() -> None:
+def test_failure_before_the_article_says_so_first_and_how_to_replay() -> None:
     steps = [
         RunStep(name=StepName.gmail, status=RunStatus.success, started_at=T0, ended_at=T0),
         RunStep(
-            name=StepName.assemble,
+            name=StepName.generate,
             status=RunStatus.failure,
             started_at=T0,
             ended_at=T1,
             error="boom",
         ),
     ]
-    run = _run(RunStatus.failure, steps=steps, error="assemble: boom")
-    subject, body = build_message(run, {})
-    assert "KO" in subject
-    assert "Statut : KO (failure)" in body
-    assert "Raison : assemble: boom" in body
-    assert "assemble: boom" in body  # per-step error line too
-    assert "pas publié" in body
-    assert "aucun article généré" in body
+    subject, body = build_message(
+        _run(RunStatus.failure, steps=steps, error="generate: boom <x>"), {}
+    )
+    assert subject == "Échec : pas d'édition ce matin"
+    assert "L&#x27;écriture de l&#x27;article a échoué." in body
+    assert "generate: boom &lt;x&gt;" in body
+    assert f"just run-cloud {DATE}" in body
+    assert "Post LinkedIn" not in body and f"articles/{DATE}/" not in body
 
 
-def test_article_generated_but_publish_failed_still_shows_linkedin_text_not_link() -> None:
+def test_an_article_that_could_not_be_published_keeps_its_post_but_has_no_link() -> None:
     steps = [
         RunStep(name=StepName.generate, status=RunStatus.success, started_at=T0, ended_at=T0),
         RunStep(
@@ -102,25 +117,41 @@ def test_article_generated_but_publish_failed_still_shows_linkedin_text_not_link
         ),
     ]
     run = _run(RunStatus.failure, steps=steps, error="github: commit failed")
-    _subject, body = build_message(run, {"article": _ARTICLE})
-    assert "pas publié" in body
+    subject, body = build_message(run, {"article": _ARTICLE})
+    assert subject == "Échec : édition écrite, mais pas publiée"
     assert "Share-worthy LinkedIn post text." in body
     assert f"articles/{DATE}/" not in body
 
 
-def test_success_with_warnings_labels_ok_with_warning() -> None:
-    run = _run(RunStatus.success_with_warnings, error="imagen_unavailable")
-    subject, body = build_message(run, {})
-    assert "OK (avertissement)" in subject
-    assert "Raison : imagen_unavailable" in body
+@pytest.mark.parametrize(
+    ("warning", "short"),
+    [
+        (IMAGEN_FALLBACK_WARNING, "sans image"),
+        (PODCAST_UNAVAILABLE_WARNING, "sans audio"),
+        (FICHE_PARTIAL_FAILURE_WARNING, "fiches incomplètes"),
+        (INTAKE_UNAVAILABLE_WARNING, "archive indisponible"),
+        ("something_new", "avec un avertissement"),
+    ],
+)
+def test_a_warning_shows_in_the_subject_and_the_body(warning: str, short: str) -> None:
+    run = _run(RunStatus.success_with_warnings, steps=[_github_success()], error=warning)
+    subject, body = build_message(run, {"article": _ARTICLE})
+    assert subject == f"Coulisses du 1er juin : édition en ligne, {short}"
+    if warning == "something_new":
+        assert warning in body
 
 
-def test_skipped_run_omits_cost_and_duration_when_absent() -> None:
-    run = _run(RunStatus.skipped, error="no_sources", cost_usd=None, tokens=None)
-    subject, body = build_message(run, {})
-    assert "SKIPPED" in subject
-    assert "Coût" not in body
-    assert "Durée" in body  # started/ended are still set on a graceful terminal exit
+def test_a_letter_that_did_not_leave_is_reported() -> None:
+    run = _run(RunStatus.success, steps=[_github_success()])
+    email = message.build_message(run, {"article": _ARTICLE}, letter_failed=True)
+    assert email.subject.endswith("lettre non envoyée")
+    assert "La lettre aux lecteurs n&#x27;est pas partie." in email.body
+
+
+def test_a_skipped_run_asks_for_nothing() -> None:
+    subject, body = build_message(_run(RunStatus.skipped, error="no_sources"), {})
+    assert subject == "Nuit calme, pas d'édition ce matin"
+    assert "Coût" not in body and "Pour relancer" not in body
 
 
 def test_body_is_a_complete_html_document() -> None:
@@ -128,23 +159,6 @@ def test_body_is_a_complete_html_document() -> None:
     _subject, body = build_message(run, {"article": _ARTICLE})
     assert body.startswith("<!doctype html>")
     assert "<html" in body and "</html>" in body
-
-
-def test_hero_image_embedded_as_data_uri_when_available() -> None:
-    run = _run(RunStatus.success, steps=[_github_success()])
-    image = ImageArtifact(filename="2026-06-01.png", png=b"\x89PNGfakebytes")
-    _subject, body = build_message(run, {"article": _ARTICLE, "image": image})
-    import base64
-
-    encoded = base64.b64encode(b"\x89PNGfakebytes").decode("ascii")
-    assert f"data:image/png;base64,{encoded}" in body
-
-
-def test_no_hero_image_section_when_unavailable() -> None:
-    run = _run(RunStatus.success, steps=[_github_success()])
-    image = ImageArtifact(filename="2026-06-01.png", png=b"")  # imagen gave up
-    _subject, body = build_message(run, {"article": _ARTICLE, "image": image})
-    assert "data:image/png;base64," not in body
 
 
 def test_linkedin_text_is_html_escaped() -> None:
@@ -212,36 +226,21 @@ def test_podcast_link_shown_when_episode_available() -> None:
         date=DATE, title="T", audio_url="https://storage.googleapis.com/bucket/2026-06-01.mp3"
     )
     _subject, body = build_message(run, {"article": _ARTICLE, "podcast": episode})
-    assert "Écouter l'épisode" in body
+    assert "Écouter l&#x27;épisode" in body
     assert "https://storage.googleapis.com/bucket/2026-06-01.mp3" in body
 
 
 def test_no_podcast_section_when_absent() -> None:
     run = _run(RunStatus.success, steps=[_github_success()])
     _subject, body = build_message(run, {"article": _ARTICLE})
-    assert "Écouter l'épisode" not in body
+    assert "Écouter l&#x27;épisode" not in body
 
 
 def test_no_podcast_section_when_unavailable() -> None:
     run = _run(RunStatus.success, steps=[_github_success()])
     episode = PodcastArtifact(date=DATE, title="T", audio_url="")
     _subject, body = build_message(run, {"article": _ARTICLE, "podcast": episode})
-    assert "Écouter l'épisode" not in body
-
-
-def test_subject_carries_the_article_title() -> None:
-    article = _ARTICLE.model_copy(
-        update={"frontmatter": ArticleFrontmatter(title="Vos requêtes", date=DATE, themes=["Data"])}
-    )
-    subject, _ = build_message(
-        _run(RunStatus.success, steps=[_github_success()]), {"article": article}
-    )
-    assert subject == f"Le Veilleur — {DATE} — OK — Vos requêtes"
-
-
-def test_subject_has_no_title_without_an_article() -> None:
-    subject, _ = build_message(_run(RunStatus.failure), {})
-    assert subject == f"Le Veilleur — {DATE} — KO"
+    assert "Écouter l&#x27;épisode" not in body
 
 
 def test_sources_section_lists_cited_read_and_excluded_sources() -> None:
@@ -417,7 +416,7 @@ def test_copy_block_is_capped_and_keeps_cited_links_first() -> None:
         },
     )
     start = body.index(f"Pour un notebook Gemini ({NOTEBOOK_MAX_SOURCES} liens sur {total},")
-    block = body[start : body.index("Épisode du jour")]
+    block = body[start : body.index("https://console.cloud")]
     assert block.count("https://") == NOTEBOOK_MAX_SOURCES
     assert f"{urls[-1]}<br>{urls[-2]}<br>{urls[0]}<br>" in block
     assert urls[-3] not in block
