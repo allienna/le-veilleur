@@ -10,13 +10,13 @@ the `gmail.send` scope alongside the ingestion `gmail.readonly` one — see `con
 
 from __future__ import annotations
 
-import base64
 from email.message import EmailMessage
 from email.utils import formataddr
 from typing import Any
 
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
+from googleapiclient.http import MediaInMemoryUpload
 
 from minion import config
 from minion.google_oauth import gmail_credentials
@@ -54,8 +54,12 @@ class GmailNotifier:
                 cid=f"<{image.cid}>",
                 disposition="inline",
             )
-        raw = base64.urlsafe_b64encode(message.as_bytes()).decode("ascii")
+        # Uploaded rather than sent as the request's `raw` field: a letter carries its picture, and
+        # the upload path is the one documented to take up to 35 MB.
+        media = MediaInMemoryUpload(message.as_bytes(), mimetype="message/rfc822")
         try:
-            self._resource().users().messages().send(userId="me", body={"raw": raw}).execute()
+            self._resource().users().messages().send(
+                userId="me", body={}, media_body=media
+            ).execute()
         except HttpError as exc:
             raise NotifyError(f"Gmail send failed: {exc}") from exc

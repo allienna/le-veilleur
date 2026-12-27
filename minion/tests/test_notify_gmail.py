@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import base64
 from email import message_from_bytes
 from email.header import decode_header, make_header
 from typing import Any
@@ -32,9 +31,10 @@ class _Messages:
         self._rec = rec
         self._raises = raises
 
-    def send(self, *, userId: str, body: dict[str, str]) -> _Exec:  # noqa: N803
+    def send(self, *, userId: str, body: dict[str, str], media_body: Any) -> _Exec:  # noqa: N803
         self._rec["userId"] = userId
-        self._rec["raw"] = body["raw"]
+        self._rec["mimetype"] = media_body.mimetype()
+        self._rec["raw"] = media_body.getbytes(0, media_body.size())
         return _Exec(self._raises)
 
 
@@ -66,8 +66,8 @@ def test_send_encodes_mime_and_calls_users_messages_send() -> None:
     notifier.send(Email("Nuit calme, pas d'édition", "hello\nworld"), to="reader@example.com")
 
     assert rec["userId"] == "me"
-    decoded = base64.urlsafe_b64decode(rec["raw"])
-    parsed = message_from_bytes(decoded)
+    assert rec["mimetype"] == "message/rfc822"
+    parsed = message_from_bytes(rec["raw"])
     subject = str(make_header(decode_header(parsed["subject"])))
     assert subject == "Nuit calme, pas d'édition"
     assert parsed["to"] == "reader@example.com"
@@ -95,7 +95,7 @@ def test_pictures_travel_with_the_mail_and_match_the_body() -> None:
 
     notifier.send(Email("s", '<img src="cid:hibou">', (image,)), to="reader@example.com")
 
-    parsed = message_from_bytes(base64.urlsafe_b64decode(rec["raw"]))
+    parsed = message_from_bytes(rec["raw"])
     assert parsed.get_content_type() == "multipart/related"
     body, picture = parsed.get_payload()  # type: ignore[misc]
     assert "cid:hibou" in body.get_payload(decode=True).decode()  # type: ignore[union-attr]
