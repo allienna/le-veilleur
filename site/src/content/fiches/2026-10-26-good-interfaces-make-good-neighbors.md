@@ -1,7 +1,7 @@
 ---
 title: "Good Interfaces Make Good Neighbors"
 date: 2026-10-26
-url: "https://programmingdigest.net/links/23533/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23533/email"
 keywords: ["interfaces organisationnelles", "priorisation", "ownership", "collaboration inter-équipes", "escalade", "gouvernance"]
 theme: "Leadership"
 tone: "opinion"

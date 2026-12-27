@@ -1,7 +1,7 @@
 ---
 title: "Nobody Gets Promoted for Simplicity"
 date: 2026-03-12
-url: "https://leadershipintech.com/links/21716/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/21716/email"
 authors: ["Leadership in Tech"]
 keywords: ["simplicité", "promotion", "over-engineering", "culture engineering", "incentives"]
 theme: "Leadership"

@@ -1,7 +1,7 @@
 ---
 title: "Repeat Until It Hurts"
 date: 2026-05-17
-url: https://leadershipintech.com/links/22315/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22315/email
 authors: [Roman Pichler, High-Impact Engineering]
 keywords: [communication, leadership, repetition, mental model, buy-in]
 theme: Leadership

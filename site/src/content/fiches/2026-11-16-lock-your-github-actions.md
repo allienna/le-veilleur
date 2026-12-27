@@ -1,7 +1,7 @@
 ---
 title: "Lock your GitHub Actions"
 date: 2026-11-16
-url: "https://leadershipintech.com/links/23742/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23742/email"
 keywords: ["GitHub Actions", "lockfile", "supply chain", "CI/CD", "zizmor"]
 theme: "Sécurité"
 tone: "tutorial"

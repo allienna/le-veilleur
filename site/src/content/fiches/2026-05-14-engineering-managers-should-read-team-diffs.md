@@ -1,7 +1,7 @@
 ---
 title: "Engineering managers should read team diffs, not just dashboards"
 date: 2026-05-14
-url: https://leadershipintech.com/links/22286/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22286/email
 authors: [leadershipintech.com]
 keywords: [engineering management, team diff, signals, dashboards, leadership]
 theme: Leadership

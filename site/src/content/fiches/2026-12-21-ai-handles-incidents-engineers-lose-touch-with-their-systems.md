@@ -1,7 +1,7 @@
 ---
 title: "AI handles incidents, engineers lose touch with their systems"
 date: 2026-12-21
-url: "https://programmingdigest.net/links/23963/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23963/email"
 keywords: ["SRE", "réponse aux incidents", "automatisation", "comprehension debt", "simulation", "MTTR"]
 theme: "IA"
 tone: "opinion"

@@ -1,7 +1,7 @@
 ---
 title: "Slack’s Migration to a Cellular Architecture"
 date: 2026-11-23
-url: "https://programmingdigest.net/links/23762/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23762/email"
 keywords: ["architecture cellulaire", "zones de disponibilité", "résilience", "Envoy", "Slack", "infrastructure cloud"]
 theme: "Software"
 tone: "research"

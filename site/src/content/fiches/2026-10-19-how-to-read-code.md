@@ -1,7 +1,7 @@
 ---
 title: "How to read code"
 date: 2026-10-19
-url: "https://programmingdigest.net/links/23483/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23483/email"
 keywords: ["lecture de code", "revue de code", "IA générative", "ingénierie logicielle", "diff", "LLM"]
 theme: "Tech"
 tone: "opinion"

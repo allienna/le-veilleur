@@ -1,7 +1,7 @@
 ---
 title: "AI Chip Component Costs: Memory at 63% | Epoch AI"
 date: 2026-06-01
-url: https://leadershipintech.com/links/22433/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22433/email
 authors: [Venkat Somala, Epoch AI]
 keywords: [HBM, mémoire, coût composants, puces IA, infrastructure]
 theme: Data

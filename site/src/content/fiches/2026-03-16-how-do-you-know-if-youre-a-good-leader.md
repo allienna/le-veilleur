@@ -1,7 +1,7 @@
 ---
 title: "How Do You Know If You're a Good Leader?"
 date: 2026-03-16
-url: https://leadershipintech.com/links/21750/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/21750/email
 authors: [Mike Fisher]
 keywords: [leadership, self-doubt, imposter syndrome, Lincoln, introspection]
 theme: Leadership

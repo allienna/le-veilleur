@@ -1,7 +1,7 @@
 ---
 title: "Bad ideas that aren't bad anymore"
 date: 2026-11-27
-url: "https://leadershipintech.com/links/23815/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23815/email"
 keywords: ["IA générative", "revue de code", "leadership technique", "expertise", "confiance", "adaptation"]
 theme: "Leadership"
 tone: "opinion"

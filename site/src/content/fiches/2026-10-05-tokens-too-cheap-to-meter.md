@@ -1,7 +1,7 @@
 ---
 title: "tokens too cheap to meter"
 date: 2026-10-05
-url: "https://leadershipintech.com/links/23421/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23421/email"
 keywords: ["coût des tokens", "LLM", "inférence", "Mixture-of-Experts", "modèles open weight", "paradoxe de Jevons"]
 theme: "IA"
 tone: "opinion"

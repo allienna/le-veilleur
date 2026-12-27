@@ -1,7 +1,7 @@
 ---
 title: "When everyone has AI and the company still learns nothing"
 date: 2026-05-14
-url: https://leadershipintech.com/links/22287/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22287/email
 authors: [Robert Glaser, robert-glaser.de]
 keywords: [AI adoption, organizational learning, Copilot, ROI, messy middle]
 theme: IA

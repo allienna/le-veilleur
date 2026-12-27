@@ -1,7 +1,7 @@
 ---
 title: "TBM 417: Before You Fire All Your Glue People Because of AI"
 date: 2026-05-14
-url: https://leadershipintech.com/links/22281/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22281/email
 authors: [John Cutler, cutlefish.substack.com]
 keywords: [glue people, AI adoption, organizational design, layoffs, heuristics]
 theme: Leadership

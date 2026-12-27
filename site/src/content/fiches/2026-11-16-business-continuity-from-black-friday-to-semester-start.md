@@ -1,7 +1,7 @@
 ---
 title: "Business Continuity: From Black Friday to Semester Start"
 date: 2026-11-16
-url: "https://leadershipintech.com/links/23733/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23733/email"
 keywords: ["continuité d'activité", "GitOps", "RGPD", "sauvegardes", "infrastructure as code", "transmission"]
 theme: "Data"
 tone: "opinion"

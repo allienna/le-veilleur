@@ -1,7 +1,7 @@
 ---
 title: "Jammed Typewriters"
 date: 2026-12-14
-url: "https://leadershipintech.com/links/23934/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23934/email"
 keywords: ["adoption de l'IA", "path dependence", "processus produit", "QWERTY", "théorie des contraintes", "livraison logicielle"]
 theme: "Leadership"
 tone: "opinion"

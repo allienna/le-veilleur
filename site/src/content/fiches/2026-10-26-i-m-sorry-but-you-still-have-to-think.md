@@ -1,7 +1,7 @@
 ---
 title: "I'm sorry, but you still have to think"
 date: 2026-10-26
-url: "https://programmingdigest.net/links/23530/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23530/email"
 keywords: ["intelligence artificielle", "Rust", "Elixir", "benchmarks", "concurrence asynchrone", "trade-offs"]
 theme: "Software"
 tone: "opinion"

@@ -1,7 +1,7 @@
 ---
 title: "GitHub Copilot is moving to usage-based billing"
 date: 2026-05-03
-url: https://leadershipintech.com/links/22206/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22206/email
 authors: [GitHub Blog]
 keywords: [GitHub Copilot, billing, tokens, AI cost, FinOps]
 theme: IA

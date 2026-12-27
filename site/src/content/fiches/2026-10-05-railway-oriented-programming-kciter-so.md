@@ -1,7 +1,7 @@
 ---
 title: "Railway-Oriented Programming | kciter.so"
 date: 2026-10-05
-url: "https://programmingdigest.net/links/23397/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23397/email"
 authors: ["kciter"]
 keywords: ["programmation fonctionnelle", "gestion des erreurs", "monades", "Railway-Oriented Programming", "Kotlin", "Rust"]
 theme: "Tech"

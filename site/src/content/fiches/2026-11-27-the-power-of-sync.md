@@ -1,7 +1,7 @@
 ---
 title: "The power of sync"
 date: 2026-11-27
-url: "https://leadershipintech.com/links/23817/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23817/email"
 keywords: ["synchrone", "asynchrone", "travail à distance", "management", "confiance", "IA"]
 theme: "Leadership"
 tone: "opinion"

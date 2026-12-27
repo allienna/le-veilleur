@@ -1,7 +1,7 @@
 ---
 title: "I Asked 100 Agents to Hack Me"
 date: 2026-09-14
-url: "https://leadershipintech.com/links/23266/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23266/email"
 authors: ["Shrivu Shankar"]
 keywords: ["agents IA", "cybersécurité offensive", "modèles abliterated", "OSINT", "ingénierie sociale", "régulation de l'IA"]
 theme: "Sécurité"

@@ -1,7 +1,7 @@
 ---
 title: "How AI has changed my engineering leadership role"
 date: 2026-10-19
-url: "https://leadershipintech.com/links/23515/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23515/email"
 keywords: ["leadership technique", "IA générative", "productivité ingénieurs", "onboarding", "feature flags", "bus factor"]
 theme: "Leadership"
 tone: "opinion"

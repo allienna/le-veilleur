@@ -1,7 +1,7 @@
 ---
 title: "2026 Staff Engineers Need to Get Hands-On Again"
 date: 2026-03-26
-url: https://leadershipintech.com/links/21855/d3bca0fe-66a2-49d4-be12-0a0dfbcfd10b/email
+url: https://leadershipintech.com/links/21855/email
 authors: ["Paula Muldoon"]
 keywords: [staff engineer, leadership technique, hands-on, IA et management, carrière IC]
 theme: Leadership

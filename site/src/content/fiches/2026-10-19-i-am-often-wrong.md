@@ -1,7 +1,7 @@
 ---
 title: "I am often wrong"
 date: 2026-10-19
-url: "https://leadershipintech.com/links/23504/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23504/email"
 keywords: ["leadership", "prise de décision", "itération", "feedback", "résolution de problèmes"]
 theme: "Leadership"
 tone: "opinion"

@@ -1,7 +1,7 @@
 ---
 title: "When an Engineering Team’s Execution Becomes Unhealthy"
 date: 2026-10-19
-url: "https://leadershipintech.com/links/23499/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23499/email"
 keywords: ["gestion d'équipe", "exécution", "priorisation", "charge de travail", "estimations", "leadership technique"]
 theme: "Leadership"
 tone: "opinion"

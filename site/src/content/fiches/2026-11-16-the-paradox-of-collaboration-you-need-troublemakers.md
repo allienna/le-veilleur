@@ -1,7 +1,7 @@
 ---
 title: "The Paradox of Collaboration: You Need Troublemakers"
 date: 2026-11-16
-url: "https://leadershipintech.com/links/23744/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23744/email"
 keywords: ["collaboration", "leadership", "silos organisationnels", "friction productive", "prise de décision", "fauteurs de troubles"]
 theme: "Leadership"
 tone: "opinion"

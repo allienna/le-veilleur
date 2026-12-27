@@ -1,7 +1,7 @@
 ---
 title: "How well do agents use test/verification techniques?"
 date: 2026-09-14
-url: "https://programmingdigest.net/links/23276/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23276/email"
 authors: ["Dan Luu"]
 keywords: ["agents de codage", "tests logiciels", "méthodes formelles", "property-based testing", "TDD", "skills"]
 theme: "IA"

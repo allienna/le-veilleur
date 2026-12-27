@@ -1,7 +1,7 @@
 ---
 title: "Copilot Fusion: #1 among coding agents, at one-third the cost"
 date: 2026-12-14
-url: "https://leadershipintech.com/links/23939/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23939/email"
 authors: ["Aashna Garg", "Shengyu Fu", "Carlos Castro", "Siddharth Singha Roy", "Andy Salerno"]
 keywords: ["Copilot Fusion", "agents de code", "routage de modèles", "coût par tâche", "prompt cache", "benchmarks"]
 theme: "IA"

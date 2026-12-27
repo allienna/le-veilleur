@@ -1,7 +1,7 @@
 ---
 title: "The Anatomy of an AI-Native Org"
 date: 2026-06-22
-url: https://leadershipintech.com/links/22586/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22586/email
 authors: [Ajey Gore]
 keywords: [AI-native, organisation, traduction, jugement, organigramme]
 theme: IA

@@ -1,7 +1,7 @@
 ---
 title: "What Is a Manager For?"
 date: 2026-12-21
-url: "https://leadershipintech.com/links/23974/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23974/email"
 keywords: ["management", "rôle du manager", "coaching", "cadrage stratégique", "leadership de service", "gestion d'équipe"]
 theme: "Leadership"
 tone: "opinion"

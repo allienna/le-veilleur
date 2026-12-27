@@ -1,7 +1,7 @@
 ---
 title: "The Alignment Tax: What a Real CTO Relationship Looks Like vs. a Fake One"
 date: 2026-04-02
-url: "https://leadershipintech.com/links/21933/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/21933/email"
 authors: ["Stephanie Leue"]
 keywords: ["alignement", "CPO-CTO", "confiance", "leadership", "relation exécutive"]
 theme: "Leadership"

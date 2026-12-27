@@ -1,7 +1,7 @@
 ---
 title: "What to say when a team member isn’t ready for promotion"
 date: 2026-12-11
-url: "https://leadershipintech.com/links/23907/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23907/email"
 keywords: ["promotion", "management", "feedback", "écoute active", "développement des talents"]
 theme: "Leadership"
 tone: "tutorial"

@@ -1,7 +1,7 @@
 ---
 title: "How to name things"
 date: 2026-09-14
-url: "https://programmingdigest.net/links/23270/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23270/email"
 keywords: ["nommage", "clarté du code", "programmation", "LLM", "conventions", "sémantique"]
 theme: "Tech"
 tone: "opinion"

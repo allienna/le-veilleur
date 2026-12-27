@@ -1,7 +1,7 @@
 ---
 title: "AI is killing the cheap smartphone"
 date: 2026-06-01
-url: https://leadershipintech.com/links/22431/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22431/email
 authors: [leadershipintech.com]
 keywords: [smartphone, mémoire, DRAM, memory wall, fracture numérique]
 theme: IA

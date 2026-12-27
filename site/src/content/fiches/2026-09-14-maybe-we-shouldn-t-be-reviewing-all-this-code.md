@@ -1,7 +1,7 @@
 ---
 title: "Maybe We Shouldn't Be Reviewing All This Code"
 date: 2026-09-14
-url: "https://leadershipintech.com/links/23269/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23269/email"
 keywords: ["revue de code", "IA générative", "ingénierie logicielle", "pair programming", "dette cognitive", "architecture logicielle"]
 theme: "Leadership"
 tone: "opinion"

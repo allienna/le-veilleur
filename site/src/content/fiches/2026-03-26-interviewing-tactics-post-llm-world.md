@@ -1,7 +1,7 @@
 ---
 title: "Interviewing tactics for a post-LLM world"
 date: 2026-03-26
-url: https://leadershipintech.com/links/21858/d3bca0fe-66a2-49d4-be12-0a0dfbcfd10b/email
+url: https://leadershipintech.com/links/21858/email
 authors: ["Leadership in Tech"]
 keywords: [recrutement, entretien technique, LLM, évaluation candidats, pensée critique]
 theme: Leadership

@@ -1,7 +1,7 @@
 ---
 title: "Reorganized"
 date: 2026-11-27
-url: "https://leadershipintech.com/links/23811/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23811/email"
 keywords: ["réorganisation", "gestion du changement", "cohésion d'équipe", "leadership", "communication interne", "turnover"]
 theme: "Leadership"
 tone: "opinion"

@@ -1,7 +1,7 @@
 ---
 title: "How to be more ambitious: A tutorial for humans with models"
 date: 2026-10-26
-url: "https://leadershipintech.com/links/23575/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23575/email"
 keywords: ["intelligence artificielle", "ambition", "Claude", "auto-efficacité", "prompting", "productivité"]
 theme: "IA"
 tone: "opinion"

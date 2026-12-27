@@ -1,7 +1,7 @@
 ---
 title: "Containers Are Not Automatically Secure"
 date: 2026-03-16
-url: https://programmingdigest.net/links/21728/8e384055-4ef6-4411-8656-1644e3ae163f/email
+url: https://programmingdigest.net/links/21728/email
 authors: [Luca Cavallin]
 keywords: [containers, Docker, security, Linux kernel, least privilege]
 theme: Tech

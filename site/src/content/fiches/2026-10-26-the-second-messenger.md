@@ -1,7 +1,7 @@
 ---
 title: "The Second Messenger"
 date: 2026-10-26
-url: "https://leadershipintech.com/links/23562/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23562/email"
 keywords: ["persuasion", "preuve", "diffusion des idées", "Lister", "Semmelweis", "mécanisme"]
 theme: "Leadership"
 tone: "opinion"

@@ -1,7 +1,7 @@
 ---
 title: "Tests as data"
 date: 2026-12-21
-url: "https://programmingdigest.net/links/23964/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23964/email"
 keywords: ["tests automatisés", "agents de codage IA", "customer tests", "tests comme données", "DSL de test", "approval testing"]
 theme: "Software"
 tone: "opinion"

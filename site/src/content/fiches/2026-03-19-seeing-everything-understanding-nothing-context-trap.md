@@ -1,7 +1,7 @@
 ---
 title: "TBM 406: Seeing Everything, Understanding Nothing (The Context Trap)"
 date: 2026-03-19
-url: https://leadershipintech.com/links/21769/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/21769/email
 authors: [John Cutler]
 keywords: [contexte, leadership, cognition, IA, management, interaction]
 theme: Leadership

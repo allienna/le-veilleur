@@ -1,7 +1,7 @@
 ---
 title: "TBM 422: Exception, Presence, Delegation"
 date: 2026-05-21
-url: https://leadershipintech.com/links/22340/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22340/email
 authors: [John Cutler, leadershipintech.com]
 keywords: [leadership, management, delegation, presence, Mintzberg]
 theme: Leadership

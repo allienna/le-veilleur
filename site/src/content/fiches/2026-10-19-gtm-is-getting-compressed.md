@@ -1,7 +1,7 @@
 ---
 title: "GTM is getting compressed"
 date: 2026-10-19
-url: "https://leadershipintech.com/links/23508/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23508/email"
 authors: ["Patrick (Clarify)"]
 keywords: ["GTM", "product-led growth", "distribution", "vente", "IA", "startup"]
 theme: "Leadership"
