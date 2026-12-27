@@ -15,9 +15,11 @@ from minion.digest.week import Week
 from minion.generate.assemble import ai_cap
 from minion.ingest.dedupe import title_key
 from minion.ingest.models import ScrapedSource, SourceOutcome, SourceSet
+from minion.ingest.urls import clean_url
 from minion.intake.models import IntakeRecord, IntakeSource
 from minion.knowledge.coverage import find_covered, url_key
 from minion.knowledge.models import KnowledgeIndex
+from minion.voice import load_positions, offer_positions
 
 
 def _covered_urls(sources: list[IntakeSource], index: KnowledgeIndex, week: Week) -> set[str]:
@@ -70,7 +72,8 @@ def select_uncovered(
             ai_allowed -= 1
         selected.append(
             UncoveredSource(
-                url=source.url,
+                # The page itself: a newsletter's redirect carries the subscriber's id.
+                url=clean_url(source.final_url or source.url),
                 title=source.title,
                 theme_hint=source.theme_hint,
                 days=len(days),
@@ -100,10 +103,18 @@ def build_context(week: Week, index: KnowledgeIndex, records: list[IntakeRecord]
         ],
         published_sources=[
             PublishedSource(
-                url=f.url, title=f.title, theme=f.theme, digest=f.digest, used_in=f.used_in
+                url=f.canonical_url or f.url,
+                title=f.title,
+                theme=f.theme,
+                digest=f.digest,
+                used_in=f.used_in,
             )
             for f in sorted(index.fiches, key=lambda f: f.date)
             if f.date in days
         ],
         uncovered_sources=select_uncovered(records, index, week),
+        # No lived scene: the index does not read digests, so nothing would let it rest afterwards.
+        positions=offer_positions(
+            [p for p in load_positions() if p.type != "vécu"], index, before=week.end
+        ),
     )

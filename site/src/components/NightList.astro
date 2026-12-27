@@ -1,0 +1,83 @@
+---
+import Moon from './Moon.astro';
+import { typeset } from '../lib/article';
+import { dayMonth, isoDate, longDate, weekday } from '../lib/night';
+
+interface Props {
+  nights: { slug: string; data: { title: string; date: Date; themes: string[] } }[];
+  /** Over a long period, the year says more than the day of the week. */
+  years?: boolean;
+}
+
+const { nights, years = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<ol>
+  {nights.map(({ slug, data }) => (
+    <li>
+      <a href={`${base}/articles/${slug}`}>
+        <Moon date={data.date} size={36} />
+        <time datetime={isoDate(data.date)}>
+          {years ? longDate(data.date) : `${weekday(data.date)} ${dayMonth(data.date)}`}
+        </time>
+        <span class="title">{typeset(data.title)}</span>
+        <span class="themes">{data.themes.join(', ')}</span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    margin-top: 1rem;
+  }
+
+  li {
+    border-bottom: 1px solid var(--rule-night);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.125rem 1.25rem;
+    align-items: center;
+    padding-block: 1.125rem;
+  }
+
+  a :global(.moon) {
+    grid-row: span 3;
+  }
+
+  time,
+  .themes {
+    color: var(--on-night-soft);
+  }
+
+  .title {
+    font-family: 'Young Serif', serif;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  a:hover .title {
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 860px) {
+    a {
+      grid-template-columns: 36px 11rem minmax(0, 1fr) 13rem;
+    }
+
+    a :global(.moon) {
+      grid-row: auto;
+    }
+
+    .themes {
+      text-align: right;
+    }
+  }
+</style>

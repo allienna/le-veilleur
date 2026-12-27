@@ -8,6 +8,11 @@ on:
     paths:
       - "site/**"
       - ".github/workflows/deploy.yml"
+  # A blog post waits for its date (site/src/lib/blog.ts). The Minion's commit normally rebuilds the
+  # site that morning; this run does it on the days it does not. UTC: 07:17 in Paris in winter,
+  # 08:17 in summer.
+  schedule:
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:

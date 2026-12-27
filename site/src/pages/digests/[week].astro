@@ -13,13 +13,6 @@ export async function getStaticPaths() {
 
 const { digest } = Astro.props;
 const { Content, remarkPluginFrontmatter } = await digest.render();
-
-const { start, end } = digest.data;
-const day = (date: Date, month: boolean) =>
-  date.toLocaleDateString('fr-FR', { day: 'numeric', ...(month ? { month: 'long' } : {}), timeZone: 'UTC' });
-const sameMonth = start.getUTCMonth() === end.getUTCMonth();
-const period = `Semaine du ${day(start, !sameMonth)} au ${day(end, true)}`;
-
 const audioUrl = await episodeAudioUrl(digest.slug);
 ---
 
@@ -30,8 +23,9 @@ const audioUrl = await episodeAudioUrl(digest.slug);
   minutesRead={remarkPluginFrontmatter.minutesRead}
   image={digest.data.image}
   body={digest.body}
-  period={period}
   audioUrl={audioUrl}
+  positions={digest.data.positions}
+  week={{ start: digest.data.start, end: digest.data.end }}
 >
   <Content />
 </ArticleLayout>

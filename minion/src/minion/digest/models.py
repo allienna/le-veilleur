@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
+from minion.voice import OfferedPosition
+
 __all__ = ["DigestContext", "PublishedArticle", "PublishedSource", "UncoveredSource"]
 
 
@@ -54,3 +56,4 @@ class DigestContext(BaseModel):
     articles: list[PublishedArticle]
     published_sources: list[PublishedSource]
     uncovered_sources: list[UncoveredSource]
+    positions: list[OfferedPosition] = []

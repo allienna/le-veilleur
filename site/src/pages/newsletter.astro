@@ -7,8 +7,5 @@ import PageLayout from '../layouts/PageLayout.astro';
 
   <p>Une newsletter par email est en préparation. Revenez bientôt pour vous inscrire.</p>
 
-  <div class="not-prose mt-10 p-6 bg-primary/5 border border-primary/20 rounded-xl">
-    <p class="font-bold text-slate-900 mb-2">En attendant</p>
-    <p class="text-slate-600">Suivez <a href="https://www.linkedin.com/in/aurelien-allienne/" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline">Aurélien sur LinkedIn</a> pour ne rien manquer de la veille quotidienne.</p>
-  </div>
+  <p>En attendant, le <a href={`${import.meta.env.BASE_URL}/rss.xml`}>flux RSS</a> annonce chaque nouvelle ronde.</p>
 </PageLayout>

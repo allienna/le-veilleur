@@ -1,40 +1,40 @@
 ---
 import { getCollection } from 'astro:content';
+import WeekList from '../../components/WeekList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
-
-const base = import.meta.env.BASE_URL;
 
 const digests = (await getCollection('digests')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 ---
 
-<BaseLayout title="Hebdo">
-  <div class="w-full max-w-6xl px-6 py-12 mx-auto">
-    <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-4">Hebdo</h1>
-    <p class="text-lg text-slate-500 mb-12">
-      La semaine vue de plus haut : les fils qui relient les articles, et ce que je n'avais pas
-      couvert. Chaque dimanche.
+<BaseLayout title="Les semaines" ground="night">
+  <div class="wrap page">
+    <h1>La semaine, vue de haut</h1>
+    <p class="lead">
+      Chaque dimanche, ce qui relie les rondes de la semaine, et ce qui était passé entre les mailles.
     </p>
-
-    {digests.length === 0 ? (
-      <p class="text-slate-500">Le premier condensé arrive bientôt.</p>
+    {digests.length > 0 ? (
+      <WeekList digests={digests} />
     ) : (
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {digests.map((digest) => (
-          <ArticleCard
-            slug={digest.slug}
-            title={digest.data.title}
-            date={digest.data.date}
-            themes={digest.data.themes}
-            sources={digest.data.sources}
-            image={digest.data.image}
-            href={`${base}/digests/${digest.slug}`}
-            kind="hebdo"
-          />
-        ))}
-      </div>
+      <p class="lead">Le premier condensé arrive bientôt.</p>
     )}
   </div>
 </BaseLayout>
+
+<style>
+  .page {
+    padding-block: 2.5rem 5rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+  }
+
+  .lead {
+    max-width: 42rem;
+    margin-top: 1rem;
+    color: var(--on-night-soft);
+    font-size: 1.125rem;
+  }
+</style>

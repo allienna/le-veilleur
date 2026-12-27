@@ -54,10 +54,36 @@ Cloud Run Job, Sunday 08:00 Paris. It reuses the steps' adapters but is not in `
 shapes — if the two drift, `astro build` fails, which is the gate. Fiche frontmatter keys are
 **English** (`url`, `authors`, `keywords`, `theme`, `tone`, `used_in`); French keys break the schema.
 
+**The page lays out an article's last sections itself.** `## Aussi dans la veille`, `## Sources` and
+`## Pour aller plus loin` are taken out of the rendered body by `site/remark-article-parts.mjs` and
+read back by `site/src/lib/article.ts`. Those names and their line formats are a contract with the
+`/generate` spec: change the three together. A blog post's `## Sources` is laid out by the page too
+(`blogSources`), one `- Author, [Title](URL), date` per line; a line without a link fails
+the build. A link in the text to one of those URLs gets its numbered note by itself (`withLinkNotes`).
+
+**A blog post waits for its date.** `site/src/lib/blog.ts` leaves posts dated ahead out of the build; the
+pipeline's morning commit rebuilds the site and puts them online, and `deploy.yml` also runs daily in
+case there is none. Read posts through `publishedPosts`,
+never `getCollection('blog')`.
+
+**The site's idea is a night round.** Night ground to search, day ground to read; each edition carries
+the real moon of its night (`site/src/lib/moon.ts`); amber is for what is lit, never for text on a
+light ground. What the author writes himself (`blog`) gets no moon. Pages use the light WebP versions
+of `public/images` built by `site/src/pages/img/`; the committed PNGs stay as the pipeline made them.
+
+**The owl is the same one every day because its picture is sent.** `publish/owl.png` goes with every
+image request, next to `config.IMAGEN_BRAND_TEMPLATE` (the style). `/generate` writes the scene only:
+one idea, one gesture, at night. Changing the style means changing those three together.
+
 **The site serves the pipeline's memory.** `site/src/pages/knowledge.json.ts` derives one JSON index
 from the articles and fiches at each build; `minion/src/minion/knowledge/` reads it back. Git stays
 the source of truth. The two files are a contract: change them together. A run that cannot load the
 index carries on without memory.
+
+**A fiche analyses its source, it does not translate it.** The prompt is in `fiches/runner.py`. It
+searches the past fiches and links to one (`config.FICHE_URL_TEMPLATE`) only when it changes what the
+reader concludes, three at most, often none; `steps/fiches.py` unlinks any other. `MAX_FICHE_WORDS` is what catches a
+translation, sent back once. Fiches dated up to 2026-12-25 are often translations: they stay as they are.
 
 **Themes are a closed French vocabulary**, defined once in `config.THEME_PRIORITY`:
 `Data`, `Software`, `Leadership`, `Tech`, `Sécurité`, `Géopolitique`, `IA` (editorial priority
@@ -73,7 +99,15 @@ from what the article actually cites — which means the Sources list format
 **The `/generate` spec is production code.** `minion/.claude/commands/generate.md` is what the
 runtime executes and what ships in the image. `tests/test_generate_contract.py` asserts it agrees
 with the Pydantic models, the caps and the theme allowlist — keep them in step. `digest.md` is the
-same for the weekly digest, checked by `tests/test_digest.py`.
+same for the weekly digest, checked by `tests/test_digest.py`. The digest gets no `vécu`: nothing records
+that it told one.
+
+**An article's « je » comes from the notebook, never from the model.**
+`minion/src/minion/voice/positions.md` holds the author's positions, each validated by the author; the
+article declares the ones it used (`positions` in its frontmatter), and a `vécu` rests for 60 days.
+The repo is public: only what could be published goes there, with no recognisable client. The AI
+mention lives only in `site/src/layouts/ArticleLayout.astro`. Style is measured in the `article
+style` log line (`generate/style.py`), never enforced; `unbackedFirstPerson` should stay at 0.
 
 **`ANTHROPIC_API_KEY` must stay absent.** `secrets.py` raises at import if it is set, and every
 `claude` subprocess strips it and injects `CLAUDE_CODE_OAUTH_TOKEN` instead. The API-key path is a

@@ -61,5 +61,6 @@ Pages URLs still resolve, so links already shared on LinkedIn keep working.
 
 ---
 
-*The articles are written with AI assistance. The source selection, the editorial line and the
-review are mine.*
+*The daily articles are written by an AI and go live without my review. What is mine comes before:
+the newsletters it reads, the editorial line it follows and the opinions it may quote. The blog posts
+are my own.*

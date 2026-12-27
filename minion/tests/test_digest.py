@@ -231,6 +231,19 @@ def test_validation_errors_are_fed_back(clock: FrozenClock) -> None:
     assert pipeline.runner.calls[1][1] != []
 
 
+def test_the_first_person_comes_from_the_notebook_without_its_lived_scenes(
+    clock: FrozenClock,
+) -> None:
+    offered = build_context(W51, INDEX, []).positions
+    assert offered and all(p.type != "vécu" for p in offered)
+    data = json.loads(_output())
+    data["frontmatter"]["positions"] = [offered[0].id, "inventée"]
+    repo = FakeContentRepository()
+    _pipeline(clock, repo, json.dumps(data)).run(W51, "r", LOG)
+    markdown = _committed(repo)["site/src/content/digests/2026-w51.md"].decode()
+    assert f'positions: ["{offered[0].id}"]' in markdown
+
+
 def test_an_unusable_digest_publishes_nothing(clock: FrozenClock) -> None:
     repo = FakeContentRepository()
     with pytest.raises(DigestError):

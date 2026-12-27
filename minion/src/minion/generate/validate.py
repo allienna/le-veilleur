@@ -20,7 +20,6 @@ from minion.generate.models import (
     ValidationError,
     ValidationReport,
 )
-from minion.knowledge.models import MemoryEntry
 
 # Direct-quote spans: French guillemets, straight quotes, and curly quotes.
 _QUOTE_RE = re.compile(r"«\s*(.+?)\s*»|\"(.+?)\"|“(.+?)”", re.DOTALL)
@@ -274,7 +273,7 @@ def _invalid_backlinks(body: str, known: set[str], limit: int) -> list[tuple[re.
     for match in _SITE_LINK_RE.finditer(body):
         url = match.group(2)
         if url not in known:
-            invalid.append((match, f"{url} is not the `url` of any past article given"))
+            invalid.append((match, f"{url} is not the `url` of a past article you were given"))
         elif sources_at != -1 and match.start() > sources_at:
             invalid.append((match, f"{url} is listed after the body, but is not a source"))
         elif kept >= limit:
@@ -301,16 +300,33 @@ def strip_invalid_backlinks(body: str, known: set[str], limit: int = config.MAX_
     return body
 
 
+def validate_positions(article: GeneratedArticle, known: set[str]) -> list[ValidationError]:
+    """A declared position must be one of those offered."""
+    return [
+        ValidationError(
+            code="unknown_position",
+            message=(
+                f"position {name!r} is not in `positions`: remove it, and any first person "
+                "it was meant to back"
+            ),
+        )
+        for name in article.frontmatter.positions
+        if name not in known
+    ]
+
+
 def validate_article(
     article: GeneratedArticle,
     sources: list[ContextSource],
-    memory: list[MemoryEntry] | None = None,
+    past_urls: set[str] | None = None,
+    position_ids: set[str] | None = None,
 ) -> ValidationReport:
     """Combine every validation of the daily article into one report (the gate of record)."""
     return ValidationReport(
         errors=[
             *validate_structure(article),
             *validate_copyright(article, sources),
-            *validate_backlinks(article.body, {entry.url for entry in memory or []}),
+            *validate_backlinks(article.body, past_urls or set()),
+            *validate_positions(article, position_ids or set()),
         ]
     )

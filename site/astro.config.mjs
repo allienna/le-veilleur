@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import tailwind from '@astrojs/tailwind';
+import { remarkArticleParts } from './remark-article-parts.mjs';
 import { remarkReadingTime } from './remark-reading-time.mjs';
 
 export default defineConfig({
@@ -9,6 +10,6 @@ export default defineConfig({
   integrations: [mdx(), tailwind()],
   output: 'static',
   markdown: {
-    remarkPlugins: [remarkReadingTime],
+    remarkPlugins: [remarkReadingTime, remarkArticleParts],
   },
 });

@@ -205,9 +205,10 @@ NON_DOMINANT_THEME: str = "IA"
 
 # Validation codes that trigger the retry loop but are tolerated on the last attempt: an
 # editorial preference is not worth losing the day's article over.
-# `invalid_backlink` is tolerated differently: the offending links are removed first.
+# `invalid_backlink` and `unknown_position` are tolerated differently: the offending links and
+# declarations are removed first.
 SOFT_VALIDATION_CODES: frozenset[str] = frozenset(
-    {"ai_dominant_theme", "weekly_framing", "invalid_backlink"}
+    {"ai_dominant_theme", "weekly_framing", "invalid_backlink", "unknown_position"}
 )
 
 # Le Veilleur is a daily, but many of its sources are weekly digests ("this week in…") and the
@@ -427,11 +428,25 @@ IMAGE_MODEL: str = "gemini-2.5-flash-image"
 IMAGEN_ASPECT_RATIO: str = "16:9"  # every hero image is 16:9
 # One agentic prompt-rewrite retry on a moderation rejection before giving up on the image.
 IMAGEN_RETRIES: int = 1
-# The Le Veilleur brand template appended to the article's image_prompt. Keeps the mascot
-# on-brand and moderation-safe even if the model's own prompt drifts.
+# The style of every illustration, appended to the scene the article asks for. It goes with
+# `publish/owl.png`, the reference picture sent along so that the owl is the same one every day.
+# No moon: the page already shows the real one of that night.
+# The model copies whatever the reference picture holds: the owl must stay empty-handed there.
+# "Print", "paper" or "poster" would bring back a beige frame around the scene.
 IMAGEN_BRAND_TEMPLATE: str = (
-    "Featuring the mascot 'Le Veilleur' — a cartoon owl with navy plumage, large amber eyes, "
-    "friendly Pixar 3D style, soft studio lighting. 16:9 aspect ratio."
+    "Wide 16:9 flat vector-like illustration, full bleed: the night scene itself reaches all four "
+    "edges and corners. Large simple shapes with crisp edges and flat colours. Palette: midnight "
+    "navy #10183a covering at least half of the picture, dusk blue #2c3a78 for the forms, pale "
+    "cold moonlight #e9ecfa for the few highlights, warm amber #ffb224 only for what gives light. "
+    "It is always night: dark background from top to bottom, one warm light source. No beige, no "
+    "cream, no paper, no frame, no margin, no border, no vignette, no 3D render, no glossy "
+    "surfaces. The protagonist is the owl of the reference image, a night watchman: keep exactly "
+    "its design, its proportions, its round amber eyes, ear tufts and single tiny antenna, but "
+    "change its pose: its body and its wings do what the scene says. It has one small old brass "
+    "lantern, and holds nothing that the scene does not mention. The owl fills about a third of "
+    "the picture's height, and the scene fills the frame. "
+    "One clear action, few objects, readable at thumbnail size. No moon in the sky. "
+    "No text, no letters, no numbers, no logos."
 )
 
 # GitHub Contents API target — this very repo. The Minion runs in Cloud Run with no checkout,
@@ -471,11 +486,12 @@ FICHE_BACKOFF_BASE: timedelta = timedelta(seconds=2)
 # IO-bound `claude` subprocess calls, run concurrently so N cited sources don't cost N times the
 # per-call wall-clock time end to end.
 FICHE_MAX_CONCURRENCY: int = 3
-# Calibrated against the 411 fiches already on the site (median 744 words, p90 1413,
-# max 5198): `## Analyse approfondie` is an *integral* French translation of the source,
-# not a summary, so long sources legitimately run long. 1500 would have rejected 8% of
-# the existing corpus. This is a runaway-output guard, not an editorial limit.
-MAX_FICHE_WORDS: int = 6000
+# The analysis is asked for in 800-1200 words, 1500 at most, the whole fiche in about 300 more. The
+# cap leaves some room and still catches the translation of a long source, which is what fiches
+# were until 2026-12-25.
+MAX_FICHE_WORDS: int = 2200
+# Validation failures are fed back once: a rejected fiche is also lost to the memory.
+FICHE_VALIDATION_RETRIES: int = 1
 
 # --- Notify: post-run email ---------------------------------------------------------------
 # Not a pipeline step (STEP_ORDER halts on the first failure/terminal status, which is exactly
@@ -486,6 +502,8 @@ MAX_FICHE_WORDS: int = 6000
 # site/src/pages/articles/[date].astro (slug = the date-keyed filename).
 SITE_BASE_URL: str = "https://allienne.fr/le-veilleur"
 ARTICLE_URL_TEMPLATE: str = f"{SITE_BASE_URL}/articles/{{date}}/"
+# site/src/pages/fiches/[slug].astro; the slug starts with the date.
+FICHE_URL_TEMPLATE: str = f"{SITE_BASE_URL}/fiches/{{slug}}/"
 
 # Fixed, not a secret: this is a solo personal project, and the address isn't sensitive.
 NOTIFY_TO_ADDRESS: str = "aurelien.allienne@gmail.com"
@@ -505,10 +523,13 @@ KNOWLEDGE_INDEX_URL: str = f"{SITE_BASE_URL}/knowledge.json"
 KNOWLEDGE_TIMEOUT: timedelta = timedelta(seconds=30)
 # From this many words, an identical title is the same post even at a different final URL.
 COVERED_TITLE_MIN_WORDS: int = 4
-# The past articles /generate may point back to, and how many of them one article may link.
+# The past articles /generate may point back to, and how many links to this site one article or
+# fiche may carry.
 MEMORY_WINDOW: timedelta = timedelta(days=90)
 MEMORY_LEAD_CHARS: int = 400
-MAX_BACKLINKS: int = 2
+MAX_BACKLINKS: int = 3
+# How long a lived scene of the notebook (voice/positions.md) rests before it may be told again.
+ANECDOTE_REST: timedelta = timedelta(days=60)
 
 # --- Weekly digest ------------------------------------------------------------------------
 DIGEST_MD_PATH_TEMPLATE: str = "site/src/content/digests/{week}.md"
@@ -563,8 +584,7 @@ PODCAST_VOICE_B: str = "fr-FR-Chirp3-HD-Puck"  # male
 # is asked to aim for it, not held to it programmatically.
 PODCAST_TARGET_DURATION: timedelta = timedelta(minutes=20)
 # Average spoken-word rate used only to turn PODCAST_TARGET_DURATION into a word-count instruction
-# for the script prompt, and to estimate PodcastArtifact.duration_seconds from the actual script
-# afterwards (no audio-duration inspection library in the dependency set).
+# for the script prompt.
 PODCAST_WORDS_PER_MINUTE: int = 150
 
 PODCAST_SCRIPT_TIMEOUT: timedelta = timedelta(minutes=9)  # one `claude -p` call

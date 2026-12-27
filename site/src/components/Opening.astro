@@ -1,0 +1,83 @@
+---
+import Moon from './Moon.astro';
+import { typeset } from '../lib/article';
+
+// The top of every page meant to be read: a line of context, the title, then whatever the page adds.
+interface Props {
+  title: string;
+  /** Night the moon is drawn for; none, no moon. */
+  moon?: Date;
+  image?: string;
+  ground?: 'night' | 'day';
+}
+
+const { title, moon, image, ground = 'night' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const picture = image?.replace(/\.png$/, '');
+---
+
+<header class:list={['opening', ground, { pictured: picture }]}>
+  <div class="wrap">
+    <div class="words">
+      {Astro.slots.has('when') && (
+        <p class="when">
+          {moon && <Moon date={moon} size={44} />}
+          <span><slot name="when" /></span>
+        </p>
+      )}
+      <h1>{typeset(title)}</h1>
+      <slot />
+    </div>
+    {picture && (
+      <img
+        src={`${base}/img/${picture}-1280.webp`}
+        srcset={`${base}/img/${picture}-640.webp 640w, ${base}/img/${picture}-1280.webp 1280w`}
+        sizes="(min-width: 1000px) 36rem, 100vw"
+        alt=""
+        width="1280"
+        height="720"
+      />
+    )}
+  </div>
+</header>
+
+<style>
+  .wrap {
+    display: grid;
+    gap: 2rem 3.5rem;
+    align-items: center;
+    padding-block: 1.5rem 3rem;
+  }
+
+  .when {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-bottom: 1.25rem;
+    color: var(--soft);
+    font-size: 1.125rem;
+  }
+
+  h1 {
+    max-width: 48rem;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  @media (min-width: 1000px) {
+    .wrap {
+      padding-block: 2.5rem 4rem;
+    }
+
+    .pictured .wrap {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+  }
+</style>

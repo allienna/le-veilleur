@@ -66,6 +66,18 @@ def _build_env() -> dict[str, str]:
     return env
 
 
+def _write_background(context: AssembledContext) -> str | None:
+    """Write the past fiches one JSON object per line, so a grep returns whole fiches."""
+    if not context.background:
+        return None
+    with tempfile.NamedTemporaryFile(
+        "w", suffix=".jsonl", prefix="generate-bg-", delete=False, encoding="utf-8"
+    ) as handle:
+        for fiche in context.background:
+            handle.write(json.dumps(fiche.model_dump(), ensure_ascii=False) + "\n")
+        return handle.name
+
+
 def run_command(command: str, payload: dict[str, Any], timeout: timedelta) -> GenerateInvocation:
     """Run one vendored slash command (`/generate`, `/digest`) over `payload`.
 
@@ -114,10 +126,18 @@ class ClaudeGenerateRunner:
         feedback: list[str],
         recent_history: list[RecentArticle] | None = None,
     ) -> GenerateInvocation:
+        background_path = _write_background(context)
         payload = {
             "sources": [s.model_dump() for s in context.sources],
             "feedback": list(feedback),
             "recent_history": [a.model_dump() for a in recent_history or []],
             "memory": [m.model_dump() for m in context.memory],
+            "positions": [p.model_dump() for p in context.positions],
+            "background_file": background_path,
         }
-        return run_command("/generate", payload, config.CLAUDE_TIMEOUT)
+        try:
+            return run_command("/generate", payload, config.CLAUDE_TIMEOUT)
+        finally:
+            if background_path is not None:
+                with contextlib.suppress(FileNotFoundError):
+                    os.unlink(background_path)

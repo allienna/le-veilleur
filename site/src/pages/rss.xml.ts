@@ -1,11 +1,12 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
+import { publishedPosts } from '../lib/blog';
 
 export async function GET(context: APIContext) {
   const [articles, blogPosts, digests] = await Promise.all([
     getCollection('articles'),
-    getCollection('blog'),
+    publishedPosts(),
     getCollection('digests'),
   ]);
 
@@ -19,7 +20,7 @@ export async function GET(context: APIContext) {
       link: new URL(`articles/${article.slug}/`, root).toString(),
     })),
     ...digests.map((digest) => ({
-      title: `Hebdo — ${digest.data.title}`,
+      title: `La semaine : ${digest.data.title}`,
       pubDate: digest.data.date,
       link: new URL(`digests/${digest.slug}/`, root).toString(),
     })),

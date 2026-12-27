@@ -12,9 +12,8 @@ speakers cutting straight into each other with no gap is a coarser result than a
 engine. Acceptable for a best-effort, secondary artefact; revisit with `pydub`/`ffmpeg` if the
 lack of a gap between lines is audibly bad.
 
-`duration_seconds` is estimated from the script's own word count (`config.PODCAST_WORDS_PER_MINUTE`)
-rather than inspected from the audio — there is no audio-parsing library in the dependency set,
-and this value is informational only (shown in the RSS feed / site), not used to drive playback.
+`duration_seconds` is measured on the audio itself (`mp3.py`): the voices speak faster than any
+fixed word rate, and an estimate used to overstate episodes by two to five minutes.
 
 Auth is by impersonating the dedicated `podcast-sa` (`_auth.impersonated_access_token`), not a
 stored key.
@@ -28,6 +27,7 @@ import httpx
 
 from minion import config
 from minion.podcast._auth import impersonated_access_token
+from minion.podcast.mp3 import mp3_duration_seconds
 from minion.podcast.ports import AudioOverviewResult, AudioSynthesisError, ScriptTurn
 
 _SYNTHESIZE_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
@@ -74,10 +74,9 @@ class GoogleCloudTtsSynthesizer:
 
     def synthesize(self, turns: list[ScriptTurn], language_code: str) -> AudioOverviewResult:
         chunks = [self._synthesize_one(turn, language_code) for turn in turns]
-        total_words = sum(len(turn.text.split()) for turn in turns)
-        duration_seconds = round(total_words / config.PODCAST_WORDS_PER_MINUTE * 60)
+        audio = b"".join(chunks)
         return AudioOverviewResult(
-            audio_bytes=b"".join(chunks),
+            audio_bytes=audio,
             content_type="audio/mpeg",
-            duration_seconds=duration_seconds,
+            duration_seconds=round(mp3_duration_seconds(audio)),
         )

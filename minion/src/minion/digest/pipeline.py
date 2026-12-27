@@ -24,6 +24,7 @@ from minion.generate.validate import (
     strip_invalid_backlinks,
     validate_backlinks,
     validate_copyright,
+    validate_positions,
     validate_structure,
 )
 from minion.ingest.models import ScrapedSource, SourceOutcome
@@ -104,6 +105,7 @@ class DigestPipeline:
         """Invoke `/digest`, feeding validation errors back once."""
         sources = _sources(context)
         known = {a.url for a in context.articles}
+        position_ids = {p.id for p in context.positions}
         feedback: list[str] = []
         for attempt in range(config.MAX_GENERATE_RETRIES + 1):
             invocation = self.runner.invoke(context, feedback)
@@ -118,6 +120,7 @@ class DigestPipeline:
                     *validate_structure(article, allow_weekly=True),
                     *validate_copyright(article, sources),
                     *validate_backlinks(article.body, known, limit=config.DIGEST_MAX_BACKLINKS),
+                    *validate_positions(article, position_ids),
                 ]
             last = attempt == config.MAX_GENERATE_RETRIES
             tolerable = last and all(e.code in config.SOFT_VALIDATION_CODES for e in errors)
@@ -126,7 +129,10 @@ class DigestPipeline:
                     article.body, known, limit=config.DIGEST_MAX_BACKLINKS
                 )
                 # The date is the week's, not the model's to choose.
-                frontmatter = article.frontmatter.model_copy(update={"date": context.end})
+                kept = [p for p in article.frontmatter.positions if p in position_ids]
+                frontmatter = article.frontmatter.model_copy(
+                    update={"date": context.end, "positions": kept}
+                )
                 return article.model_copy(update={"body": body, "frontmatter": frontmatter})
             feedback = [e.message for e in errors]
             log.warning(

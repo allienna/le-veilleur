@@ -25,7 +25,7 @@ class GeneratedFiche(BaseModel):
     keywords: list[str]
     authors: list[str] = []
     tone: str | None = None
-    body: str  # markdown: ## Résumé, ## Points clés, ## Analyse approfondie, ## Pourquoi ça compte
+    body: str  # markdown, exactly the sections of `validate.REQUIRED_SECTIONS`
 
 
 class FicheDoc(BaseModel):
