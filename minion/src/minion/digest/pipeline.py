@@ -173,6 +173,7 @@ class DigestPipeline:
             log,
             key=week.key,
             date=week.end,
+            title=f"{article.frontmatter.title} ({week.label})",
             sources=[
                 ScrapedSource(
                     url=s.url, title=s.title, markdown=texts[s.url], outcome=SourceOutcome.ok
