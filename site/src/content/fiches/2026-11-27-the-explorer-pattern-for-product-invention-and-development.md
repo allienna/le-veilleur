@@ -1,7 +1,7 @@
 ---
 title: "The Explorer Pattern for product invention and development."
 date: 2026-11-27
-url: "https://leadershipintech.com/links/23816/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23816/email"
 keywords: ["Explorer Pattern", "méthodologie produit", "ingénierie logicielle", "organisation d'équipe", "retravail logiciel", "culture d'entreprise"]
 theme: "Leadership"
 tone: "opinion"

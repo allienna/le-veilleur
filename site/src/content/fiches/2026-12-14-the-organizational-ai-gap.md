@@ -1,7 +1,7 @@
 ---
 title: "The Organizational AI Gap"
 date: 2026-12-14
-url: "https://leadershipintech.com/links/23933/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23933/email"
 authors: ["Ethan Mollick"]
 keywords: ["IA multijoueur", "productivité organisationnelle", "agents IA", "skills", "dark factory", "management"]
 theme: "IA"

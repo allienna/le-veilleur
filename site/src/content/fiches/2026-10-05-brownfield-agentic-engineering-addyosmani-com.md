@@ -1,7 +1,7 @@
 ---
 title: "Brownfield Agentic Engineering | AddyOsmani.com"
 date: 2026-10-05
-url: "https://programmingdigest.net/links/23400/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23400/email"
 authors: ["Addy Osmani"]
 keywords: ["agents IA", "dette technique", "migration logicielle", "brownfield", "tests de caractérisation", "revue de code"]
 theme: "IA"

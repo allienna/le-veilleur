@@ -1,7 +1,7 @@
 ---
 title: "I think Anthropic and OpenAI have found product-market fit"
 date: 2026-06-01
-url: https://leadershipintech.com/links/22429/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22429/email
 authors: [Simon Willison]
 keywords: [product-market fit, coding agents, prix API, enterprise, tokens]
 theme: IA

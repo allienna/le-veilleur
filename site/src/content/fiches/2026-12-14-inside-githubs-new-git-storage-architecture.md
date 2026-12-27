@@ -1,7 +1,7 @@
 ---
 title: "Inside GitHub’s new Git storage architecture"
 date: 2026-12-14
-url: "https://programmingdigest.net/links/23921/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23921/email"
 keywords: ["Git", "GitHub", "architecture de stockage", "agents IA", "Azure Blob Storage", "passage à l'échelle"]
 theme: "Software"
 tone: "news"

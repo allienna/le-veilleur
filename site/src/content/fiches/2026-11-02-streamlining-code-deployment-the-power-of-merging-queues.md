@@ -1,7 +1,7 @@
 ---
 title: "Streamlining Code Deployment: The Power of Merging Queues"
 date: 2026-11-02
-url: "https://leadershipintech.com/links/23634/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23634/email"
 authors: ["Allen Hutchison"]
 keywords: ["agents IA", "CI/CD", "monorepo", "microservices", "merge queue", "architecture logicielle"]
 theme: "Software"

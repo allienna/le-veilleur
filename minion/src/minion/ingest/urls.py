@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 from typing import Any, cast
 from urllib.parse import urlsplit
 
@@ -36,6 +37,14 @@ _HOST_PARAMS: dict[str, frozenset[str]] = {
     "leadershipintech.com": frozenset({"sid"}),
     "programmingdigest.net": frozenset({"sid"}),
 }
+
+# `/links/<n>/<subscriber uuid>/email`, on two newsletters of one publisher: `/links/<n>/email`
+# redirects to the same page.
+_SUBSCRIBER_LINK = re.compile(
+    r"^(https?://(?:www\.)?(?:leadershipintech\.com|programmingdigest\.net)/links/\d+)"
+    r"/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}(?=/email)",
+    re.IGNORECASE,
+)
 
 # `substack.com/redirect/2/<payload>.<signature>`: the payload is base64url JSON whose `e` is the
 # real target, itself carrying the subscriber token.
@@ -80,6 +89,8 @@ def clean_url(url: str) -> str:
         target = _substack_redirect_target(parts.path)
         if target is not None:
             return clean_url(target)
+
+    url = _SUBSCRIBER_LINK.sub(r"\1", url)
 
     # Edit the raw string: a parse/re-encode round trip would alter URLs that need no cleaning.
     before_fragment, hash_sign, fragment = url.partition("#")

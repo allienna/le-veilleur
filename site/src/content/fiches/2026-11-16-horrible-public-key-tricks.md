@@ -1,7 +1,7 @@
 ---
 title: "Horrible public key tricks:"
 date: 2026-11-16
-url: "https://leadershipintech.com/links/23743/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23743/email"
 authors: ["maurycyz"]
 keywords: ["TLS/SSL", "RSA", "certificats", "cryptographie", "ACME", "clé publique"]
 theme: "Sécurité"

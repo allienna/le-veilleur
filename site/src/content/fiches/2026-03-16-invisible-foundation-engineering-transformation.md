@@ -1,7 +1,7 @@
 ---
 title: "The invisible foundation of engineering transformation"
 date: 2026-03-16
-url: https://leadershipintech.com/links/21753/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/21753/email
 authors: [Jim Grey]
 keywords: [engineering transformation, technical debt, testing, deployment, leadership]
 theme: Leadership

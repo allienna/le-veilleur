@@ -1,7 +1,7 @@
 ---
 title: "The compiler was supposed to end programming too"
 date: 2026-11-02
-url: "https://programmingdigest.net/links/23602/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23602/email"
 keywords: ["IA générative", "agents autonomes", "productivité développeurs", "revue de code", "emploi tech", "automatisation"]
 theme: "Software"
 tone: "opinion"

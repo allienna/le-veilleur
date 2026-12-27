@@ -1,7 +1,7 @@
 ---
 title: "Measure Less to Learn More: Using Fewer, Higher-quality Metrics to Capture What Matters"
 date: 2026-05-03
-url: https://leadershipintech.com/links/22198/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22198/email
 authors: [Discord Engineering, Jake Mainwaring]
 keywords: [experimentation, AB testing, metrics, statistics, data science]
 theme: Data

@@ -1,7 +1,7 @@
 ---
 title: "If you want failover to work, use it often • Benjamin Cane"
 date: 2026-12-07
-url: "https://programmingdigest.net/links/23869/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23869/email"
 authors: ["Benjamin Cane"]
 keywords: ["failover", "haute disponibilité", "résilience", "infrastructure", "SRE", "déploiement continu"]
 theme: "Software"

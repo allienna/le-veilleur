@@ -1,7 +1,7 @@
 ---
 title: "Torn Down to Last"
 date: 2026-10-19
-url: "https://leadershipintech.com/links/23502/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23502/email"
 keywords: ["transmission de savoir", "dette technique", "bus factor", "mentorat", "IA et code legacy"]
 theme: "Leadership"
 tone: "opinion"

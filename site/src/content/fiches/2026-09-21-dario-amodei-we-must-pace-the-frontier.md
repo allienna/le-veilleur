@@ -1,7 +1,7 @@
 ---
 title: "Dario Amodei — We Must Pace the Frontier"
 date: 2026-09-21
-url: "https://leadershipintech.com/links/23320/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23320/email"
 authors: ["Dario Amodei"]
 keywords: ["pacing de l'IA", "alignement", "sécurité IA", "évaluateurs indépendants", "géopolitique IA", "Anthropic"]
 theme: "IA"

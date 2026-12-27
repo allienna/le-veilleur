@@ -1,7 +1,7 @@
 ---
 title: "The Semmelweis Reflex"
 date: 2026-09-21
-url: "https://leadershipintech.com/links/23316/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23316/email"
 keywords: ["biais de confirmation", "leadership", "culture d'entreprise", "prise de décision", "résistance au changement", "données"]
 theme: "Leadership"
 tone: "opinion"

@@ -1,7 +1,7 @@
 ---
 title: "Nine Questions I Now Ask in Interviews That I Wish I'd Asked Five Years Ago"
 date: 2026-10-26
-url: "https://leadershipintech.com/links/23565/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23565/email"
 keywords: ["recrutement", "entretien d'embauche", "management", "culture d'entreprise", "négociation", "carrière"]
 theme: "Leadership"
 tone: "opinion"

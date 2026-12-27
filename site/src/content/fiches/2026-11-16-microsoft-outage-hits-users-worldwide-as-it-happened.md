@@ -1,7 +1,7 @@
 ---
 title: "Microsoft outage hits users worldwide — as it happened"
 date: 2026-11-16
-url: "https://leadershipintech.com/links/23738/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23738/email"
 keywords: ["panne Microsoft", "cloud", "dépendance technologique", "Outlook", "Teams", "résilience IT"]
 theme: "Tech"
 tone: "news"

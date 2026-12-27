@@ -1,7 +1,7 @@
 ---
 title: "The AI Bill Is the Cheap Part — Aviv Ben-Yosef"
 date: 2026-10-19
-url: "https://leadershipintech.com/links/23503/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23503/email"
 authors: ["Aviv Ben-Yosef"]
 keywords: ["coûts IA", "productivité ingénierie", "dette organisationnelle", "leadership tech", "processus", "efficacité d'équipe"]
 theme: "Leadership"

@@ -1,7 +1,7 @@
 ---
 title: "You Need AI That Reduces Maintenance Costs"
 date: 2026-05-14
-url: https://leadershipintech.com/links/22284/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22284/email
 authors: [James Shore, jamesshore.com]
 keywords: [maintenance costs, AI coding, productivity, technical debt, software engineering]
 theme: Leadership

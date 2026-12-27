@@ -1,7 +1,7 @@
 ---
 title: "Why Product Engineers With Strong Mindsets Are Suddenly In Demand"
 date: 2026-09-14
-url: "https://leadershipintech.com/links/23259/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23259/email"
 authors: ["Brian Jenney"]
 keywords: ["ingénieur produit", "mindset", "IA", "carrière tech", "expérimentation produit"]
 theme: "Leadership"

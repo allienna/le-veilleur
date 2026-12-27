@@ -1,7 +1,7 @@
 ---
 title: "How We Hacked McKinsey's AI Platform"
 date: 2026-03-16
-url: https://leadershipintech.com/links/21763/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/21763/email
 authors: [Leadership in Tech]
 keywords: [McKinsey, Lilli, AI security, penetration testing, autonomous agent]
 theme: IA

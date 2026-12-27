@@ -1,7 +1,7 @@
 ---
 title: "Claude Dispatch and the Power of Interfaces"
 date: 2026-05-03
-url: https://leadershipintech.com/links/22203/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22203/email
 authors: [Ethan Mollick, One Useful Thing]
 keywords: [chatbot, AI interfaces, cognitive load, productivity, Claude]
 theme: IA

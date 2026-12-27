@@ -1,7 +1,7 @@
 ---
 title: "Interaction Models: A Scalable Approach to Human-AI Collaboration"
 date: 2026-05-17
-url: https://leadershipintech.com/links/22321/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22321/email
 authors: [Thinking Machines]
 keywords: [interaction models, real-time AI, multimodal, human-AI collaboration, micro-turns]
 theme: IA

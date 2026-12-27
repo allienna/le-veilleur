@@ -1,7 +1,7 @@
 ---
 title: "A coding agent is six functions in a trenchcoat"
 date: 2026-09-14
-url: "https://programmingdigest.net/links/23275/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23275/email"
 authors: ["Hadley Wickham"]
 keywords: ["agents de codage", "LLM", "tool use", "sécurité", "harness", "R/ellmer"]
 theme: "IA"

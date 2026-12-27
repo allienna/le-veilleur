@@ -1,7 +1,7 @@
 ---
 title: "Amazon employees are \"tokenmaxxing\" due to pressure to use AI tools"
 date: 2026-05-17
-url: https://leadershipintech.com/links/22322/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22322/email
 authors: [Financial Times, Ars Technica]
 keywords: [Amazon, AI adoption, tokenmaxxing, MeshClaw, KPI, agents]
 theme: IA

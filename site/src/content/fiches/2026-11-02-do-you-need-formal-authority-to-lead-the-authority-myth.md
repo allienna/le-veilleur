@@ -1,7 +1,7 @@
 ---
 title: "Do You Need Formal Authority to Lead? | The Authority Myth"
 date: 2026-11-02
-url: "https://leadershipintech.com/links/23632/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23632/email"
 keywords: ["autorité", "leadership partagé", "organisation matricielle", "influence", "confiance", "légitimité"]
 theme: "Leadership"
 tone: "opinion"

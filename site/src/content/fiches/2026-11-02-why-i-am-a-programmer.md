@@ -1,7 +1,7 @@
 ---
 title: "Why I am a programmer"
 date: 2026-11-02
-url: "https://programmingdigest.net/links/23599/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23599/email"
 keywords: ["demoscene", "programmation", "nostalgie", "BBS", "cracktros", "culture informatique"]
 theme: "Tech"
 tone: "opinion"

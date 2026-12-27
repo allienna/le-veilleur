@@ -1,7 +1,7 @@
 ---
 title: "Pragmatic AI Software Consultancy"
 date: 2026-05-03
-url: https://leadershipintech.com/links/22204/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22204/email
 authors: [Test Double]
 keywords: [pragmatic AI, software consultancy, ROI, technical debt, business value]
 theme: IA

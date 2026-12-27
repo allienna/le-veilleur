@@ -1,7 +1,7 @@
 ---
 title: "TBM 447: Why We Sabotage Our Careers"
 date: 2026-11-02
-url: "https://leadershipintech.com/links/23644/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23644/email"
 authors: ["John Cutler"]
 keywords: ["auto-sabotage", "protection émotionnelle", "identité professionnelle", "acceptation de soi", "dynamiques de pouvoir", "psychologie du travail"]
 theme: "Leadership"

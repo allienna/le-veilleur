@@ -1,7 +1,7 @@
 ---
 title: "From Cloud Native to AI Native | re:cinq"
 date: 2026-05-03
-url: https://leadershipintech.com/links/22199/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22199/email
 authors: [re:cinq]
 keywords: [AI Native, Cloud Native, transformation, patterns, enterprise architecture]
 theme: IA

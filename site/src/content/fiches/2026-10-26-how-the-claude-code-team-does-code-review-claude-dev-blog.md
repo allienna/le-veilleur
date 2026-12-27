@@ -1,7 +1,7 @@
 ---
 title: "How the Claude Code team does code review / claude.dev Blog"
 date: 2026-10-26
-url: "https://leadershipintech.com/links/23569/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23569/email"
 keywords: ["revue de code", "agents IA", "Claude Code", "CI/CD", "ingénierie logicielle"]
 theme: "Software"
 tone: "news"

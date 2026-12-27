@@ -1,7 +1,7 @@
 ---
 title: "Extensible Software in the age of LLMs | Jeremy Morrell"
 date: 2026-12-04
-url: "https://leadershipintech.com/links/23856/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23856/email"
 authors: ["Jeremy Morrell"]
 keywords: ["logiciel extensible", "LLM", "sandboxing", "capacités (capabilities)", "Cloudflare Workers", "plateforme multi-tenant"]
 theme: "IA"

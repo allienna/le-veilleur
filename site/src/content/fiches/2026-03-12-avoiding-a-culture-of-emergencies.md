@@ -1,7 +1,7 @@
 ---
 title: "Avoiding a Culture of Emergencies"
 date: 2026-03-12
-url: "https://leadershipintech.com/links/21712/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/21712/email"
 authors: ["Leadership in Tech"]
 keywords: ["urgences", "management", "priorisation", "culture équipe", "délégation"]
 theme: "Leadership"

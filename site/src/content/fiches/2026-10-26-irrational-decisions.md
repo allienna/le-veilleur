@@ -1,7 +1,7 @@
 ---
 title: "Irrational Decisions"
 date: 2026-10-26
-url: "https://leadershipintech.com/links/23564/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23564/email"
 authors: ["David Pereira"]
 keywords: ["prise de décision", "leadership", "carrière", "authenticité", "product management", "courage"]
 theme: "Leadership"

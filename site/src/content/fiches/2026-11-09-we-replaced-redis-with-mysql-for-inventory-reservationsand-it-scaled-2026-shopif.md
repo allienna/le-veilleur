@@ -1,7 +1,7 @@
 ---
 title: "We replaced Redis with MySQL for inventory reservations—and it scaled (2026) - Shopify"
 date: 2026-11-09
-url: "https://programmingdigest.net/links/23664/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23664/email"
 keywords: ["MySQL", "Redis", "verrouillage", "inventaire", "scalabilité", "transactions ACID"]
 theme: "Software"
 tone: "research"

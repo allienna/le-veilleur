@@ -1,7 +1,7 @@
 ---
 title: "Microsoft reports are exposing AI's real cost problem: Using the tech is more expensive than paying human employees | Fortune"
 date: 2026-06-01
-url: https://leadershipintech.com/links/22432/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22432/email
 authors: [Jake Angelo, Fortune]
 keywords: [coût IA, tokens, Claude Code, Microsoft, Nvidia]
 theme: Leadership

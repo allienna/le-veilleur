@@ -1,7 +1,7 @@
 ---
 title: "Attackers are targeting the AI tools that produce our software"
 date: 2026-11-20
-url: "https://leadershipintech.com/links/23748/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23748/email"
 keywords: ["sécurité", "chaîne d'approvisionnement", "outils IA", "Claude Code", "zero trust", "MCP"]
 theme: "Sécurité"
 tone: "opinion"

@@ -1,7 +1,7 @@
 ---
 title: "If AI Writes Your Code, Why Use Python?"
 date: 2026-05-17
-url: https://programmingdigest.net/links/22336/8e384055-4ef6-4411-8656-1644e3ae163f/email
+url: https://programmingdigest.net/links/22336/email
 authors: [Noah Mitchem, Medium]
 keywords: [Rust, Python, AI coding agents, language choice, ecosystem]
 theme: IA

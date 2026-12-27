@@ -1,7 +1,7 @@
 ---
 title: "The current AI pricing was always going to go away"
 date: 2026-06-01
-url: https://leadershipintech.com/links/22430/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22430/email
 authors: [leadershipintech.com]
 keywords: [pricing, inférence, demande induite, HBM, GPU]
 theme: IA

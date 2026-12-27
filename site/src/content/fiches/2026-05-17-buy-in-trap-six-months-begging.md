@@ -1,7 +1,7 @@
 ---
 title: "The Buy-In Trap - I Spent Six Months Begging for Buy-In"
 date: 2026-05-17
-url: https://leadershipintech.com/links/22318/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22318/email
 authors: [Petra Wille]
 keywords: [buy-in, vision, leadership, product, validation seeking]
 theme: Leadership

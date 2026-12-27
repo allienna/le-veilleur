@@ -1,7 +1,7 @@
 ---
 title: "Conflict Resolution For Engineering Managers: A Practical Guide"
 date: 2026-12-04
-url: "https://leadershipintech.com/links/23860/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23860/email"
 keywords: ["gestion des conflits", "management d'ingénieurs", "propriété des décisions", "équipes à distance", "leadership technique"]
 theme: "Leadership"
 tone: "opinion"

@@ -1,7 +1,7 @@
 ---
 title: "Good Culture is the Biggest Productivity Hack, Not AI"
 date: 2026-09-14
-url: "https://leadershipintech.com/links/23254/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23254/email"
 authors: ["Gregor Ojstersek"]
 keywords: ["culture d'entreprise", "adoption de l'IA", "productivité", "leadership technique", "sécurité psychologique", "loi de Conway"]
 theme: "Leadership"

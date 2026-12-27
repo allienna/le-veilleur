@@ -1,7 +1,7 @@
 ---
 title: "Message Queues"
 date: 2026-11-09
-url: "https://programmingdigest.net/links/23662/8e384055-4ef6-4411-8656-1644e3ae163f/email"
+url: "https://programmingdigest.net/links/23662/email"
 keywords: ["file de messages", "architecture résiliente", "Kafka", "SQS", "RabbitMQ", "découplage", "tolérance aux pannes"]
 theme: "Software"
 tone: "tutorial"

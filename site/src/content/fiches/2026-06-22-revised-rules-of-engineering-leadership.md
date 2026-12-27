@@ -1,7 +1,7 @@
 ---
 title: "Revised rules of engineering leadership."
 date: 2026-06-22
-url: https://leadershipintech.com/links/22601/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email
+url: https://leadershipintech.com/links/22601/email
 authors: [Will Larson]
 keywords: [leadership, harness, migrations, agents, jugement]
 theme: Leadership

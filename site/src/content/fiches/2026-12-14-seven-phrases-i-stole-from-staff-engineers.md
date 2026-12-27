@@ -1,7 +1,7 @@
 ---
 title: "Seven Phrases I Stole From Staff Engineers"
 date: 2026-12-14
-url: "https://leadershipintech.com/links/23930/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23930/email"
 keywords: ["communication en réunion", "ingénieurs staff", "prise de décision", "définition de done", "séniorité", "questions d'ingénierie"]
 theme: "Leadership"
 tone: "opinion"

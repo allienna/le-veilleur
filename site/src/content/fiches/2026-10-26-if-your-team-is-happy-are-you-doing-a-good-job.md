@@ -1,7 +1,7 @@
 ---
 title: "If your team is happy, are you doing a good job?"
 date: 2026-10-26
-url: "https://leadershipintech.com/links/23560/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23560/email"
 keywords: ["sécurité psychologique", "performance d'équipe", "apprentissage", "confiance", "management", "biais d'attribution"]
 theme: "Leadership"
 tone: "opinion"

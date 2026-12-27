@@ -1,7 +1,7 @@
 ---
 title: "Decision Making Under Uncertainty: 9 Questions for Leaders"
 date: 2026-10-05
-url: "https://leadershipintech.com/links/23409/3d78f33c-7ca0-4e03-9c70-68e56918a4cd/email"
+url: "https://leadershipintech.com/links/23409/email"
 authors: ["Andi Roberts"]
 keywords: ["prise de décision", "incertitude", "Cynefin", "biais cognitifs", "connaissance tacite", "sensemaking"]
 theme: "Leadership"
