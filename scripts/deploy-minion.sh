@@ -2,7 +2,7 @@
 # scripts/deploy-minion.sh
 #
 # Builds the Minion image for linux/amd64, pushes it to Artifact Registry, and (if the Cloud Run
-# Job exists) bumps the Job's image. Terraform owns the Job *shape* and ignores image changes, so
+# Jobs exist) bumps their image. Terraform owns the Job *shape* and ignores image changes, so
 # this script's `gcloud run jobs update --image` does not drift the state.
 #
 # The build context is minion/ — the image is self-contained (no path dependency any more).
@@ -23,7 +23,7 @@ PROJECT_ID="veilleur-app"
 EXPECTED_ACCOUNT="${VEILLEUR_GCLOUD_ACCOUNT:-aurelien.allienne@gmail.com}"
 REGION="europe-west1"
 REPO="${REGION}-docker.pkg.dev/${PROJECT_ID}/minion"
-JOB="minion"
+JOBS=(minion minion-digest)
 
 # Resolve the repo root so the script works from anywhere.
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -48,16 +48,18 @@ docker buildx build --platform linux/amd64 \
   -t "$IMAGE_TAG" -t "$IMAGE_LATEST" \
   --push "${ROOT}/minion"
 
-# ─── bump the Job image if it exists; otherwise instruct to apply Terraform ───────────────
-if gcloud run jobs describe "$JOB" --region="$REGION" --project="$PROJECT_ID" \
-     --account="$EXPECTED_ACCOUNT" >/dev/null 2>&1; then
-  echo ">> updating Cloud Run Job '${JOB}' -> ${IMAGE_TAG}"
-  gcloud run jobs update "$JOB" \
-    --region="$REGION" --project="$PROJECT_ID" --account="$EXPECTED_ACCOUNT" \
-    --image="$IMAGE_TAG"
-  echo ">> smoke it with: gcloud run jobs execute $JOB --region=$REGION --wait"
-else
-  echo ">> Job '${JOB}' does not exist yet. Create it with:"
-  echo "     terraform -chdir=infra apply"
-  echo "   then re-run this script to bump the image."
-fi
+# ─── bump each Job's image if it exists; otherwise instruct to apply Terraform ────────────
+for job in "${JOBS[@]}"; do
+  if gcloud run jobs describe "$job" --region="$REGION" --project="$PROJECT_ID" \
+       --account="$EXPECTED_ACCOUNT" >/dev/null 2>&1; then
+    echo ">> updating Cloud Run Job '${job}' -> ${IMAGE_TAG}"
+    gcloud run jobs update "$job" \
+      --region="$REGION" --project="$PROJECT_ID" --account="$EXPECTED_ACCOUNT" \
+      --image="$IMAGE_TAG"
+    echo ">> run it with: gcloud run jobs execute $job --region=$REGION --wait"
+  else
+    echo ">> Job '${job}' does not exist yet. Create it with:"
+    echo "     terraform -chdir=infra apply"
+    echo "   then re-run this script to bump the image."
+  fi
+done

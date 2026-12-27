@@ -3,13 +3,15 @@ import { getCollection } from 'astro:content';
 import Moon from '../../components/Moon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { typeset } from '../../lib/article';
-import { nightOf } from '../../lib/night';
+import { nightOf, weekOf } from '../../lib/night';
 import { withinRetentionWindow } from '../../lib/podcastWindow';
 
 const base = import.meta.env.BASE_URL;
 
 // An episode shares its article's slug, and the article's title says what it is about.
 const titles = new Map((await getCollection('articles')).map(({ slug, data }) => [slug, data.title]));
+const weeks = new Map((await getCollection('digests')).map(({ slug, data }) => [slug, data]));
+const titleOf = (slug: string) => titles.get(slug) ?? weeks.get(slug)?.title;
 const episodes = (await getCollection('podcasts'))
   .filter((episode) => withinRetentionWindow(episode.data.date))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -20,7 +22,7 @@ const episodes = (await getCollection('podcasts'))
     <h1>La ronde, à écouter</h1>
     <p class="lead">
       Chaque matin, la veille de la nuit racontée à voix haute, à partir des mêmes sources que
-      l’article. Les épisodes restent en ligne 30 jours.
+      l’article, et le dimanche, la semaine vue de haut. Les épisodes restent en ligne 30 jours.
     </p>
     <p class="lead">
       Pour les recevoir dans votre application de podcasts, ajoutez ce flux :
@@ -36,15 +38,15 @@ const episodes = (await getCollection('podcasts'))
             <Moon date={data.date} size={44} />
             <div>
               <p class="night-of">
-                {nightOf(data.date)}{data.durationSeconds && `, ${Math.round(data.durationSeconds / 60)} min`}
+                {weeks.has(slug) ? weekOf(weeks.get(slug)!.start, weeks.get(slug)!.end) : nightOf(data.date)}{data.durationSeconds && `, ${Math.round(data.durationSeconds / 60)} min`}
               </p>
               <h2>
-                {titles.has(slug)
-                  ? <a href={`${base}/articles/${slug}`}>{typeset(titles.get(slug)!)}</a>
+                {titleOf(slug)
+                  ? <a href={`${base}/${weeks.has(slug) ? 'digests' : 'articles'}/${slug}`}>{typeset(titleOf(slug)!)}</a>
                   : data.title}
               </h2>
             </div>
-            <audio controls preload="none" src={data.audioUrl} aria-label={`Écouter : ${titles.get(slug) ?? data.title}`}>
+            <audio controls preload="none" src={data.audioUrl} aria-label={`Écouter : ${titleOf(slug) ?? data.title}`}>
               <a href={data.audioUrl}>Télécharger l’épisode</a>
             </audio>
           </li>

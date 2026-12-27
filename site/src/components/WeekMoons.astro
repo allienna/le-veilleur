@@ -1,0 +1,23 @@
+---
+import Moon from './Moon.astro';
+
+// The seven nights a digest looks back on.
+interface Props {
+  start: Date;
+  end: Date;
+}
+
+const { start, end } = Astro.props;
+const nights: Date[] = [];
+for (let time = start.getTime(); time <= end.getTime(); time += 86_400_000) nights.push(new Date(time));
+---
+
+<span class="moons">{nights.map((night) => <Moon date={night} size={22} decorative />)}</span>
+
+<style>
+  .moons {
+    display: flex;
+    gap: 0.375rem;
+    margin-bottom: 0.5rem;
+  }
+</style>

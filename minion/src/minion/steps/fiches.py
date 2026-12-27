@@ -40,6 +40,7 @@ from minion.knowledge.catalogue import build_related
 from minion.knowledge.coverage import url_key
 from minion.knowledge.models import KnowledgeIndex, RelatedFiche
 from minion.models import StepName
+from minion.publish.commit import commit_with_retry
 from minion.publish.ports import ContentRepoError, ContentRepository
 from minion.publish.serialize import render_fiche, slugify
 from minion.steps.base import StepContext, StepResult
@@ -161,17 +162,6 @@ class FichesStep:
             body=body,
         )
 
-    def _commit_with_retry(self, files: list[tuple[str, bytes]], message: str) -> str:
-        """Commit the batch with exponential-backoff retry; raise after exhausting."""
-        for attempt in range(config.GITHUB_RETRIES + 1):
-            try:
-                return self.content_repo.put_files(files, message)
-            except ContentRepoError:
-                if attempt >= config.GITHUB_RETRIES:
-                    raise
-                self.sleep(config.GITHUB_BACKOFF_BASE.total_seconds() * (2**attempt))
-        raise AssertionError("unreachable")  # pragma: no cover
-
     def run(self, ctx: StepContext) -> StepResult:
         article = _require_article(ctx)
         context = _require_context(ctx)
@@ -195,7 +185,9 @@ class FichesStep:
                 for doc in generated_docs
             ]
             try:
-                self._commit_with_retry(files, f"feat: add {ctx.date} fiches")
+                commit_with_retry(
+                    self.content_repo, files, f"feat: add {ctx.date} fiches", self.sleep
+                )
                 succeeded = generated_docs
             except ContentRepoError as exc:
                 # The article is already published by now, and no fiche is worth failing a

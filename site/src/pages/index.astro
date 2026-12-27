@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { publishedPosts } from '../lib/blog';
 import Moon from '../components/Moon.astro';
 import NightList from '../components/NightList.astro';
+import WeekList from '../components/WeekList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { typeset } from '../lib/article';
 import { dayMonth, isoDate, longDate, nightOf, tagSlug } from '../lib/night';
@@ -15,6 +16,10 @@ const nights = (await getCollection('articles')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 const posts = (await publishedPosts()).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const digests = (await getCollection('digests')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
@@ -79,6 +84,14 @@ const themes = [...count].filter(([, total]) => total > 1).sort((a, b) => b[1] -
           </a>
         )}
       </section>
+
+      {digests.length > 0 && (
+        <section class="wrap week">
+          <h2>La semaine, vue de haut</h2>
+          <WeekList digests={digests.slice(0, 1)} />
+          {digests.length > 1 && <p class="all"><a href={`${base}/digests`}>Toutes les semaines</a></p>}
+        </section>
+      )}
 
       <section class="wrap week">
         <h2>Les nuits d’avant</h2>
@@ -230,6 +243,15 @@ const themes = [...count].filter(([, total]) => total > 1).sort((a, b) => b[1] -
 
   .week {
     padding-bottom: 4.5rem;
+  }
+
+  .all {
+    margin-top: 1.25rem;
+  }
+
+  .all a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .personal .wrap {

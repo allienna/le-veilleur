@@ -2,8 +2,8 @@
 
 Kept separate from `main.py` (the functions-framework entrypoint) so the unit test needs neither
 `functions-framework` nor `google-cloud-scheduler`: the google client is imported lazily inside
-`pause_scheduler` and is injectable. On a ≥100%-of-budget event the function pauses the daily
-Cloud Scheduler job, stopping all further automated runs until a human re-enables it (constitution
+`pause_schedulers` and is injectable. On a ≥100%-of-budget event the function pauses the
+Cloud Scheduler jobs, stopping all further automated runs until a human re-enables it (constitution
 §2.10 — re-enabling is manual; disabling the kill-switch itself requires a PR).
 """
 
@@ -26,12 +26,22 @@ def should_pause(ratio: float) -> bool:
     return ratio >= 1.0
 
 
-def pause_scheduler(project: str, region: str, job: str, client: Any | None = None) -> None:
-    """Pause the daily Scheduler job. The google client is imported lazily so importing this
-    module (and unit-testing it) needs no GCP SDK; tests inject a fake `client`."""
+def pause_schedulers(
+    project: str, region: str, jobs: list[str], client: Any | None = None
+) -> None:
+    """Pause every Scheduler job in `jobs`. One that fails does not spare the others: each is
+    tried, then the first error is raised so the event is redelivered. The google client is
+    imported lazily so importing this module (and unit-testing it) needs no GCP SDK; tests inject a
+    fake `client`."""
     if client is None:  # pragma: no cover - exercised only in the deployed function
         from google.cloud import scheduler_v1
 
         client = scheduler_v1.CloudSchedulerClient()
-    name = f"projects/{project}/locations/{region}/jobs/{job}"
-    client.pause_job(name=name)
+    errors: list[Exception] = []
+    for job in jobs:
+        try:
+            client.pause_job(name=f"projects/{project}/locations/{region}/jobs/{job}")
+        except Exception as exc:
+            errors.append(exc)
+    if errors:
+        raise errors[0]

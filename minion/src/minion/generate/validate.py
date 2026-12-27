@@ -63,7 +63,9 @@ def _strip_quotes(text: str) -> str:
     return _QUOTE_RE.sub(" ", text)
 
 
-def validate_structure(article: GeneratedArticle) -> list[ValidationError]:
+def validate_structure(
+    article: GeneratedArticle, *, allow_weekly: bool = False
+) -> list[ValidationError]:
     """Frontmatter completeness + length/word/output-token caps."""
     errors: list[ValidationError] = []
 
@@ -94,7 +96,7 @@ def validate_structure(article: GeneratedArticle) -> list[ValidationError]:
     weekly = re.findall(
         config.WEEKLY_FRAMING_RE, f"{article.body}\n{article.linkedin}", re.IGNORECASE
     )
-    if weekly:
+    if weekly and not allow_weekly:
         errors.append(
             ValidationError(
                 code="weekly_framing",
@@ -263,7 +265,7 @@ def validate_copyright(
     return errors
 
 
-def _invalid_backlinks(body: str, known: set[str]) -> list[tuple[re.Match[str], str]]:
+def _invalid_backlinks(body: str, known: set[str], limit: int) -> list[tuple[re.Match[str], str]]:
     """Every link to this site that breaks the backlink rules, with the reason."""
     sources_at = body.find("\n## Sources")
     kept = 0
@@ -271,29 +273,29 @@ def _invalid_backlinks(body: str, known: set[str]) -> list[tuple[re.Match[str], 
     for match in _SITE_LINK_RE.finditer(body):
         url = match.group(2)
         if url not in known:
-            invalid.append(
-                (match, f"{url} is not a past article given in `memory` or the background file")
-            )
+            invalid.append((match, f"{url} is not the `url` of a past article you were given"))
         elif sources_at != -1 and match.start() > sources_at:
             invalid.append((match, f"{url} is listed after the body, but is not a source"))
-        elif kept >= config.MAX_BACKLINKS:
-            invalid.append((match, f"{url} exceeds the {config.MAX_BACKLINKS} backlinks allowed"))
+        elif kept >= limit:
+            invalid.append((match, f"{url} exceeds the {limit} backlinks allowed"))
         else:
             kept += 1
     return invalid
 
 
-def validate_backlinks(article: GeneratedArticle, known: set[str]) -> list[ValidationError]:
+def validate_backlinks(
+    body: str, known: set[str], limit: int = config.MAX_BACKLINKS
+) -> list[ValidationError]:
     """Links to past articles must point at a real one, stay few, and stay out of the Sources."""
     return [
         ValidationError(code="invalid_backlink", message=f"backlink to a past article: {reason}")
-        for _, reason in _invalid_backlinks(article.body, known)
+        for _, reason in _invalid_backlinks(body, known, limit)
     ]
 
 
-def strip_invalid_backlinks(body: str, known: set[str]) -> str:
+def strip_invalid_backlinks(body: str, known: set[str], limit: int = config.MAX_BACKLINKS) -> str:
     """Replace each offending link by its text: the article ships, a dead link does not."""
-    for match, _ in reversed(_invalid_backlinks(body, known)):
+    for match, _ in reversed(_invalid_backlinks(body, known, limit)):
         body = body[: match.start()] + match.group(1) + body[match.end() :]
     return body
 
@@ -319,12 +321,12 @@ def validate_article(
     past_urls: set[str] | None = None,
     position_ids: set[str] | None = None,
 ) -> ValidationReport:
-    """Combine every validation into a single report (the gate of record)."""
+    """Combine every validation of the daily article into one report (the gate of record)."""
     return ValidationReport(
         errors=[
             *validate_structure(article),
             *validate_copyright(article, sources),
-            *validate_backlinks(article, past_urls or set()),
+            *validate_backlinks(article.body, past_urls or set()),
             *validate_positions(article, position_ids or set()),
         ]
     )

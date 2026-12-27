@@ -91,7 +91,7 @@ Then confirm the first real **06:00** run lands the next morning.
 ## 2. Routine deploy (new image)
 
 ```bash
-./scripts/deploy-minion.sh                # build + push + bump the Job image
+./scripts/deploy-minion.sh                # build + push + bump both Jobs' image
 gcloud run jobs execute minion --region=europe-west1 --wait   # optional smoke
 ```
 
@@ -232,10 +232,11 @@ it does need one-time, deliberate infra work before its first real run:
 
 - **What it does:** at 100% of the `budget_amount_eur` cap, the billing budget publishes
   to the `budget-killswitch` Pub/Sub topic; the `budget-killswitch` Cloud Function **pauses** the
-  `minion-daily` Scheduler job. No further automated runs fire.
+  `minion-daily` and `minion-digest` Scheduler jobs. No further automated runs fire.
 - **Re-enable after a trip (manual, deliberate):**
   ```bash
   gcloud scheduler jobs resume minion-daily --location=europe-west1
+  gcloud scheduler jobs resume minion-digest --location=europe-west1
   ```
 - **Disabling the kill-switch itself should go through a PR** — never remove `infra/killswitch.tf`
   or detach the budget out-of-band. It is the only thing standing between a runaway loop and the
@@ -267,3 +268,27 @@ faster to iterate on than a Job execution:
 ```bash
 uv --project minion run python -m minion run --date YYYY-MM-DD
 ```
+
+## 6. The weekly digest
+
+Every Sunday at 08:00 Paris, the `minion-digest` Job publishes the digest of the week that ends that
+day: an article, a LinkedIn draft, an image and an episode, all named after the ISO week
+(`2026-w51`). An email reports the outcome, success or failure.
+
+**Enable it (once).** Terraform creates its Scheduler *paused*. Read a dry run first; it needs the
+`claude` CLI signed in and read access to the intake bucket, and publishes nothing:
+
+```bash
+just digest-dry-run 2026-W51     # writes under data/digest/
+gcloud scheduler jobs resume minion-digest --location=europe-west1
+```
+
+**Replay a week.** Idempotent, like the daily run; it overwrites the week's files:
+
+```bash
+just digest-cloud 2026-W51
+```
+
+- `Pas assez d'articles` (SKIPPED): fewer than three articles that week.
+- Warning `intake_archive_unavailable`: the digest was written from published material only.
+- Do not run it while a daily run is in flight: both push to `main`, and nothing locks across Jobs.

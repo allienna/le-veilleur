@@ -61,7 +61,10 @@ const section = (body: string, name: string) =>
   body.match(new RegExp(`^## ${name}\\n([\\s\\S]*?)(?=^## |^---$|(?![\\s\\S]))`, 'm'))?.[1] ?? '';
 
 export function articleParts(body: string, fiches: CollectionEntry<'fiches'>[]): ArticleParts {
-  const byUrl = new Map(fiches.map((fiche) => [fiche.data.url, fiche]));
+  // An article cites the link it was given, a digest the page behind it.
+  const byUrl = new Map(
+    fiches.flatMap((fiche) => [fiche.data.canonical_url ?? fiche.data.url, fiche.data.url].map((url) => [url, fiche]))
+  );
 
   const source = (title: string, link: string): Source => {
     const fiche = byUrl.get(link);

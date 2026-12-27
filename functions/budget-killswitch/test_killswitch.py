@@ -8,7 +8,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from killswitch import budget_ratio, pause_scheduler, should_pause
+import pytest
+
+from killswitch import budget_ratio, pause_schedulers, should_pause
 
 
 def test_ratio_at_and_over_budget_pauses() -> None:
@@ -29,14 +31,25 @@ def test_zero_or_missing_budget_is_safe() -> None:
 @dataclass
 class _FakeSchedulerClient:
     paused: list[str] = field(default_factory=list)
+    broken: str = ""
 
     def pause_job(self, name: str) -> None:
+        if self.broken and name.endswith(self.broken):
+            raise RuntimeError(name)
         self.paused.append(name)
 
 
-def test_pause_scheduler_targets_the_daily_job() -> None:
+_PREFIX = "projects/veilleur-app/locations/europe-west1/jobs/"
+
+
+def test_pause_schedulers_targets_every_job() -> None:
     client = _FakeSchedulerClient()
-    pause_scheduler("veilleur-app", "europe-west1", "minion-daily", client=client)
-    assert client.paused == [
-        "projects/veilleur-app/locations/europe-west1/jobs/minion-daily"
-    ]
+    pause_schedulers("veilleur-app", "europe-west1", ["minion-daily", "minion-digest"], client)
+    assert client.paused == [f"{_PREFIX}minion-daily", f"{_PREFIX}minion-digest"]
+
+
+def test_one_failing_job_does_not_spare_the_others() -> None:
+    client = _FakeSchedulerClient(broken="minion-daily")
+    with pytest.raises(RuntimeError):
+        pause_schedulers("veilleur-app", "europe-west1", ["minion-daily", "minion-digest"], client)
+    assert client.paused == [f"{_PREFIX}minion-digest"]

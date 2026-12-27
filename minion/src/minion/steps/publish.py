@@ -24,9 +24,9 @@ from dataclasses import dataclass
 from minion import config
 from minion.generate.models import GeneratedArticle
 from minion.models import StepName
+from minion.publish.commit import commit_with_retry
 from minion.publish.models import CommitResult, ImageArtifact
 from minion.publish.ports import (
-    ContentRepoError,
     ContentRepository,
     ImageGenerator,
     ImagenBlockedError,
@@ -110,17 +110,6 @@ class GithubStep:
     sleep: Callable[[float], None] = time.sleep
     name: StepName = StepName.github
 
-    def _commit_with_retry(self, files: list[tuple[str, bytes]], message: str) -> str:
-        """Commit the batch with exponential-backoff retry; raise after exhausting."""
-        for attempt in range(config.GITHUB_RETRIES + 1):
-            try:
-                return self.content_repo.put_files(files, message)
-            except ContentRepoError:
-                if attempt >= config.GITHUB_RETRIES:
-                    raise
-                self.sleep(config.GITHUB_BACKOFF_BASE.total_seconds() * (2**attempt))
-        raise AssertionError("unreachable")  # pragma: no cover
-
     def run(self, ctx: StepContext) -> StepResult:
         article = _require_article(ctx)
         image = ctx.data.get("image")
@@ -148,7 +137,7 @@ class GithubStep:
         )
 
         message = f"feat: add {ctx.date} article"
-        commit_sha = self._commit_with_retry(files, message)
+        commit_sha = commit_with_retry(self.content_repo, files, message, self.sleep)
         commits = [CommitResult(path=path, sha=commit_sha) for path, _ in files]
 
         ctx.log.info("article committed", extra={"paths": [c.path for c in commits]})

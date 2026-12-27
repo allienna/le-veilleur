@@ -1,4 +1,4 @@
-"""Command-line entrypoint: `python -m minion run --date YYYY-MM-DD`.
+"""Command-line entrypoint: `python -m minion run --date YYYY-MM-DD`, and `digest --week`.
 
 The composition root — it configures logging, picks the real clock, builds the in-memory run
 stores and the production clients, and drives `run_pipeline`. Clients are constructed lazily
@@ -10,10 +10,14 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
+from pathlib import Path
 
 import click
 
-from minion.clock import Clock, SystemClock
+from minion.clock import Clock, SystemClock, new_run_id
+from minion.digest.message import build_digest_message
+from minion.digest.pipeline import DigestPipeline, DigestResult
+from minion.digest.week import Week
 from minion.fiches.ports import FicheGenerateRunner
 from minion.generate.ports import GenerateRunner
 from minion.ingest.ports import GmailClient, ScraperClient
@@ -165,4 +169,105 @@ def run(date: str | None) -> None:
         except NotifyError:
             bind(result.run_id).exception("notify failed")
     if result.status is RunStatus.failure:
+        raise SystemExit(1)
+
+
+def _validate_week(ctx: click.Context, param: click.Parameter, value: str | None) -> Week | None:
+    """Click callback: require a real ISO week."""
+    if value is None:
+        return None
+    try:
+        return Week.parse(value)
+    except ValueError as exc:
+        raise click.BadParameter(str(exc)) from exc
+
+
+def build_digest_pipeline(clock: Clock, dry_run: Path | None) -> DigestPipeline:
+    """Wire the digest with production adapters. A dry run writes to a directory and skips the
+    image and the episode, so it needs neither the Gemini key nor the GitHub token."""
+    from minion.digest.runner import ClaudeDigestRunner
+    from minion.intake.gcs import GcsIntakeArchive
+    from minion.knowledge.http import HttpKnowledgeBase
+    from minion.publish.local import LocalContentRepository
+
+    if dry_run is not None:
+        return DigestPipeline(
+            knowledge=HttpKnowledgeBase(),
+            archive=GcsIntakeArchive(),
+            runner=ClaudeDigestRunner(),
+            content_repo=LocalContentRepository(dry_run),
+            imagen=None,
+            podcast=None,
+            clock=clock,
+        )
+
+    from minion.podcast.gcs import GcsAudioStorage
+    from minion.podcast.script import ClaudeScriptWriter
+    from minion.podcast.tts import GoogleCloudTtsSynthesizer
+    from minion.publish.github import GitHubContentRepository
+    from minion.publish.imagen import ClaudePromptRewriter, GeminiImageGenerator
+    from minion.steps.podcast import PodcastStep
+    from minion.steps.publish import ImagenStep
+
+    repo = GitHubContentRepository()
+    return DigestPipeline(
+        knowledge=HttpKnowledgeBase(),
+        archive=GcsIntakeArchive(),
+        runner=ClaudeDigestRunner(),
+        content_repo=repo,
+        imagen=ImagenStep(
+            image_generator=GeminiImageGenerator(), prompt_rewriter=ClaudePromptRewriter()
+        ),
+        podcast=PodcastStep(
+            script_writer=ClaudeScriptWriter(),
+            audio_synthesizer=GoogleCloudTtsSynthesizer(),
+            audio_storage=GcsAudioStorage(),
+            content_repo=repo,
+        ),
+        clock=clock,
+    )
+
+
+def build_notifier() -> Notifier:
+    """The production notifier (lazy — needs creds)."""
+    from minion.notify.gmail import GmailNotifier
+
+    return GmailNotifier()
+
+
+@cli.command()
+@click.option(
+    "--week",
+    default=None,
+    callback=_validate_week,
+    help="ISO week, e.g. 2026-W51. Defaults to the current one (the Job runs on Sunday).",
+)
+@click.option(
+    "--dry-run",
+    default=None,
+    type=click.Path(file_okay=False, path_type=Path),
+    help="Write the digest under this directory instead of publishing; no image, audio or email.",
+)
+def digest(week: Week | None, dry_run: Path | None) -> None:
+    """Publish the digest of WEEK (idempotent; replays overwrite)."""
+    configure_logging()
+    clock = SystemClock()
+    target = week or Week.containing(clock.now().date())
+    run_id = new_run_id()
+    log = bind(run_id, step="digest")
+
+    result: DigestResult | None = None
+    error: str | None = None
+    try:
+        result = build_digest_pipeline(clock, dry_run).run(target, run_id, log)
+    except Exception as exc:
+        log.exception("digest failed")
+        error = str(exc) or type(exc).__name__
+    if dry_run is None:
+        try:
+            subject, body = build_digest_message(target, result, error)
+            build_notifier().send(subject=subject, body=body)
+        except NotifyError:
+            log.exception("notify failed")
+    if error is not None:
         raise SystemExit(1)

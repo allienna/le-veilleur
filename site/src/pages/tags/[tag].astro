@@ -3,23 +3,25 @@ import { getCollection } from 'astro:content';
 import { publishedPosts } from '../../lib/blog';
 import FicheList from '../../components/FicheList.astro';
 import NightList from '../../components/NightList.astro';
+import WeekList from '../../components/WeekList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { typeset } from '../../lib/article';
 import { newestFirst, notebookLine } from '../../lib/notebook';
 
 export async function getStaticPaths() {
-  const [articles, blogPosts, fiches] = await Promise.all([
+  const [articles, blogPosts, digests, fiches] = await Promise.all([
     getCollection('articles'),
     publishedPosts(),
+    getCollection('digests'),
     getCollection('fiches'),
   ]);
 
-  const tagMap = new Map<string, { label: string; articles: typeof articles; blogPosts: typeof blogPosts; fiches: typeof fiches }>();
+  const tagMap = new Map<string, { label: string; articles: typeof articles; blogPosts: typeof blogPosts; digests: typeof digests; fiches: typeof fiches }>();
 
   const addTag = (tag: string) => {
     const key = tag.toLowerCase().replace(/\s+/g, '-').replace(/\//g, '-');
     if (!tagMap.has(key)) {
-      tagMap.set(key, { label: tag, articles: [], blogPosts: [], fiches: [] });
+      tagMap.set(key, { label: tag, articles: [], blogPosts: [], digests: [], fiches: [] });
     }
     return key;
   };
@@ -36,6 +38,10 @@ export async function getStaticPaths() {
       const key = addTag(theme);
       tagMap.get(key)!.blogPosts.push(post);
     }
+  }
+
+  for (const digest of digests) {
+    for (const theme of digest.data.themes) tagMap.get(addTag(theme))!.digests.push(digest);
   }
 
   for (const fiche of fiches) {
@@ -58,6 +64,9 @@ export async function getStaticPaths() {
       matchedBlogPosts: data.blogPosts.sort(
         (a, b) => b.data.date.getTime() - a.data.date.getTime()
       ),
+      matchedDigests: data.digests.sort(
+        (a, b) => b.data.date.getTime() - a.data.date.getTime()
+      ),
       matchedFiches: [...new Set(data.fiches)].sort(newestFirst),
     },
   }));
@@ -67,10 +76,11 @@ interface Props {
   tagLabel: string;
   matchedArticles: Awaited<ReturnType<typeof getCollection<'articles'>>>;
   matchedBlogPosts: Awaited<ReturnType<typeof getCollection<'blog'>>>;
+  matchedDigests: Awaited<ReturnType<typeof getCollection<'digests'>>>;
   matchedFiches: Awaited<ReturnType<typeof getCollection<'fiches'>>>;
 }
 
-const { tagLabel, matchedArticles, matchedBlogPosts, matchedFiches } = Astro.props;
+const { tagLabel, matchedArticles, matchedBlogPosts, matchedDigests, matchedFiches } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
 const SHOWN = 30;
@@ -81,6 +91,7 @@ const label = tagLabel.charAt(0).toUpperCase() + tagLabel.slice(1);
 const plural = (count: number, word: string) => `${count} ${word}${count > 1 ? 's' : ''}`;
 const totals = [
   matchedArticles.length > 0 && plural(matchedArticles.length, 'nuit'),
+  matchedDigests.length > 0 && plural(matchedDigests.length, 'semaine'),
   matchedBlogPosts.length > 0 && plural(matchedBlogPosts.length, 'billet'),
   matchedFiches.length > 0 && plural(matchedFiches.length, 'fiche'),
 ].filter(Boolean);
@@ -97,6 +108,13 @@ const totals = [
         {matchedBlogPosts.map((post) => (
           <p class="post"><a href={`${base}/blog/${post.slug}`}>{typeset(post.data.title)}</a></p>
         ))}
+      </section>
+    )}
+
+    {matchedDigests.length > 0 && (
+      <section>
+        <h2>Les semaines</h2>
+        <WeekList digests={matchedDigests} />
       </section>
     )}
 

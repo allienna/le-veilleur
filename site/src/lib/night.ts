@@ -19,5 +19,11 @@ export function nightOf(date: Date): string {
   return `Nuit du ${from} au ${dayMonth(date)}`.replace(/\b1 (?=\p{L})/gu, '1er ');
 }
 
+/** « Semaine du 14 au 20 décembre », « Semaine du 30 novembre au 6 décembre ». */
+export function weekOf(start: Date, end: Date): string {
+  const from = start.getUTCMonth() === end.getUTCMonth() ? String(start.getUTCDate()) : dayMonth(start);
+  return `Semaine du ${from} au ${dayMonth(end)}`.replace(/\b1 (?=\p{L})/gu, '1er ');
+}
+
 export const tagSlug = (tag: string) =>
   encodeURIComponent(tag.toLowerCase().replace(/\s+/g, '-').replace(/\//g, '-'));

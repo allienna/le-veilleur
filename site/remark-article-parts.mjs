@@ -19,7 +19,7 @@ function takeOutBlogSources(tree) {
 export function remarkArticleParts() {
   return function (tree, file) {
     if (file.path?.includes('/content/blog/')) return takeOutBlogSources(tree);
-    if (!file.path?.includes('/content/articles/')) return;
+    if (!/\/content\/(articles|digests)\//.test(file.path ?? '')) return;
     const end = tree.children.findIndex(
       (node) => node.type === 'heading' && LAID_OUT_BY_THE_PAGE.includes(toString(node).trim())
     );

@@ -13,6 +13,9 @@ from typing import Literal, Protocol
 
 from minion.ingest.models import ScrapedSource
 
+# What the episode is, spliced into the script prompt.
+DAILY_BRIEF = "It summarizes today's tech-watch sources."
+
 
 class PodcastGenerationError(RuntimeError):
     """The two-speaker script could not be written — subprocess/transport failure, a malformed
@@ -59,11 +62,14 @@ class AudioOverviewResult:
 
 
 class ScriptWriter(Protocol):
-    """Turns the day's validated sources into a two-speaker dialogue script."""
+    """Turns validated sources into a two-speaker dialogue script."""
 
-    def write_script(self, sources: list[ScrapedSource], target_words: int) -> list[ScriptTurn]:
+    def write_script(
+        self, sources: list[ScrapedSource], target_words: int, brief: str = DAILY_BRIEF
+    ) -> list[ScriptTurn]:
         """Ask the model for a two-speaker (`A`/`B`) French dialogue script covering `sources`,
-        aiming for roughly `target_words` words total. Raises `PodcastGenerationError` on any
+        aiming for roughly `target_words` words total; `brief` says what the episode is.
+        Raises `PodcastGenerationError` on any
         transport failure or a response that doesn't parse into turns."""
         ...
 
