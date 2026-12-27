@@ -149,6 +149,18 @@ def test_bad_weeks_are_rejected(value: str) -> None:
         Week.parse(value)
 
 
+@pytest.mark.parametrize(
+    ("week", "label"),
+    [
+        ("2026-W52", "semaine du 21 au 27 décembre"),
+        ("2026-W53", "semaine du 28 décembre au 3 janvier"),
+        ("2027-W09", "semaine du 1er au 7 mars"),
+    ],
+)
+def test_week_label(week: str, label: str) -> None:
+    assert Week.parse(week).label == label
+
+
 # ── The context ──────────────────────────────────────────────────────────────────────────
 
 
@@ -204,6 +216,10 @@ def test_digest_publishes_article_then_episode(
     assert "sources: 1\nimage: 2026-w51.png\n" in markdown
     assert MONDAY_URL in markdown
     assert result.episode is not None and result.episode.audio_url.endswith("2026-w51.mp3")
+    assert result.article is not None
+    assert result.episode.title == (
+        f"{result.article.frontmatter.title} (semaine du 14 au 20 décembre)"
+    )
     assert result.warnings == []
     # The episode follows the digest: its text is in the brief, its cited sources come first.
     assert "Cette semaine" in writer.briefs[0]

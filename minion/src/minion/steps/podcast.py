@@ -105,15 +105,24 @@ class PodcastStep:
             ctx.log,
             key=ctx.date,
             date=ctx.date,
+            title=f"Le Veilleur — {ctx.date}",
             sources=[s for s in sources.ok_sources if s.url not in covered],
             brief=DAILY_BRIEF,
         )
 
     def publish_episode(
-        self, log: BoundLogger, *, key: str, date: str, sources: list[ScrapedSource], brief: str
+        self,
+        log: BoundLogger,
+        *,
+        key: str,
+        date: str,
+        title: str,
+        sources: list[ScrapedSource],
+        brief: str,
     ) -> StepResult:
         """Produce one episode end to end. `key` names it (the run date, or the digest's week),
-        `date` is its publication date, `brief` tells the writer what the episode is."""
+        `date` is its publication date, `title` is what podcast apps show, `brief` tells
+        the writer what the episode is."""
         if not podcast_enabled():
             log.info("podcast disabled via env var")
             return StepResult()
@@ -146,7 +155,7 @@ class PodcastStep:
 
         episode = PodcastArtifact(
             date=date,
-            title=f"Le Veilleur — {key}",
+            title=title,
             audio_url=audio_url,
             duration_seconds=result.duration_seconds,
             cited_urls=_cited_urls(turns, script_sources),
