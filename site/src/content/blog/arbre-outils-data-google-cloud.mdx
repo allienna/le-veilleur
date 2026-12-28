@@ -1,0 +1,56 @@
+---
+title: "Quel outil data choisir sur Google Cloud ? L’arbre que je n’ai pas trouvé"
+date: 2026-12-28
+description: "Un étudiant m’a demandé une mindmap des outils data de Google Cloud et de leurs recoupements. Je n’ai rien trouvé de probant, alors je l’ai faite."
+themes: [Data, Architecture]
+image: arbre-outils-data-google-cloud.png
+---
+
+import DecisionTree from '../../components/DecisionTree.astro';
+
+« Existe-t-il une mindmap pour le choix des outils Google et identifier les recoupements entre les solutions pour faire les bons choix ? »
+
+C’est la question qu’un étudiant m’a posée pendant la formation Data Engineering on Google Cloud que j’animais.
+
+J’ai cherché. Rien de probant.
+
+Alors je l’ai faite. Elle part du besoin, pas du catalogue : de deux à cinq questions, et un outil au bout, souvent avec celui qu’on prend sinon.
+
+<DecisionTree />
+
+## On les confond souvent
+
+C’est l’autre moitié de la question : les recoupements. Quatre outils transforment des données, et ils n’ont pas la même place.
+
+| Outil | On écrit | À choisir si |
+|---|---|---|
+| [Dataform](#arbre/proc/elt/dataform) | Du SQL | Tout est déjà dans BigQuery |
+| [Dataflow](#arbre/proc/newpipe/dataflow) | Un pipeline Apache Beam | Le streaming est exigeant, ou l’équipe ne connaît pas Spark |
+| [Managed Spark](#arbre/proc/spark) | Du Spark | Le code existe déjà, ou l’équipe maîtrise Spark |
+| [Data Fusion](#arbre/proc/fusion) | Rien, on relie des blocs | L’équipe ne code pas, et les sources sont variées |
+
+Trois autres recopient une base de données, chacun à sa façon.
+
+| Outil | Quand | Vers |
+|---|---|---|
+| [Datastream](#arbre/ing/ds) | En continu, et ça dure | BigQuery ou Cloud Storage |
+| [Data Transfer](#arbre/ing/batch/dts) | À heure fixe | BigQuery |
+| [Database Migration](#arbre/ing/batch/dms) | Une fois, jusqu’à la bascule | Cloud SQL ou AlloyDB |
+
+Pour les autres hésitations, une question suffit souvent :
+
+- **[Pub/Sub](#arbre/ing/stream/pubsub) ou [Kafka](#arbre/ing/stream/kafka) ?** Kafka si l’écosystème existe déjà, Pub/Sub sinon.
+- **[Airflow](#arbre/orch/composer) ou [Workflows](#arbre/orch/workflows) ?** Des DAG complexes, ou un enchaînement léger d’API.
+- **[Data Studio](#arbre/ana/lstudio) ou [Looker](#arbre/ana/looker) ?** Un tableau de bord rapide, ou une seule définition de chaque indicateur.
+
+## Ce que l’arbre ne dit pas
+
+Un arbre oblige à choisir une feuille. Une vraie architecture en combine plusieurs : Pub/Sub pour ingérer, Dataflow pour transformer, BigQuery pour stocker, Looker pour restituer, Managed Service for Apache Airflow pour orchestrer le tout. Et les repères comme « très gros débit » ou « centaines de To » sont à ajuster à chaque contexte.
+
+Les noms bougent aussi. Dataproc s’appelle désormais [Managed Service for Apache Spark](https://docs.cloud.google.com/managed-spark/docs/release-notes), et Dataplex Universal Catalog est devenu Knowledge Catalog, qui [remplace Data Catalog](https://docs.cloud.google.com/knowledge-catalog/docs/release-notes). Côté IA, Vertex AI est devenu [Gemini platform](https://docs.cloud.google.com/gemini/platform/name-changes). L’arbre est à jour à la date de ce billet.
+
+## Sources
+
+- Google Cloud, [Notes de version de Managed Service for Apache Spark](https://docs.cloud.google.com/managed-spark/docs/release-notes), 2026
+- Google Cloud, [Notes de version de Knowledge Catalog](https://docs.cloud.google.com/knowledge-catalog/docs/release-notes), 2026
+- Google Cloud, [Les noms qui ont changé dans Gemini platform](https://docs.cloud.google.com/gemini/platform/name-changes), 2026
