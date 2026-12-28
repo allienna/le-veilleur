@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import tailwind from '@astrojs/tailwind';
 import { remarkArticleParts } from './remark-article-parts.mjs';
 import { remarkReadingTime } from './remark-reading-time.mjs';
+import { remarkUntrusted } from './untrusted-markdown.mjs';
 
 export default defineConfig({
   site: 'https://allienne.fr',
@@ -10,6 +11,6 @@ export default defineConfig({
   integrations: [mdx(), tailwind()],
   output: 'static',
   markdown: {
-    remarkPlugins: [remarkReadingTime, remarkArticleParts],
+    remarkPlugins: [remarkReadingTime, remarkArticleParts, remarkUntrusted],
   },
 });

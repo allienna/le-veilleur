@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { isSafeUrl } from '../../untrusted-markdown.mjs';
 
 // The parts of an article's markdown that the page lays out itself. `remark-article-parts.mjs`
 // takes the same parts out of the rendered body: the section names are a contract between the two
@@ -68,7 +69,8 @@ export function articleParts(body: string, fiches: CollectionEntry<'fiches'>[]):
 
   const source = (title: string, link: string): Source => {
     const fiche = byUrl.get(link);
-    const url = fiche?.data.canonical_url ?? originalUrl(link);
+    const target = fiche?.data.canonical_url ?? originalUrl(link);
+    const url = isSafeUrl(target) ? target : '#';
     return { title, url, site: siteOf(url), authors: fiche?.data.authors ?? [], fiche: fiche?.slug };
   };
 

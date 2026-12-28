@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import { marked } from 'marked';
 import Further from '../components/Further.astro';
 import Moon from '../components/Moon.astro';
 import Opening from '../components/Opening.astro';
@@ -9,6 +8,7 @@ import Signature from '../components/Signature.astro';
 import WeekMoons from '../components/WeekMoons.astro';
 import { articleParts, byline, typeset, withNotes } from '../lib/article';
 import { dayMonth, isoDate, nightOf, tagSlug, weekOf } from '../lib/night';
+import { renderUntrusted } from '../../untrusted-markdown.mjs';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -100,7 +100,7 @@ const mention = positions.length
                       </a>
                     </p>
                   </div>
-                  <div class="analysis" set:html={typeset(await marked.parse(source.analysis))} />
+                  <div class="analysis" set:html={typeset(await renderUntrusted(source.analysis))} />
                 </div>
               ))}
             </>
