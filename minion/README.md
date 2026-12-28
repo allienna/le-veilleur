@@ -17,7 +17,7 @@ uv run python -m minion run --date 2026-09-01   # defaults to today
 | 3 | `validate_input` | Empty mailbox → graceful `skipped/no_sources`. Otherwise require ≥5 sources OK **and** ≥50% of candidates — or ≥30 sources OK regardless of the fraction. |
 | 4 | `archive` | Write every OK source (URL, title, theme hint, 1 500-character excerpt) to a private GCS bucket, cited or not, as raw material for the digests. Before `generate`, so a failed day is still remembered. Non-blocking: soft-fails to a warning. |
 | 5 | `assemble` | Drop sources an earlier article already covered (same final URL or title, read from the site's `knowledge.json`), de-duplicate by title (syndication guard) and trim to the input-token budget. |
-| 6 | `generate` | `claude -p "/generate <context.json>"`, with the last 90 days of articles as memory so it can point back to one → one JSON artefact: theme, frontmatter, body, LinkedIn post, image prompt. |
+| 6 | `generate` | `claude -p` with the `/generate` spec, with the last 90 days of articles as memory so it can point back to one → one JSON artefact: theme, frontmatter, body, LinkedIn post, image prompt. |
 | 7 | `validate_output` | The deterministic gate of record: length caps, frontmatter completeness, and the copyright rules. Failures are fed back and `/generate` is re-invoked. |
 | 8 | `imagen` | Imagen 4 Fast via the Gemini API → PNG. On a moderation block: one softened rewrite, then ship without an image. |
 | 9 | `github` | Commit the image, the article markdown and the LinkedIn post through the GitHub Contents API. |
@@ -36,7 +36,7 @@ uv run python -m minion digest --week 2026-W51 --dry-run out/   # writes locally
 
 `digest/` is a second, shorter sequence over the same adapters, outside `STEP_ORDER`: load the week's
 articles and fiches from `knowledge.json` and its uncited sources from the intake archive, write the
-article with `claude -p "/digest"`, validate it like a daily one (« cette semaine » allowed, links to
+article with the `/digest` spec, validate it like a daily one (« cette semaine » allowed, links to
 any of the week's articles), commit it to the `digests` collection, then produce its episode. Only the
 article is essential: the archive, the image and the audio each cost a warning at most.
 
@@ -81,7 +81,7 @@ docker buildx build --platform linux/amd64 -t le-veilleur-minion:dev minion/
 ../scripts/image-smoke.sh le-veilleur-minion:dev
 ```
 
-Two container invariants worth remembering: the image runs as a **non-root** user (`claude -p
---permission-mode bypassPermissions` refuses to run as root), and the Cloud Run Job needs
-**1Gi** of memory — 512Mi OOM-kills mid-`generate` and leaves no trace, because nothing runs on
-SIGKILL.
+Two container invariants worth remembering: the image runs as a **non-root** user, since the
+model reads pages written by strangers (`src/minion/claude_cli.py` sets what it may do), and the
+Cloud Run Job needs **1Gi** of memory — 512Mi OOM-kills mid-`generate` and leaves no trace, because
+nothing runs on SIGKILL.

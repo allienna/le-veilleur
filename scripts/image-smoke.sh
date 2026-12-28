@@ -41,6 +41,12 @@ run "python -m minion --help >/dev/null && echo 'minion --help ok'"
 echo ">> notebook of positions packaged"
 run "python -c 'from minion.voice import load_positions; load_positions()' && echo 'positions ok'"
 
+echo ">> command specs load"
+run "python -c 'from minion.claude_cli import load_command as load; load(\"generate\"); load(\"digest\")' && echo 'specs ok'"
+
+echo ">> the model cannot run, fetch, write or read outside its directory"
+docker run --rm -i --entrypoint python "$IMAGE" - < "$(dirname "$0")/tool_limit_smoke.py"
+
 echo ">> running as non-root"
 run "test \"\$(id -u)\" != '0' && echo \"uid=\$(id -u) ($(whoami 2>/dev/null || echo minion))\""
 

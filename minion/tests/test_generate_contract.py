@@ -97,7 +97,7 @@ def test_spec_documents_memory_and_its_limits() -> None:
     for field in MemoryEntry.model_fields:
         assert f'"{field}"' in spec, f"memory field {field!r} missing from the spec's input shape"
     for field in BackgroundFiche.model_fields:
-        assert f'"{field}"' in spec, f"background field {field!r} missing from the spec"
+        assert f"`{field}`" in spec, f"background field {field!r} missing from the spec"
     assert '"background_file"' in spec
     assert f"**0 to {config.MAX_BACKLINKS} rappels" in spec
 

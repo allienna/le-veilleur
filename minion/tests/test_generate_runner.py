@@ -13,8 +13,7 @@ from typing import Any
 
 import pytest
 
-from minion import secrets
-from minion.generate import runner as runner_mod
+from minion import claude_cli, secrets
 from minion.generate.models import AssembledContext, ContextSource
 from minion.generate.ports import GenerateTransportError
 from minion.generate.runner import ClaudeGenerateRunner
@@ -45,18 +44,17 @@ def _capture(monkeypatch: pytest.MonkeyPatch, result: Any) -> dict[str, Any]:
 
     def fake_run(argv: list[str], **kwargs: Any) -> Any:
         captured["argv"] = argv
-        captured["env"] = kwargs.get("env", {})
-        # Read the temp context file before the runner's finally-unlink removes it.
-        ctx_arg = next(a for a in argv if a.startswith("/generate "))
-        with open(ctx_arg.split(" ", 1)[1], encoding="utf-8") as handle:
-            captured["payload"] = json.load(handle)
+        captured["env"] = kwargs["env"]
+        captured["cwd"] = kwargs["cwd"]
+        captured["payload"] = json.loads(kwargs["input"])
+        # Read before the runner removes the call's directory.
         if background := captured["payload"]["background_file"]:
-            captured["background"] = Path(background).read_text(encoding="utf-8").splitlines()
+            captured["background"] = Path(background).read_text(encoding="utf-8")
         if isinstance(result, Exception):
             raise result
         return result
 
-    monkeypatch.setattr(runner_mod.subprocess, "run", fake_run)
+    monkeypatch.setattr(claude_cli.subprocess, "run", fake_run)
     return captured
 
 
@@ -96,11 +94,11 @@ def test_non_numeric_cost_degrades_to_none(monkeypatch: pytest.MonkeyPatch) -> N
     assert invocation.tokens is None
 
 
-def test_argv_carries_generate_and_bypass_permissions(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_sends_the_spec_and_no_tool_without_background(monkeypatch: pytest.MonkeyPatch) -> None:
     cap = _capture(monkeypatch, _Completed(returncode=0, stdout="{}"))
     ClaudeGenerateRunner().invoke(CONTEXT, [])
-    assert "--permission-mode" in cap["argv"] and "bypassPermissions" in cap["argv"]
-    assert any(a.startswith("/generate ") for a in cap["argv"])
+    assert cap["argv"][2].startswith("# /generate")
+    assert cap["argv"][cap["argv"].index("--tools") + 1] == ""
 
 
 def test_env_has_oauth_and_no_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -110,14 +108,14 @@ def test_env_has_oauth_and_no_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "ANTHROPIC_API_KEY" not in cap["env"]
 
 
-def test_feedback_forwarded_into_context_file(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_feedback_forwarded_into_the_payload(monkeypatch: pytest.MonkeyPatch) -> None:
     cap = _capture(monkeypatch, _Completed(returncode=0, stdout="{}"))
     ClaudeGenerateRunner().invoke(CONTEXT, ["fix the linkedin length", "add attribution"])
     assert cap["payload"]["feedback"] == ["fix the linkedin length", "add attribution"]
     assert cap["payload"]["sources"][0]["url"] == "https://s.io/1"
 
 
-def test_recent_history_forwarded_into_context_file(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_recent_history_forwarded_into_the_payload(monkeypatch: pytest.MonkeyPatch) -> None:
     cap = _capture(monkeypatch, _Completed(returncode=0, stdout="{}"))
     history = [RecentArticle(date="2026-09-08", title="Hier", themes=["IA"])]
     ClaudeGenerateRunner().invoke(CONTEXT, [], history)
@@ -140,9 +138,11 @@ def test_background_is_a_searchable_file_removed_afterwards(
     )
     cap = _capture(monkeypatch, _Completed(returncode=0, stdout="{}"))
     ClaudeGenerateRunner().invoke(CONTEXT.model_copy(update={"background": [fiche] * 2}), [])
-    assert [json.loads(line) for line in cap["background"]] == [fiche.model_dump()] * 2
-    assert "Été" in cap["background"][0]  # accents unescaped, or a French grep finds nothing
-    assert not Path(cap["payload"]["background_file"]).exists()
+    assert cap["background"].count("title: Été\n") == 2  # unescaped, or a French search fails
+    assert cap["argv"][cap["argv"].index("--tools") + 1] == "Read,Grep"
+    background = Path(cap["payload"]["background_file"])
+    assert background.parent == cap["cwd"]  # the model reads nothing outside its directory
+    assert not cap["cwd"].exists()
 
 
 def test_no_background_gives_a_null_path(monkeypatch: pytest.MonkeyPatch) -> None:

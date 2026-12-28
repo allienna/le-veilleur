@@ -2,16 +2,13 @@
 
 from __future__ import annotations
 
-import json
-import os
-
 import pytest
 
 from minion.ingest.models import ScrapedSource, SourceOutcome
 from minion.podcast.ports import PodcastGenerationError, PodcastScriptParseError, ScriptTurn
 from minion.podcast.script import (  # pyright: ignore[reportPrivateUsage]
+    _excerpts,
     _parse_turns,
-    _write_sources,
 )
 
 
@@ -48,16 +45,11 @@ def test_malformed_turn_still_raises() -> None:
         _parse_turns('[{"speaker": "C", "text": "x", "sources": [0]}]')
 
 
-def test_context_file_numbers_sources_from_zero() -> None:
-    path = _write_sources(
+def test_payload_numbers_sources_from_zero() -> None:
+    payload = _excerpts(
         [
             ScrapedSource(url="https://a.io", outcome=SourceOutcome.ok, title="A", markdown="m"),
             ScrapedSource(url="https://b.io", outcome=SourceOutcome.ok, markdown="m"),
         ]
     )
-    try:
-        with open(path, encoding="utf-8") as handle:
-            payload = json.load(handle)
-    finally:
-        os.unlink(path)
     assert [(e["id"], e["url"]) for e in payload] == [(0, "https://a.io"), (1, "https://b.io")]

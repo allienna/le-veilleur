@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "minion/**"
+      - "scripts/tool_limit_smoke.py"
       - ".github/workflows/build-minion.yml"
   pull_request:
     paths:
       - "minion/**"
+      - "scripts/tool_limit_smoke.py"
       - ".github/workflows/build-minion.yml"
 
 jobs:
@@ -35,3 +37,10 @@ jobs:
       # The gated `-m integration` tests are deselected by default.
       - name: Pytest
         run: uv run pytest
+      # The limits on the model are flags of the `claude` CLI: replay forbidden calls against the
+      # version the image pins. A local fake model answers, so this needs no token either.
+      - name: Tool limit
+        run: |
+          version=$(sed -n 's/^ARG CLAUDE_CODE_VERSION=//p' Dockerfile)
+          npm install -g "@anthropic-ai/claude-code@${version:?}"
+          uv run python ../scripts/tool_limit_smoke.py

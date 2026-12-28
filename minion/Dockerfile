@@ -29,6 +29,10 @@ RUN uv sync --frozen --no-dev --no-editable
 # ─── Stage 2: runtime (Python + Node 20 + claude-code + git) ──────────────────────────────
 FROM python:3.12-slim
 
+# Pinned: the limits on the model (src/minion/claude_cli.py) are flags of this CLI. Bump it with
+# scripts/image-smoke.sh, which replays forbidden tool calls against it.
+ARG CLAUDE_CODE_VERSION=2.1.358
+
 # System deps + Node 20 (NodeSource) + the Claude Code CLI the agentic steps need.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git curl ca-certificates gnupg \
@@ -39,7 +43,7 @@ RUN apt-get update \
        > /etc/apt/sources.list.d/nodesource.list \
     && apt-get update \
     && apt-get install -y --no-install-recommends nodejs \
-    && npm install -g @anthropic-ai/claude-code \
+    && npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
     && apt-get purge -y gnupg \
     && apt-get autoremove -y \
     && apt-get clean \
@@ -52,7 +56,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 ENV GRPC_VERBOSITY=ERROR \
     GLOG_minloglevel=2
 
-# Run as non-root: `claude -p --permission-mode bypassPermissions` refuses to run as root/sudo.
+# Run as non-root: the model reads pages written by strangers, and root would widen any escape.
 # A dedicated unprivileged user with a writable HOME (for claude's config/state) is required.
 RUN useradd --create-home --uid 1000 minion
 USER minion
@@ -65,7 +69,7 @@ WORKDIR /home/minion
 # broke /generate (2026-10-10: EACCES on mkdir ~/.claude/session-env, run failed unparseable).
 RUN mkdir -p /home/minion/.claude
 
-# Install the `/generate` slash command so `claude -p "/generate"` resolves for the `minion` user.
+# Install the command specs where `claude_cli.load_command` looks for them.
 # It is vendored at minion/.claude/commands/generate.md — the runtime literally executes this
 # versioned spec, so it ships with the image rather than being fetched at run time.
 COPY --chown=minion:minion .claude/commands/ /home/minion/.claude/commands/
