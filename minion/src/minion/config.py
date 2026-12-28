@@ -147,19 +147,9 @@ INTAKE_UNAVAILABLE_WARNING: str = "intake_archive_unavailable"
 # authenticates via this; ANTHROPIC_API_KEY is stripped from its env.
 ANTHROPIC_OAUTH_TOKEN_SECRET: str = "anthropic-oauth-token"
 
-# The agentic invocation. `/generate` is vendored at .claude/commands/generate.md and copied
-# into the image, so the runtime executes a spec that ships with it.
-CLAUDE_CMD: tuple[str, ...] = (
-    "claude",
-    "-p",
-    "/generate",
-    "--permission-mode",
-    "bypassPermissions",
-    # JSON envelope on stdout so the runner can read `total_cost_usd` + `usage` alongside the
-    # artefact `result`, which is what the run logs report as cost/tokens.
-    "--output-format",
-    "json",
-)
+# Longest line of the file of past fiches the model searches: its `Grep` replaces longer ones (about
+# 500 characters) by « [Omitted long matching line] ». How `claude` is started: `claude_cli.py`.
+FICHES_LINE_CHARS: int = 300
 CLAUDE_TIMEOUT: timedelta = timedelta(minutes=8)  # ~4 min typical, 8 is the ceiling
 CLAUDE_BACKOFF_BASE: timedelta = timedelta(seconds=2)  # transport-retry backoff unit
 # Retry budget is bounded by the 20-minute hard run timeout: a real `/generate` on a

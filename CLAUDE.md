@@ -119,8 +119,15 @@ style` log line (`generate/style.py`), never enforced; `unbackedFirstPerson` sho
 `claude` subprocess strips it and injects `CLAUDE_CODE_OAUTH_TOKEN` instead. The API-key path is a
 documented break-glass (`infra/RUNBOOK.md` §3c), not a toggle.
 
-**Two container facts that cost a day each to learn:** the image must run as a **non-root** user
-(`claude -p --permission-mode bypassPermissions` refuses root), and the Job needs **1Gi** of memory
+**What the model may do is set in one place, `minion/src/minion/claude_cli.py`.** It reads pages
+written by strangers, so it gets no tool, or `Read` and `Grep` in a fresh directory when there are past
+fiches to search: no shell, no network, no writing. Never start `claude` elsewhere, never add a tool
+that runs or fetches. The context goes through stdin with `@` escaped, because an `@/path` in a source
+would attach that file. The CLI is pinned in the Dockerfile; `scripts/tool_limit_smoke.py` replays
+forbidden calls against it.
+
+**Two container facts that cost a day each to learn:** the image runs as a **non-root** user whose
+`~/.claude` must be writable, and the Job needs **1Gi** of memory
 (512Mi OOM-kills mid-`generate` and leaves no trace, because nothing runs on SIGKILL).
 
 **No database.** Run state is in-process; the durable trace is Cloud Logging and the artefacts are

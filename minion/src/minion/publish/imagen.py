@@ -21,21 +21,20 @@ OAuth-only env as `/generate` (`CLAUDE_CODE_OAUTH_TOKEN` injected, `ANTHROPIC_AP
 
 from __future__ import annotations
 
-import os
-import subprocess
 from importlib.resources import files
 
 from google import genai
 from google.genai.types import GenerateContentConfig, ImageConfig, Part
 
 from minion import config, secrets
+from minion.claude_cli import run_claude, workspace
 from minion.publish.ports import ImagenBlockedError
 
 _REWRITE_INSTRUCTION = (
     "You are refining an image-generation prompt that a safety filter rejected. Rewrite it to be "
     "softer, gentler, and unambiguously safe-for-work while keeping the same subject and the "
     "Le Veilleur owl mascot. Reply with ONLY the rewritten prompt, no preamble.\n\n"
-    "Rejection reason: {reason}\nOriginal prompt: {prompt}"
+    "The JSON document below holds the rejection reason and the original prompt."
 )
 
 
@@ -73,26 +72,18 @@ class GeminiImageGenerator:
         raise ImagenBlockedError("Model returned no usable image (safety filter, empty, or quota)")
 
 
-def _build_env() -> dict[str, str]:
-    """Inherit env minus `ANTHROPIC_API_KEY`, then inject `CLAUDE_CODE_OAUTH_TOKEN`."""
-    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
-    env["CLAUDE_CODE_OAUTH_TOKEN"] = secrets.require(config.ANTHROPIC_OAUTH_TOKEN_SECRET)
-    return env
-
-
 class ClaudePromptRewriter:
     """`PromptRewriter` over a one-shot `claude -p` subprocess (OAuth-only env)."""
 
     def soften(self, prompt: str, reason: str) -> str:
-        instruction = _REWRITE_INSTRUCTION.format(reason=reason, prompt=prompt)
-        result = subprocess.run(
-            ["claude", "-p", instruction, "--permission-mode", "bypassPermissions"],
-            capture_output=True,
-            text=True,
-            timeout=config.CLAUDE_TIMEOUT.total_seconds(),
-            env=_build_env(),
-            check=False,
-        )
+        with workspace() as directory:
+            result = run_claude(
+                _REWRITE_INSTRUCTION,
+                {"reason": reason, "prompt": prompt},
+                cwd=directory,
+                timeout=config.CLAUDE_TIMEOUT,
+                output_format="text",
+            )
         rewritten = result.stdout.strip()
         # A failed rewrite is non-fatal: fall back to the original prompt so the step can still
         # retry Imagen once before giving up on the image.
