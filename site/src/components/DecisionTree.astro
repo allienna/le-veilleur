@@ -1,0 +1,1114 @@
+---
+// The Google Cloud data products decision tree, as the map of a night tram: each question is a fork, each
+// product a stop, and the owl drives from one to the next, lighting the way. The map is a picture and a
+// shortcut for the mouse: the buttons and the search say the same to everyone. Without JavaScript, the
+// whole tree is written out instead. Each step has its own address (#arbre/stock/oltp), so a post can
+// link to a branch.
+import Owl from './Owl.astro';
+import { ROOT, isProduct, productOf, questions } from '../lib/gcp-data-tree';
+import { HEIGHT, WIDTH, keyOf, pathOf, stepAt, steps, stops, tracks } from '../lib/tree-map';
+
+const escape = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const hashOf = (path: string[]) => `#arbre/${path.join('/')}`;
+
+function branch(id: string, path: string[]): string {
+  const items = questions[id].o.map(([label, next]) => {
+    const here = [...path, keyOf(next)];
+    if (isProduct(next)) {
+      return `<li>${escape(label)} → <a href="${hashOf(here)}">${escape(productOf(next).name)}</a></li>`;
+    }
+    return `<li>${escape(label)}<p class="gt-q">${escape(questions[next].q)}</p>${branch(next, here)}</li>`;
+  });
+  return `<ul>${items.join('')}</ul>`;
+}
+
+const tree = `<p class="gt-q gt-root">${escape(questions[ROOT].q)}</p>${branch(ROOT, [])}`;
+
+const depot = stepAt.get('')!;
+const forks = steps.filter(({ id }) => id !== ROOT && !isProduct(id));
+const products = steps.filter(({ id }) => isProduct(id));
+---
+
+<div class="gcp-tree" id="arbre">
+  <div class="gt-app night" hidden>
+    <div class="gt-map" aria-hidden="true">
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
+        <defs>
+          <radialGradient id="gt-glow">
+            <stop offset="0" stop-color="#ffb224" stop-opacity="0.45"></stop>
+            <stop offset="1" stop-color="#ffb224" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        {tracks.map(({ address, points }) => <path class="gt-track" data-at={address} d={pathOf(points)} />)}
+        <path class="gt-hint"></path>
+        <path class="gt-way"></path>
+        {stops
+          .filter((stop) => stop.length > 1)
+          .map((stop) => (
+            <rect class="gt-change" data-at={stop.map(({ address }) => address).join(' ')} x={stop[0].x - 10} y={stop[0].y - 10} width="20" height="52" rx="10" />
+          ))}
+        <circle class="gt-depot" cx={depot.x} cy={depot.y} r="12"></circle>
+        {products.map(({ address, x, y }) => <circle class="gt-stop" data-at={address} cx={x} cy={y} r="6" />)}
+        {forks.map(({ address, x, y }) => <path class="gt-fork" data-at={address} d={`M${x} ${y - 8}l8 8-8 8-8-8Z`} />)}
+        {forks
+          .filter(({ parent }) => parent === '')
+          .map(({ address, label, y }) => <text class="gt-line" data-at={address} x="148" y={y - 10}>{label}</text>)}
+        {stops.map((stop) => <text class="gt-name" data-at={stop.map(({ address }) => address).join(' ')}>{stop[0].label}</text>)}
+        {forks.map(({ address, label }) => <text class="gt-name gt-fork-name" data-at={address}>{label}</text>)}
+        <g class="gt-tram">
+          <circle r="58" cy="-14" fill="url(#gt-glow)"></circle>
+          <g class="gt-car">
+            <rect class="gt-body" x="-27" y="-39" width="54" height="34" rx="9"></rect>
+            <rect class="gt-window" x="-21" y="-34" width="42" height="19" rx="4"></rect>
+            <circle class="gt-wheel" cx="-14" cy="-4" r="4.5"></circle>
+            <circle class="gt-wheel" cx="14" cy="-4" r="4.5"></circle>
+            <g transform="translate(-14 -44)"><Owl size={28} /></g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="gt-legend" aria-hidden="true">
+      <span>Réponds, le hibou conduit.</span>
+      <span><svg viewBox="0 0 16 16"><path class="gt-fork lit" d="M8 0l8 8-8 8-8-8Z"></path></svg>une question</span>
+      <span><svg viewBox="0 0 16 16"><circle class="gt-stop ahead" cx="8" cy="8" r="6"></circle></svg>un outil</span>
+      <span><svg viewBox="0 0 16 28"><rect class="gt-change ahead" x="1.5" y="1.5" width="13" height="25" rx="6.5"></rect></svg>un outil où mènent deux chemins</span>
+    </p>
+    <div class="gt-panel">
+      <div class="gt-modes">
+        <button type="button" data-mode="walk" aria-pressed="true">Me laisser guider</button>
+        <button type="button" data-mode="search" aria-pressed="false">Chercher un outil</button>
+      </div>
+      <div class="gt-search" hidden>
+        <label for="gt-words">Un nom, même ancien, ou un besoin</label>
+        <input id="gt-words" type="search" placeholder="Dataproc, tableau de bord…" autocomplete="off" spellcheck="false" />
+        <p class="gt-count" role="status"></p>
+        <p class="gt-tries">
+          {['tableau de bord', 'chatbot', 'copier Oracle', 'temps réel', 'Dataproc'].map((words) => <button type="button" data-try={words}>{words}</button>)}
+        </p>
+        <div class="gt-found"></div>
+      </div>
+      <div class="gt-walk">
+        <ol class="gt-crumbs" aria-label="Tes réponses"></ol>
+        <div class="gt-stage"></div>
+        <div class="gt-actions">
+          <button type="button" data-action="results" hidden>← Résultats de la recherche</button>
+          <button type="button" data-action="back">← Retour</button>
+          <button type="button" data-action="reset">Recommencer</button>
+          <button type="button" data-action="copy">Copier le lien de cette étape</button>
+          <span class="gt-copied" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <noscript><div class="gt-tree" set:html={tree} /></noscript>
+</div>
+
+<script>
+  import { DOCS, ROOT, isProduct, nbsp, productOf, products, questions, type Product } from '../lib/gcp-data-tree';
+  import {
+    HEIGHT,
+    WIDTH,
+    addressOf,
+    isWithin,
+    keyOf,
+    lengthOf,
+    pathOf,
+    pointAt,
+    rivals,
+    route,
+    search,
+    stepAt,
+    steps,
+    type Step,
+  } from '../lib/tree-map';
+
+  const box = document.querySelector<HTMLElement>('.gcp-tree');
+  if (box) {
+    const app = box.querySelector<HTMLElement>('.gt-app')!;
+    const map = box.querySelector<SVGSVGElement>('.gt-map svg')!;
+    const tram = map.querySelector<SVGGElement>('.gt-tram')!;
+    const way = map.querySelector<SVGPathElement>('.gt-way')!;
+    const hinted = map.querySelector<SVGPathElement>('.gt-hint')!;
+    // A stop where two lines meet has two addresses.
+    const drawn = [...map.querySelectorAll<SVGElement>('[data-at]')].map((node) => ({ node, ats: node.dataset.at!.split(' ') }));
+    const names = drawn.filter(({ node }) => node.matches('.gt-name'));
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const crumbs = box.querySelector<HTMLElement>('.gt-crumbs')!;
+    const stage = box.querySelector<HTMLElement>('.gt-stage')!;
+    const back = box.querySelector<HTMLButtonElement>('[data-action="back"]')!;
+    const reset = box.querySelector<HTMLButtonElement>('[data-action="reset"]')!;
+    const results = box.querySelector<HTMLButtonElement>('[data-action="results"]')!;
+    const copied = box.querySelector<HTMLElement>('.gt-copied')!;
+    const legend = box.querySelector<HTMLElement>('.gt-legend')!;
+    const tries = box.querySelector<HTMLElement>('.gt-tries')!;
+    const modes = [...box.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+    const walkPane = box.querySelector<HTMLElement>('.gt-walk')!;
+    const searchPane = box.querySelector<HTMLElement>('.gt-search')!;
+    const words = box.querySelector<HTMLInputElement>('#gt-words')!;
+    const count = box.querySelector<HTMLElement>('.gt-count')!;
+    const found = box.querySelector<HTMLElement>('.gt-found')!;
+    /** Whether this step was reached from the results of a search. */
+    let searched = false;
+    let path: { label: string; next: string }[] = [];
+
+    const el = (tag: string, className?: string, text?: string) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = nbsp(text);
+      return node;
+    };
+    const current = () => path.at(-1)?.next ?? ROOT;
+    const address = () => path.map((step) => keyOf(step.next)).join('/');
+    const hash = () => (path.length ? `#arbre/${address()}` : '#arbre');
+
+    const linkTo = (to: string, text: string) => {
+      const link = el('a', '', text) as HTMLAnchorElement;
+      link.href = `#arbre/${to}`;
+      return link;
+    };
+
+    /** The products named in « Sinon », with where they stand on the map. */
+    const alternatives = (product: Product) =>
+      (product.alt ?? []).flatMap(([words, key]) => {
+        const to = addressOf(key, address());
+        return to ? [{ words, to }] : [];
+      });
+
+    /** « Sinon », each product it names linked to its own step. */
+    function instead(product: Product) {
+      const line = el('dd');
+      let rest = product.instead;
+      for (const { words, to } of alternatives(product)) {
+        const start = rest.indexOf(words);
+        if (start < 0) continue;
+        line.append(nbsp(rest.slice(0, start)), linkTo(to, words));
+        rest = rest.slice(start + words.length);
+      }
+      line.append(nbsp(rest));
+      return line;
+    }
+
+    /** Two products side by side: the question that parts them, then the answer and the use of each. */
+    function comparison(own: Product) {
+      const choices = rivals(address());
+      const section = el('section', 'gt-rivals');
+      if (!choices.length) return section;
+      section.append(el('h3', '', 'Tu hésites ?'));
+      for (const choice of choices) {
+        const other = products[choice.key];
+        const versus = el('div', 'gt-versus');
+        versus.append(el('p', 'gt-parting', choice.question));
+        for (const [answer, product, to] of [
+          [choice.here, own, undefined],
+          [choice.there, other, choice.to],
+        ] as const) {
+          const side = el('div', to ? 'gt-side' : 'gt-side own');
+          const name = el('p', 'gt-name');
+          name.append(to ? linkTo(to, product.name) : nbsp(product.name));
+          side.append(el('p', 'gt-answer', answer), name, el('p', 'gt-use', product.bestFor));
+          versus.append(side);
+        }
+        section.append(versus);
+      }
+      return section;
+    }
+
+    const STATES = ['lit', 'here', 'ahead', 'other', 'found', 'hinted', 'pointed'] as const;
+    /** Gives each thing on the map the states that hold for one of its addresses. */
+    function mark(states: Partial<Record<(typeof STATES)[number], (at: string) => boolean>>) {
+      for (const { node, ats } of drawn) {
+        for (const state of STATES) node.classList.toggle(state, ats.some((at) => states[state]?.(at)));
+      }
+      hinted.removeAttribute('d');
+    }
+
+    function light(jump: boolean) {
+      const here = address();
+      const step = stepAt.get(here)!;
+      const others = isProduct(step.id) ? [...alternatives(productOf(step.id)), ...rivals(here)].map(({ to }) => to) : [];
+      mark({
+        lit: (at) => isWithin(here, at),
+        here: (at) => at === here,
+        ahead: (at) => isWithin(at, here),
+        other: (at) => at !== here && others.includes(at),
+      });
+      drive(here, jump);
+    }
+
+    /** Shows where an answer leads, before it is given. */
+    function hint(to?: string) {
+      for (const { node, ats } of drawn) node.classList.toggle('hinted', to !== undefined && ats.some((at) => isWithin(at, to)));
+      if (to === undefined) hinted.removeAttribute('d');
+      else hinted.setAttribute('d', pathOf(route(to)));
+    }
+
+    /** Narrower than this, the names of the whole map are too small to read. */
+    const NARROW = 672;
+    /** Size of the names on a narrow map, and of a letter compared to it. */
+    const NAME = 12.5;
+    const LETTER = 0.6;
+    type Frame = [x: number, y: number, width: number, height: number];
+    const WHOLE: Frame = [0, 0, WIDTH, HEIGHT];
+    const ratio = HEIGHT / WIDTH;
+    /** How much of the window's height a wide map may take, at the depot and on the way. */
+    const [START, RIDE] = [0.66, 0.5];
+    const within = (value: number, room: number) => Math.max(0, Math.min(room, value));
+
+    /** The whole map, or on a low window what lets it be seen with the question under it. */
+    function wideFrame(to: string, width: number): Frame {
+      const height = Math.max(240, innerHeight * (to ? RIDE : START));
+      if (height >= width * ratio) return WHOLE;
+      if (!to) {
+        const wide = (HEIGHT * width) / height;
+        return [(WIDTH - wide) / 2, 0, wide, HEIGHT];
+      }
+      const seen = (height * WIDTH) / width;
+      const rows = [stepAt.get(to)!, ...steps.filter(({ parent }) => parent === to)].map(({ y }) => y);
+      return [0, within((Math.min(...rows) + Math.max(...rows) - seen) / 2, HEIGHT - seen), WIDTH, seen];
+    }
+
+    /**
+     * Writes the names for this step, and says which part of the map to show. A wide map shows
+     * everything the window has room for. A narrow one starts with the seven lines, then keeps to the tram and names the stops
+     * ahead, over and under the track in turn so that they stay clear of each other.
+     */
+    function frameFor(to: string): Frame {
+      const width = map.clientWidth;
+      const narrow = width < NARROW;
+      map.dataset.view = !narrow ? 'whole' : to ? 'near' : 'far';
+      const put = (name: Element, x: number, y: number, anchor: string) => {
+        name.setAttribute('x', String(x));
+        name.setAttribute('y', String(y));
+        name.setAttribute('text-anchor', anchor);
+      };
+      const size = (frame: number) => (NAME * frame) / width;
+      if (!narrow || !to) {
+        map.style.setProperty('--gt-name', narrow ? `${size(WIDTH)}px` : '15px');
+        for (const { node, ats } of names) {
+          const { x, y } = stepAt.get(ats[0])!;
+          if (ats.length > 1) put(node, x + 32, y + 21, 'start');
+          else put(node, x, y + 20, 'middle');
+        }
+        return narrow ? WHOLE : wideFrame(to, width);
+      }
+      const step = stepAt.get(to)!;
+      const arrived = isProduct(step.id);
+      const next = arrived ? [step] : steps.filter(({ parent }) => parent === to);
+      const named = next.filter(({ id }) => isProduct(id));
+      const left = step.x - 45;
+      let wide = WIDTH / 2;
+      const half = ({ id, label }: Step) => (label.length * LETTER * size(wide)) / (isProduct(id) ? 2 : 1);
+      if (!arrived) for (let i = 0; i < 6; i++) wide = Math.max(wide, ...next.map((stop) => stop.x + half(stop) + 8 - left));
+      const font = size(wide);
+      map.style.setProperty('--gt-name', `${font}px`);
+      // Where two lines meet, the name goes on the free side; the others alternate from there.
+      const twin = (stop: Step) => names.find(({ ats }) => ats.includes(stop.address))!.ats;
+      const meeting = named.findIndex((stop) => twin(stop).length > 1);
+      const over = meeting >= 0 && twin(named[meeting])[0] === named[meeting].address;
+      for (const { node, ats } of names) {
+        const index = named.findIndex(({ address: at }) => ats.includes(at));
+        const fork = next.find(({ address: at, id }) => !isProduct(id) && at === ats[0]);
+        node.classList.toggle('named', index >= 0 || !!fork);
+        // The next forks are close to the tram: their names start beside it, on their own side of its track.
+        if (fork) put(node, fork.x - 8, fork.y < step.y ? fork.y - 14 : fork.y + 12 + font * 0.8, 'start');
+        if (index < 0) continue;
+        const { x, y } = named[index];
+        if (arrived && ats.length > 1) put(node, x + 34, y + (over ? 16 : -16) + font * 0.35, 'start');
+        else if (!arrived && (meeting < 0 ? index % 2 === 1 : ((index - meeting) % 2 === 0) === over)) put(node, x, y - 14, 'middle');
+        else put(node, x, y + 12 + font * 0.8, 'middle');
+      }
+      // The last names need a little more room than the map has.
+      return [
+        within(arrived ? step.x - wide / 2 : left, WIDTH + 30 - wide),
+        within(step.y - (wide * ratio) / 2, HEIGHT + 20 - wide * ratio),
+        wide,
+        wide * ratio,
+      ];
+    }
+
+    // The tram: the way it is on, how far it has gone, and the part of the map in view.
+    let line = '';
+    let gone = 0;
+    let frame = WHOLE;
+    let ride = 0;
+
+    function place(on: string, distance: number, view: Frame) {
+      [line, gone, frame] = [on, distance, view];
+      const points = route(on);
+      const [x, y] = pointAt(points, distance);
+      tram.setAttribute('transform', `translate(${x} ${y})`);
+      way.setAttribute('d', pathOf(points));
+      way.setAttribute('stroke-dasharray', `${distance} 9999`);
+      map.setAttribute('viewBox', view.join(' '));
+    }
+
+    /** Drives to a step from wherever the tram is: back to where the two ways part, then on. */
+    function drive(to: string, jump = false) {
+      cancelAnimationFrame(ride);
+      const view = frameFor(to);
+      const goal = lengthOf(route(to));
+      if (jump || still.matches) return place(to, goal, view);
+      const [from, start, first] = [line, gone, frame];
+      const [old, keys] = [from.split('/'), to.split('/')];
+      let shared = 0;
+      while (shared < keys.length && keys[shared] === old[shared]) shared++;
+      const parting = Math.min(start, lengthOf(route(keys.slice(0, shared).join('/'))));
+      const back = start - parting;
+      const total = back + goal - parting;
+      const time = Math.min(2600, 350 + total * 3);
+      let began: number | undefined;
+      const roll = (now: number) => {
+        began ??= now;
+        const done = Math.min(1, (now - began) / time);
+        const eased = done < 0.5 ? 2 * done * done : 1 - 2 * (1 - done) * (1 - done);
+        const run = total * eased;
+        const seen = first.map((value, i) => value + (view[i] - value) * eased) as Frame;
+        // The map takes its new height at once: the answers must not move under the pointer.
+        seen[3] = (seen[2] * view[3]) / view[2];
+        if (run < back) place(from, start - run, seen);
+        else place(to, parting + run - back, seen);
+        if (done < 1) ride = requestAnimationFrame(roll);
+      };
+      ride = requestAnimationFrame(roll);
+    }
+
+    /** `jump` puts the tram there at once: the reader has not asked for a ride. */
+    function render(jump = false) {
+      const id = current();
+      show('walk');
+      crumbs.replaceChildren(
+        ...path.map((step, index) => {
+          const item = el('li');
+          const button = el('button', '', step.label) as HTMLButtonElement;
+          button.type = 'button';
+          button.title = 'Changer cette réponse';
+          button.addEventListener('click', () => {
+            path = path.slice(0, index);
+            update();
+          });
+          item.append(button);
+          return item;
+        })
+      );
+      stage.replaceChildren();
+      const card = el('div', 'gt-card');
+      if (isProduct(id)) {
+        const product = productOf(id);
+        card.append(el('p', 'gt-badge', 'Le bon outil'), el('h2', '', product.name), el('p', 'gt-what', product.what));
+        const facts = el('dl', 'gt-facts');
+        facts.append(el('dt', '', 'Idéal pour'), el('dd', '', product.bestFor), el('dt', '', 'Exemple'), el('dd', '', product.example));
+        if (product.instead !== '—') facts.append(el('dt', '', 'Sinon'), instead(product));
+        const doc = el('a', 'gt-doc', 'Lire la documentation Google Cloud') as HTMLAnchorElement;
+        doc.href = DOCS + product.doc;
+        doc.target = '_blank';
+        doc.rel = 'noopener noreferrer';
+        card.append(facts, doc, comparison(product));
+      } else {
+        const question = questions[id];
+        card.append(el('p', 'gt-step', `Question ${path.length + 1}`), el('h2', '', question.q));
+        if (question.words) card.append(el('p', 'gt-plain', question.words));
+        const options = el('div', 'gt-options');
+        for (const [label, next] of question.o) {
+          const button = el('button', 'gt-option', label) as HTMLButtonElement;
+          const to = [address(), keyOf(next)].filter(Boolean).join('/');
+          button.type = 'button';
+          button.addEventListener('click', () => {
+            path.push({ label, next });
+            update();
+          });
+          for (const event of ['pointerenter', 'focus']) button.addEventListener(event, () => hint(to));
+          for (const event of ['pointerleave', 'blur']) button.addEventListener(event, () => hint());
+          options.append(button);
+        }
+        card.append(options);
+      }
+      stage.append(card);
+      back.disabled = reset.disabled = !path.length;
+      legend.hidden = path.length > 0;
+      results.hidden = !searched;
+      copied.textContent = '';
+      light(jump);
+    }
+
+    function show(mode: string) {
+      for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      walkPane.hidden = mode !== 'walk';
+      searchPane.hidden = mode !== 'search';
+    }
+
+    /** Lists the products that match, by need, and lights them on the map. */
+    function look() {
+      const { found: matches, close } = search(words.value);
+      const empty = !words.value.trim();
+      const total = new Set(matches.map(({ id }) => id)).size;
+      count.textContent = nbsp(
+        empty
+          ? 'Par exemple :'
+          : !total
+            ? 'Aucun outil ne correspond. Essaie un autre mot, ou laisse-toi guider. Par exemple :'
+            : `${close ? 'Rien ne réunit tous ces mots. Au plus proche : ' : ''}${total} outil${total > 1 ? 's' : ''}`
+      );
+      tries.hidden = total > 0;
+      found.replaceChildren(
+        ...questions[ROOT].o.flatMap(([need, next]) => {
+          // Two answers of the same need may lead to the same product: once is enough.
+          const here = matches.filter(({ address: at }) => isWithin(at, keyOf(next)));
+          const once = here.filter(({ id }, index) => here.findIndex((step) => step.id === id) === index);
+          if (!once.length) return [];
+          const group = el('section');
+          const list = el('ul');
+          for (const step of once) {
+            const link = linkTo(step.address, productOf(step.id).name);
+            const item = el('li');
+            for (const event of ['pointerenter', 'focus']) link.addEventListener(event, () => hint(step.address));
+            for (const event of ['pointerleave', 'blur']) link.addEventListener(event, () => hint());
+            item.append(link, el('p', '', productOf(step.id).bestFor));
+            list.append(item);
+          }
+          group.append(el('h3', '', need), list);
+          return [group];
+        })
+      );
+      mark({
+        ahead: (at) => empty || matches.some(({ address: match }) => isWithin(match, at)),
+        found: (at) => matches.some(({ address: match }) => match === at),
+      });
+      legend.hidden = true;
+      drive('', true);
+    }
+
+    /** After an action: the button that had the focus is gone, the new title takes it and is read out. */
+    function update(jump = false, record: 'pushState' | 'replaceState' = 'pushState') {
+      // One entry for each step, so that the browser's own « back » goes back one question.
+      if (location.hash !== hash()) history[record](null, '', hash());
+      app.classList.add('walking');
+      render(jump);
+      const title = stage.querySelector<HTMLElement>('h2')!;
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+      searched = false;
+      // The map gets lower on the way: keep it in view with the question.
+      if (map.dataset.view === 'whole' && app.getBoundingClientRect().top < 0) app.scrollIntoView({ block: 'start' });
+    }
+
+    function openSearch() {
+      show('search');
+      look();
+      words.focus();
+    }
+
+    /** Walks to an address, as far as it makes sense. */
+    function walk(to: string) {
+      path = [];
+      for (const key of to.split('/').filter(Boolean)) {
+        if (isProduct(current())) break;
+        const option = questions[current()].o.find(([, next]) => keyOf(next) === key);
+        if (!option) break;
+        path.push({ label: option[0], next: option[1] });
+      }
+    }
+
+    const shared = () => location.hash.match(/^#arbre(?:\/(.*))?$/);
+
+    for (const button of modes) {
+      button.addEventListener('click', () => {
+        if (button.dataset.mode === 'walk') return render();
+        openSearch();
+      });
+    }
+    words.addEventListener('input', look);
+
+    // The links of the text lead into the tree too. The address may already be the one asked for, and then
+    // the browser says nothing: walk there anyway.
+    document.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#arbre/"]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      walk(link.hash.replace('#arbre/', ''));
+      searched = found.contains(link);
+      update();
+      app.scrollIntoView({ block: 'start' });
+    });
+
+    box.addEventListener('click', (event) => {
+      const asked = (event.target as HTMLElement).closest<HTMLElement>('[data-try]')?.dataset.try;
+      if (asked) {
+        words.value = asked;
+        return openSearch();
+      }
+      const action = (event.target as HTMLElement).closest<HTMLElement>('[data-action]')?.dataset.action;
+      if (action === 'back' && path.length) {
+        path.pop();
+        update();
+      } else if (action === 'reset') {
+        path = [];
+        update();
+      } else if (action === 'results') {
+        openSearch();
+      } else if (action === 'copy') {
+        navigator.clipboard?.writeText(location.href).then(
+          () => (copied.textContent = 'Lien copié'),
+          () => (copied.textContent = 'Copie impossible, prends l’adresse du navigateur')
+        );
+      }
+    });
+
+    /** What a touch on the map may choose: on a narrow one, only what is named there. */
+    const offered = () => (map.dataset.view === 'whole' ? steps : steps.filter(({ parent }) => parent === address()));
+    // The stops are small: the map answers for the closest one.
+    const closest = (event: MouseEvent) => {
+      const scale = map.getScreenCTM()!;
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(scale.inverse());
+      // At the depot of a narrow map, a whole line answers, wherever it is touched.
+      const line = map.dataset.view === 'far' && point.x > WIDTH / 8;
+      const far = ({ x, y }: Step) => Math.hypot(line ? 0 : x - point.x, y - point.y);
+      const step = [...offered()].sort((a, b) => far(a) - far(b)).at(0);
+      return step && far(step) * scale.a < 24 ? step : undefined;
+    };
+    const point = (to?: string) => {
+      map.style.cursor = to === undefined ? '' : 'pointer';
+      for (const { node, ats } of drawn) node.classList.toggle('pointed', to !== undefined && ats.includes(to));
+    };
+    map.addEventListener('pointermove', (event) => point(closest(event)?.address));
+    map.addEventListener('pointerleave', () => point());
+    map.addEventListener('click', (event) => {
+      const step = closest(event);
+      if (!step) return;
+      walk(step.address);
+      update();
+    });
+
+    window.addEventListener('hashchange', () => {
+      const link = shared();
+      if (!link && location.hash) return;
+      walk(link?.[1] ?? '');
+      // Back to the page as it was opened, without an address.
+      if (!link) return render(true);
+      update(true, 'replaceState');
+      const { top } = app.getBoundingClientRect();
+      if (top < 0 || top > innerHeight / 2) app.scrollIntoView({ block: 'start' });
+    });
+
+    app.hidden = false;
+    const link = shared();
+    walk(link?.[1] ?? '');
+    render(true);
+    let width = map.clientWidth;
+    new ResizeObserver(() => {
+      if (map.clientWidth === width) return;
+      width = map.clientWidth;
+      drive(searchPane.hidden ? address() : '', true);
+    }).observe(map);
+    if (link) app.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+</script>
+
+<style is:global>
+  .gcp-tree {
+    margin-block: 2rem;
+  }
+
+  .gcp-tree .gt-app {
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: 10px;
+    scroll-margin-top: 1rem;
+  }
+
+  @media (min-width: 1000px) {
+    /* The map takes the margin of the notes too: there is none beside it. */
+    .reading.annotated .gcp-tree .gt-app {
+      margin-right: -18rem;
+    }
+  }
+
+  /* The map */
+  .gcp-tree .gt-map svg:not(.owl) {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .gcp-tree .gt-track,
+  .gcp-tree .gt-hint,
+  .gcp-tree .gt-way {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gcp-tree .gt-track {
+    stroke: #36427a;
+    transition: stroke 0.4s;
+  }
+
+  .gcp-tree .gt-track.ahead {
+    stroke: #7385da;
+  }
+
+  .gcp-tree .gt-hint,
+  .gcp-tree .gt-track.hinted {
+    stroke: var(--on-night-soft);
+  }
+
+  .gcp-tree .gt-way {
+    stroke: var(--amber);
+    stroke-width: 7;
+  }
+
+  .gcp-tree .gt-change,
+  .gcp-tree .gt-stop,
+  .gcp-tree .gt-depot {
+    fill: var(--night);
+    stroke: #6f7fc4;
+    stroke-width: 2.5;
+    transition: stroke 0.4s, fill 0.4s;
+  }
+
+  .gcp-tree :is(.gt-change, .gt-stop):is(.ahead, .other, .hinted, .pointed),
+  .gcp-tree .gt-depot {
+    stroke: var(--on-night);
+  }
+
+  .gcp-tree .gt-stop:is(.here, .found) {
+    r: 8px;
+    fill: var(--amber);
+  }
+
+  .gcp-tree .gt-stop:is(.other, .hinted, .pointed) {
+    fill: var(--on-night);
+  }
+
+  .gcp-tree .gt-fork {
+    fill: #6f7fc4;
+    transition: fill 0.4s;
+  }
+
+  .gcp-tree .gt-fork:is(.lit, .ahead, .hinted, .pointed) {
+    fill: var(--on-night);
+  }
+
+  .gcp-tree :is(.gt-name, .gt-line) {
+    fill: #8f9bcd;
+    stroke: var(--night);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    font-size: var(--gt-name, 15px);
+    pointer-events: none;
+    transition: fill 0.4s;
+  }
+
+  .gcp-tree .gt-line {
+    font-weight: 700;
+  }
+
+  .gcp-tree :is(.gt-name, .gt-line):is(.lit, .ahead, .other, .hinted, .pointed) {
+    fill: var(--on-night);
+  }
+
+  .gcp-tree .gt-name:is(.here, .found) {
+    fill: var(--amber);
+  }
+
+  .gcp-tree [data-view='far'] .gt-name,
+  .gcp-tree [data-view='whole'] .gt-fork-name,
+  .gcp-tree [data-view='near'] :is(.gt-name:not(.named), .gt-line) {
+    display: none;
+  }
+
+  /* The tram stands there, and the question says it. */
+  .gcp-tree .gt-line.here {
+    visibility: hidden;
+  }
+
+  .gcp-tree .gt-tram {
+    pointer-events: none;
+  }
+
+  .gcp-tree [data-view='far'] .gt-car {
+    transform: scale(1.5);
+  }
+
+  .gcp-tree .gt-body {
+    fill: var(--amber);
+  }
+
+  .gcp-tree .gt-window {
+    fill: var(--night);
+  }
+
+  .gcp-tree .gt-wheel {
+    fill: var(--on-night);
+  }
+
+  .gcp-tree .gt-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 1.25rem;
+    margin: 0;
+    padding: 0 1.5rem 0.75rem;
+    color: var(--on-night-soft);
+    font-size: 0.875rem;
+  }
+
+  .gcp-tree .gt-legend[hidden] {
+    display: none;
+  }
+
+  .gcp-tree .gt-legend svg {
+    display: inline-block;
+    height: 0.875rem;
+    margin-right: 0.375rem;
+    vertical-align: -0.125rem;
+  }
+
+  /* The question, or the product */
+  .gcp-tree .gt-panel {
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-top: 1px solid var(--rule-night);
+  }
+
+  .gcp-tree .gt-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gcp-tree .gt-crumbs:empty {
+    display: none;
+  }
+
+  .gcp-tree .gt-crumbs li {
+    margin: 0;
+  }
+
+  .gcp-tree .gt-crumbs button {
+    padding: 0.125rem 0.75rem;
+    border-radius: 1rem;
+    background: var(--dusk);
+    font-size: 0.875rem;
+    text-align: left;
+  }
+
+  .gcp-tree .gt-crumbs button:hover {
+    text-decoration: line-through;
+  }
+
+  /* Guided, or searching */
+  .gcp-tree .gt-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .gcp-tree .gt-modes button {
+    padding-block: 0.375rem;
+    border-bottom: 2px solid transparent;
+    color: var(--on-night-soft);
+    font-size: 1rem;
+  }
+
+  .gcp-tree .gt-modes button[aria-pressed='true'] {
+    border-color: var(--amber);
+    color: var(--on-night);
+  }
+
+  .gcp-tree .gt-modes button:hover {
+    color: var(--on-night);
+  }
+
+  .gcp-tree .gt-search label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 1rem;
+  }
+
+  .gcp-tree .gt-search input {
+    width: 100%;
+    max-width: 28rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--on-night-soft);
+    border-radius: 8px;
+    background: var(--night-high);
+    color: var(--on-night);
+    font-size: 1.0625rem;
+  }
+
+  .gcp-tree .gt-search input::placeholder {
+    color: var(--on-night-soft);
+  }
+
+  .gcp-tree .gt-count {
+    margin: 0.5rem 0 0;
+    color: var(--on-night-soft);
+    font-size: 0.9375rem;
+  }
+
+  .gcp-tree .gt-tries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .gcp-tree .gt-tries[hidden] {
+    display: none;
+  }
+
+  .gcp-tree .gt-tries button {
+    padding: 0.25rem 0.875rem;
+    border-radius: 1rem;
+    background: var(--dusk);
+    font-size: 1rem;
+  }
+
+  .gcp-tree .gt-panel h3 {
+    margin: 0;
+    font-size: 1.1875rem;
+  }
+
+  .gcp-tree .gt-found section {
+    margin-top: 1.5rem;
+  }
+
+  .gcp-tree .gt-found ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 0 1.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gcp-tree .gt-found li {
+    margin: 0;
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--rule-night);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .gcp-tree .gt-panel a {
+    color: var(--amber);
+  }
+
+  .gcp-tree .gt-found p {
+    margin: 0.125rem 0 0;
+    color: var(--on-night-soft);
+    font-size: 0.9375rem;
+  }
+
+  /* Two products side by side */
+  .gcp-tree .gt-doc {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .gcp-tree .gt-rivals:not(:empty) {
+    margin-top: 1.75rem;
+  }
+
+  .gcp-tree .gt-versus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+    margin-top: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    background: var(--night-high);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .gcp-tree .gt-versus p {
+    margin: 0;
+  }
+
+  .gcp-tree .gt-parting {
+    grid-column: 1 / -1;
+    padding-bottom: 0.75rem;
+  }
+
+  .gcp-tree .gt-side {
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--rule-night);
+  }
+
+  .gcp-tree .gt-side.own {
+    border-color: var(--amber);
+  }
+
+  .gcp-tree .gt-answer,
+  .gcp-tree .gt-use {
+    color: var(--on-night-soft);
+    font-size: 0.9375rem;
+  }
+
+  .gcp-tree .gt-name {
+    padding-block: 0.25rem;
+    font-weight: 700;
+  }
+
+  .gcp-tree .walking .gt-card {
+    animation: gt-in 0.35s ease-out;
+  }
+
+  @keyframes gt-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  .gcp-tree .gt-card h2 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+  }
+
+  .gcp-tree .gt-card h2:focus {
+    outline: none;
+  }
+
+  .gcp-tree .gt-step {
+    margin: 0 0 0.25rem;
+    color: var(--on-night-soft);
+    font-size: 0.9375rem;
+  }
+
+  .gcp-tree .gt-plain {
+    max-width: 39rem;
+    margin: -0.5rem 0 1rem;
+    color: var(--on-night-soft);
+    font-size: 1rem;
+  }
+
+  .gcp-tree .gt-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 0.5rem;
+  }
+
+  .gcp-tree .gt-option {
+    padding: 0.75rem 1rem;
+    border: 1px solid #6f7fc4;
+    border-radius: 8px;
+    background: var(--night-high);
+    color: var(--on-night);
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .gcp-tree .gt-option:hover {
+    border-color: var(--amber);
+    background: var(--dusk);
+  }
+
+  .gcp-tree .gt-badge {
+    margin: 0 0 0.25rem;
+    color: var(--amber);
+    font-size: 0.9375rem;
+  }
+
+  .gcp-tree .gt-what {
+    margin: 0 0 1rem;
+  }
+
+  .gcp-tree .gt-facts {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    margin: 0;
+    font-size: 1.0625rem;
+  }
+
+  .gcp-tree .gt-facts dt,
+  .gcp-tree .gt-facts dd {
+    margin: 0;
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--rule-night);
+  }
+
+  .gcp-tree .gt-facts dt {
+    color: var(--on-night-soft);
+  }
+
+  .gcp-tree .gt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .gcp-tree .gt-actions button {
+    padding-block: 0.25rem;
+    color: var(--on-night-soft);
+    font-size: 0.9375rem;
+  }
+
+  .gcp-tree .gt-copied {
+    padding-block: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .gcp-tree .gt-actions button:is(:disabled, [hidden]) {
+    display: none;
+  }
+
+  .gcp-tree .gt-actions button:hover {
+    color: var(--on-night);
+    text-decoration: underline;
+  }
+
+  /* On paper: the step, without the night. */
+  @media print {
+    .gcp-tree :is(.gt-map, .gt-legend, .gt-modes, .gt-actions) {
+      display: none;
+    }
+
+    .gcp-tree .gt-app,
+    .gcp-tree .gt-app * {
+      background: none !important;
+      color: #000 !important;
+    }
+  }
+
+  .gcp-tree .gt-tree {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .gcp-tree .gt-tree ul {
+    margin: 0.25rem 0 0;
+    padding-left: 1rem;
+    border-left: 1px solid var(--rule-day);
+    list-style: none;
+  }
+
+  .gcp-tree .gt-tree li {
+    margin: 0.375rem 0;
+  }
+
+  .gcp-tree .gt-q {
+    margin: 0.125rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .gcp-tree .gt-root {
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+</style>

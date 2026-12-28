@@ -67,6 +67,8 @@ const { html, annotated = false } = Astro.props;
   @media (min-width: 1000px) {
     /* The text and its margin, centred together */
     .reading.annotated {
+      /* As tall as its last notes, which may go further down than the text. */
+      display: flow-root;
       max-width: 57rem;
       padding-right: 18rem;
     }
