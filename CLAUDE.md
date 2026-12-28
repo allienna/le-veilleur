@@ -61,6 +61,11 @@ read back by `site/src/lib/article.ts`. Those names and their line formats are a
 (`blogSources`), one `- Author, [Title](URL), date` per line; a line without a link fails
 the build. A link in the text to one of those URLs gets its numbered note by itself (`withLinkNotes`).
 
+**What the model writes is shown as text, never as HTML.** `site/untrusted-markdown.mjs` turns tags and
+`javascript:` links into text in articles, digests and fiches, for Astro (`remarkUntrusted`) and for the
+layouts (`renderUntrusted`): render nothing of theirs with `marked` directly. Blog posts keep their HTML.
+`npm test` in `site/` checks it, before each deploy.
+
 **A blog post waits for its date.** `site/src/lib/blog.ts` leaves posts dated ahead out of the build; the
 pipeline's morning commit rebuilds the site and puts them online, and `deploy.yml` also runs daily in
 case there is none. Read posts through `publishedPosts`,

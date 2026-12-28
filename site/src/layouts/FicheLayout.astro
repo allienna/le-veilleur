@@ -1,10 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { marked } from 'marked';
 import Opening from '../components/Opening.astro';
 import { typeset } from '../lib/article';
 import { nightOf, tagSlug } from '../lib/night';
 import { ficheSite, ficheUrl } from '../lib/notebook';
+import { renderUntrusted } from '../../untrusted-markdown.mjs';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -28,7 +28,7 @@ const section = (heading: string) =>
 const parts = await Promise.all(
   ['Résumé', 'Pourquoi ça compte', 'Points clés', 'Analyse approfondie'].map(async (heading) => {
     const text = section(heading);
-    return { heading, html: text ? typeset(await marked.parse(text)) : '' };
+    return { heading, html: text ? typeset(await renderUntrusted(text)) : '' };
   })
 );
 ---
