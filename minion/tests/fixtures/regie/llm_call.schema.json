@@ -6,6 +6,12 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["v", "type", "id", "module", "zone", "agent", "ts", "attempt", "is_error"],
+  "if": { "properties": { "is_error": { "const": true } } },
+  "then": {
+    "required": ["error_kind"],
+    "properties": { "error_kind": { "type": "string" } }
+  },
+  "else": { "properties": { "error_kind": { "const": null } } },
   "properties": {
     "v": { "const": 1 },
     "type": { "const": "llm_call" },
