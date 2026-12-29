@@ -292,3 +292,28 @@ just digest-cloud 2026-W51
 - `Pas assez d'articles` (SKIPPED): fewer than three articles that week.
 - Warning `intake_archive_unavailable`: the digest was written from published material only.
 - Do not run it while a daily run is in flight: both push to `main`, and nothing locks across Jobs.
+
+## 7. The régie's events
+
+Both Jobs drop small JSON events in the private bucket of `infra/events.tf` (`REGIE_EVENTS_BUCKET`):
+that a run started, how it ended, what each `claude` call cost. Metadata only; the variables and the
+object layout are in `minion/README.md`. Nothing depends on them: a bucket that refuses or does not
+answer costs a warning in the logs (`event not recorded`), never a run.
+
+**Let a reader in.** Nobody can read the bucket until named. Add the identity to
+`regie_events_readers` in tfvars (`["user:someone@example.com"]`) and apply; it may then borrow the
+read-only `regie-events-reader` account, with no key to store:
+
+```bash
+terraform -chdir=infra output regie_events_bucket regie_events_reader_sa_email
+gcloud storage ls "gs://<bucket>/events/veille/**" --impersonate-service-account=<reader email>
+```
+
+**Check the events without publishing.** A digest dry run writes them to a directory instead:
+
+```bash
+REGIE_EVENTS_DIR=/tmp/veilleur-events just digest-dry-run 2026-W51
+```
+
+A run replayed by hand in the cloud says `schedule` like any other, unless told otherwise:
+`gcloud run jobs execute minion --region=europe-west1 --update-env-vars=REGIE_TRIGGER=manual --wait`.

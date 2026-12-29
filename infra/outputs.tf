@@ -27,3 +27,13 @@ output "artifact_registry_url" {
   description = "Base URL for the Minion image (append /minion:<tag>)."
   value       = "${var.region}-docker.pkg.dev/${var.project_id}/${google_artifact_registry_repository.minion.repository_id}"
 }
+
+output "regie_events_bucket" {
+  description = "Private bucket the Jobs drop their régie events in (one object per event)."
+  value       = google_storage_bucket.regie_events.name
+}
+
+output "regie_events_reader_sa_email" {
+  description = "Read-only service account on the events bucket, to be impersonated by the members of regie_events_readers."
+  value       = google_service_account.regie_events_reader.email
+}
