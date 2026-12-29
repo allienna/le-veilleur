@@ -412,9 +412,10 @@ def test_a_bad_week_is_refused() -> None:
 
 
 def _digest_events(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pipeline: DigestPipeline, *args: str
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pipeline: DigestPipeline, contract, *args: str
 ) -> tuple[int, list[dict[str, object]], str]:
-    """Run `minion digest` with its events sent to a directory, as a dry run is checked."""
+    """Run `minion digest` with its events sent to a directory, as a dry run is checked. Every
+    event found there is held to the contract."""
     spool = tmp_path / "events"
     monkeypatch.setenv("REGIE_EVENTS_DIR", str(spool))
     monkeypatch.setattr(cli, "build_digest_pipeline", lambda *_: pipeline)
@@ -426,7 +427,10 @@ def _digest_events(
     assert [f.name for f in files] == ["000-run.json", "001-run.json"][: len(files)]
     text = "".join(f.read_text(encoding="utf-8") for f in files)
     assert text.count("\n") == len(files)
-    return result.exit_code, [json.loads(line) for line in text.splitlines()], text
+    found = [json.loads(line) for line in text.splitlines()]
+    for event in found:
+        contract(event)
+    return result.exit_code, found, text
 
 
 def test_a_dry_run_tells_the_regie_in_a_directory(
@@ -436,11 +440,9 @@ def test_a_dry_run_tells_the_regie_in_a_directory(
     pipeline.content_repo = LocalContentRepository(tmp_path / "out")
     pipeline.imagen = pipeline.podcast = None
     code, (running, ended), _ = _digest_events(
-        tmp_path, monkeypatch, pipeline, "--dry-run", str(tmp_path / "out")
+        tmp_path, monkeypatch, pipeline, contract, "--dry-run", str(tmp_path / "out")
     )
     assert code == 0
-    contract(running)
-    contract(ended)
     assert running["status"] == "running" and running["run_id"] == ended["run_id"]
     assert (ended["job"], ended["where"], ended["trigger"]) == ("digest", "local", "manual")
     assert ended["status"] == "succeeded" and ended["noop"] is False
@@ -457,9 +459,8 @@ def test_a_failed_digest_tells_one_word(
     tmp_path: Path, clock: FrozenClock, monkeypatch: pytest.MonkeyPatch, contract
 ) -> None:
     pipeline = _pipeline(clock, FakeContentRepository(), "NOT-AN-ARTICLE")
-    code, (_, ended), text = _digest_events(tmp_path, monkeypatch, pipeline)
+    code, (_, ended), text = _digest_events(tmp_path, monkeypatch, pipeline, contract)
     assert code == 1
-    contract(ended)
     assert ended["status"] == "failed" and ended["failure"] == {"code": "digest_failed"}
     # The validation errors quote what the model wrote: logs and mail only.
     assert "NOT-AN-ARTICLE" not in text and "validation" not in text
@@ -470,8 +471,7 @@ def test_a_thin_week_tells_a_skip(
 ) -> None:
     thin = KnowledgeIndex(articles=INDEX.articles[:2])
     pipeline = _pipeline(clock, FakeContentRepository(), _output(), index=thin)
-    code, (_, ended), _ = _digest_events(tmp_path, monkeypatch, pipeline)
+    code, (_, ended), _ = _digest_events(tmp_path, monkeypatch, pipeline, contract)
     assert code == 0
-    contract(ended)
     assert (ended["status"], ended["noop"], ended["failure"]) == ("skipped", True, None)
     assert ended["counts"]["digests"] == 0

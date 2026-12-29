@@ -4,7 +4,7 @@ events tests need (a sink to look into, the régie's contract to check against).
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -47,9 +47,19 @@ def _no_events_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture
-def sink(clock: FrozenClock) -> InMemoryEventSink:
-    """An in-memory sink behind the process's recorder, for the length of the test."""
-    memory = InMemoryEventSink()
+def memory(contract: Callable[[dict[str, Any]], None]) -> Iterator[InMemoryEventSink]:
+    """An in-memory sink. Whatever a test leaves in it is checked when the test ends: every event
+    follows the contract and is one JSON line with its newline, whether or not the test looked."""
+    stored = InMemoryEventSink()
+    yield stored
+    for name, line in stored.objects.items():
+        assert line.endswith("\n") and line.count("\n") == 1, name
+        contract(json.loads(line))
+
+
+@pytest.fixture
+def sink(memory: InMemoryEventSink, clock: FrozenClock) -> InMemoryEventSink:
+    """`memory`, behind the process's recorder for the length of the test."""
     events.install(events.Recorder(memory, clock))
     return memory
 

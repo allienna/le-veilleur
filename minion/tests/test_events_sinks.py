@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pytest
 
-from minion import cli
+from minion import cli, config
 from minion.events import gcs
 from minion.events.fakes import InMemoryEventSink
 from minion.events.gcs import GcsEventSink
@@ -91,6 +92,24 @@ def test_the_ambient_token_is_fetched_once_and_renewed_when_it_expires(
     assert [token(), token(), token()] == ["tok-1"] * 3  # a run writes dozens of events
     credentials.valid = False
     assert token() == "tok-2"
+
+
+def test_fetching_the_token_never_waits_longer_than_an_event_is_worth() -> None:
+    waits: list[float] = []
+
+    class Session:
+        def request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
+            waits.append(kwargs["timeout"])
+            return httpx.Response(200)
+
+        def close(self) -> None:
+            return None
+
+    request = gcs._ShortRequest(session=Session())
+    request(url="https://metadata.example/token", method="GET")
+    request(url="https://metadata.example/token", method="POST", body=b"x", timeout=120)
+    # google-auth's own default is two minutes, and a caller's wish does not override ours.
+    assert waits == [config.REGIE_EVENTS_TIMEOUT.total_seconds()] * 2
 
 
 def test_several_sinks_each_get_the_event_even_when_one_fails() -> None:

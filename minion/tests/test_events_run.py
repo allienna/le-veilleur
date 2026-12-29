@@ -252,13 +252,12 @@ def _edition(clock: FrozenClock) -> tuple[Run, list[tuple[list[tuple[str, bytes]
 
 
 def test_a_whole_edition_publishes_the_same_whatever_the_sink_does(
-    clock: FrozenClock, contract: Contract
+    memory: InMemoryEventSink, clock: FrozenClock, contract: Contract
 ) -> None:
     """The point of it all: watching the run never changes what it publishes."""
     unwatched, published = _edition(clock)  # no sink configured: the default
     assert unwatched.status is RunStatus.success and len(published) == 1
 
-    memory = InMemoryEventSink()
     events.install(events.Recorder(memory, clock))
     watched, same = _edition(clock)
     memory.fail = True
