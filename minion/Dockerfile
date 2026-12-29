@@ -74,5 +74,11 @@ RUN mkdir -p /home/minion/.claude
 # versioned spec, so it ships with the image rather than being fetched at run time.
 COPY --chown=minion:minion .claude/commands/ /home/minion/.claude/commands/
 
+# The code this image was built from: the `version` of the run events (src/minion/events/). Empty
+# unless the build names it (scripts/deploy-minion.sh does). Last on purpose: it changes at every
+# deploy and must not invalidate the layers above.
+ARG MINION_VERSION=""
+ENV MINION_VERSION=${MINION_VERSION}
+
 ENTRYPOINT ["python", "-m", "minion"]
 CMD ["run"]

@@ -45,6 +45,7 @@ gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
 
 echo ">> building + pushing ${IMAGE_TAG} (+ :latest) [context: minion/]"
 docker buildx build --platform linux/amd64 \
+  --build-arg "MINION_VERSION=${SHA}" \
   -t "$IMAGE_TAG" -t "$IMAGE_LATEST" \
   --push "${ROOT}/minion"
 
