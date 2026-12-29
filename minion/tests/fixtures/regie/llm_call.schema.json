@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "regie://contract/v1/llm_call",
+  "title": "llm_call — one attempt of one call to a model, failures included.",
+  "description": "Metadata only: who called, which model, how long, how many tokens, what it would have cost on the API. Never the prompt, never the answer. `cost_usd` is the CLI's client-side estimate, not an invoice; cost and tokens are null when the call died before any envelope came back.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "type", "id", "module", "zone", "agent", "ts", "attempt", "is_error"],
+  "properties": {
+    "v": { "const": 1 },
+    "type": { "const": "llm_call" },
+    "id": { "$ref": "#/$defs/id" },
+    "run_id": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] },
+    "module": { "$ref": "#/$defs/slug" },
+    "zone": {
+      "$ref": "#/$defs/zone",
+      "description": "the zone of the matter sent to the model when it is a single one; the reserved value `multi` when the matter mixes several or none could be told"
+    },
+    "agent": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+    "agent_version": {
+      "type": ["string", "null"],
+      "maxLength": 64,
+      "description": "fingerprint of the agent's source prompt, schema and model; not of the full prompt, which changes at every call"
+    },
+    "model": {
+      "type": ["string", "null"],
+      "maxLength": 80,
+      "description": "the model the caller pinned; null when it left the choice to the CLI"
+    },
+    "ts": { "$ref": "#/$defs/instant", "description": "when the attempt started" },
+    "duration_ms": { "type": ["integer", "null"], "minimum": 0 },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "is_error": {
+      "type": "boolean",
+      "description": "read from the envelope's `is_error`, never from `subtype` (an error envelope can say `success`)"
+    },
+    "error_kind": { "enum": [null, "auth", "rate_limit", "timeout", "api", "schema", "other"] },
+    "num_turns": { "type": ["integer", "null"], "minimum": 0 },
+    "tokens": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/tokens" }] },
+    "cost_usd": { "type": ["number", "null"], "minimum": 0 },
+    "by_model": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model"],
+        "properties": {
+          "model": { "type": "string", "maxLength": 80 },
+          "tokens": { "$ref": "#/$defs/tokens" },
+          "cost_usd": { "type": ["number", "null"], "minimum": 0 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$" },
+    "slug": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,39}$" },
+    "zone": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,39}(/[a-z0-9][a-z0-9-]{0,39})?$"
+    },
+    "instant": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "output"],
+      "properties": {
+        "input": { "type": "integer", "minimum": 0 },
+        "output": { "type": "integer", "minimum": 0 },
+        "cache_read": { "type": "integer", "minimum": 0 },
+        "cache_creation": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

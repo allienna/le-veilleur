@@ -4,10 +4,14 @@ The composition root — it configures logging, picks the real clock, builds the
 stores and the production clients, and drives `run_pipeline`. Clients are constructed lazily
 (inside `build_clients`) so importing this module, and unit-testing the CLI, needs no
 credentials at all.
+
+It also decides where the régie's events go (`build_event_sink`): a bucket, a directory, or nowhere.
 """
 
 from __future__ import annotations
 
+import logging
+import os
 import re
 from collections.abc import Callable, Mapping
 from datetime import datetime
@@ -15,18 +19,20 @@ from pathlib import Path
 
 import click
 
-from minion import config
+from minion import config, events
 from minion.clock import Clock, SystemClock, new_run_id
 from minion.digest.message import build_digest_message
 from minion.digest.pipeline import DigestPipeline, DigestResult
 from minion.digest.week import Week
+from minion.events.ports import EventSink
+from minion.events.sinks import DirectoryEventSink, FanOutEventSink, NullEventSink
 from minion.fiches.ports import FicheGenerateRunner
 from minion.generate.models import GeneratedArticle
 from minion.generate.ports import GenerateRunner
 from minion.ingest.ports import GmailClient, ScraperClient
 from minion.intake.ports import IntakeArchive
 from minion.knowledge.ports import KnowledgeBase
-from minion.logging import BoundLogger, bind, configure_logging
+from minion.logging import LOGGER_NAME, BoundLogger, bind, configure_logging
 from minion.models import RunStatus
 from minion.notify.letter import build_daily_letter, build_weekly_letter
 from minion.notify.message import build_message, is_published
@@ -109,6 +115,36 @@ def build_clients() -> tuple[
     )
 
 
+def build_event_sink() -> EventSink:
+    """Where the régie's events go: the bucket named by `REGIE_EVENTS_BUCKET`, the directory named
+    by `REGIE_EVENTS_DIR`, both, or — with neither set — nowhere."""
+    sinks: list[EventSink] = []
+    bucket = os.environ.get(config.REGIE_EVENTS_BUCKET_ENV_VAR)
+    if bucket:
+        from minion.events.gcs import GcsEventSink
+
+        sinks.append(GcsEventSink(bucket))
+    directory = os.environ.get(config.REGIE_EVENTS_DIR_ENV_VAR)
+    if directory:
+        sinks.append(DirectoryEventSink(Path(directory).expanduser()))
+    if not sinks:
+        return NullEventSink()
+    return sinks[0] if len(sinks) == 1 else FanOutEventSink(sinks)
+
+
+def install_events(clock: Clock) -> None:
+    """Give the process its recorder. Like everything about events, this cannot fail a run: with
+    no sink to build, nothing is written."""
+    try:
+        sink = build_event_sink()
+    except Exception as exc:
+        logging.getLogger(LOGGER_NAME).warning(
+            "event sink unavailable", extra={"error": type(exc).__name__}
+        )
+        sink = NullEventSink()
+    events.install(events.Recorder(sink, clock))
+
+
 @click.group()
 def cli() -> None:
     """Veilleur Minion — the daily tech-watch pipeline."""
@@ -125,6 +161,7 @@ def run(date: str | None) -> None:
     """Execute the pipeline for DATE (idempotent; replays overwrite)."""
     configure_logging()
     clock = SystemClock()
+    install_events(clock)
     target = date or clock.now().strftime("%Y-%m-%d")
     run_store, lock_store = build_stores(clock)
     (
@@ -212,6 +249,29 @@ def _weekly_letter(result: DigestResult) -> Email:
     )
 
 
+def _end_digest_run(
+    recorder: events.Recorder, result: DigestResult | None, ended_at: datetime
+) -> None:
+    """The digest's `run` event: failed without a result, skipped for a week too thin to digest,
+    succeeded once the article is online — a missing image or episode is a warning, as in the
+    author's mail. In numbers and one word: the error's own text stays in the logs."""
+    if result is None:
+        recorder.end_run("failed", ended_at=ended_at, failure_code=config.REGIE_DIGEST_FAILED_CODE)
+        return
+    published = result.article is not None
+    recorder.end_run(
+        "succeeded" if published else "skipped",
+        ended_at=ended_at,
+        noop=not published,
+        counts={
+            "articles": len(result.days),
+            "digests": int(published),
+            "episodes": int(result.episode is not None),
+            "warnings": len(result.warnings),
+        },
+    )
+
+
 def _validate_week(ctx: click.Context, param: click.Parameter, value: str | None) -> Week | None:
     """Click callback: require a real ISO week."""
     if value is None:
@@ -292,17 +352,25 @@ def digest(week: Week | None, dry_run: Path | None) -> None:
     """Publish the digest of WEEK (idempotent; replays overwrite)."""
     configure_logging()
     clock = SystemClock()
+    install_events(clock)
     target = week or Week.containing(clock.now().date())
     run_id = new_run_id()
     log = bind(run_id, step="digest")
 
     result: DigestResult | None = None
     error: str | None = None
+    recorder = events.current()
+    # A dry run is told too: it is how the events are checked without publishing anything.
+    recorder.start_run(config.REGIE_JOB_DIGEST, fallback_id=run_id, started_at=clock.now())
     try:
         result = build_digest_pipeline(clock, dry_run).run(target, run_id, log)
     except Exception as exc:
         log.exception("digest failed")
         error = str(exc) or type(exc).__name__
+    except BaseException:
+        recorder.end_run("failed", ended_at=clock.now(), failure_code=config.REGIE_CRASHED_CODE)
+        raise
+    _end_digest_run(recorder, result, clock.now())
     if dry_run is None:
         notifier = build_notifier()
         published = result if result is not None and result.article is not None else None

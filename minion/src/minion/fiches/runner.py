@@ -139,7 +139,11 @@ class ClaudeFicheGenerateRunner:
                     payload,
                     cwd=directory,
                     timeout=config.FICHE_TIMEOUT,
+                    label="fiches",
                     tools=SEARCH_TOOLS if related_path else (),
+                    # One fiche per source, several at once: a retry is the second attempt of
+                    # that source's fiche, not the nth fiche of the run.
+                    attempt_key=source.url,
                 )
         except FileNotFoundError as exc:
             raise FicheGenerateTransportError("claude binary not found on PATH") from exc

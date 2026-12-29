@@ -12,17 +12,53 @@ Invariants enforced here:
   live run).
 - Observable steps: every step is recorded `running` → terminal with timestamps; a raising step
   is recorded `failure` and halts the remaining steps.
+- Watched from outside: the run tells the régie that it started, then how it ended
+  (`minion/events/`), in a few words and numbers. An aborted run tells nothing: it never started.
+  Nothing that goes wrong while telling can change the run.
 """
 
 from __future__ import annotations
 
 from typing import cast
 
+from minion import config, events
 from minion.clock import Clock, new_run_id
+from minion.events.models import FinalState
+from minion.ingest.models import SourceSet
 from minion.logging import bind
-from minion.models import ALREADY_RUNNING, Lock, Run, RunStatus, RunStep
+from minion.models import ALREADY_RUNNING, Lock, Run, RunStatus, RunStep, StepName
+from minion.podcast.models import PodcastArtifact
 from minion.steps import STEPS, Step, StepContext
 from minion.store.ports import LockStore, RunStore
+
+# How a run's outcome reads in its `run` event. Anything else is a failure.
+_EVENT_STATE: dict[RunStatus, FinalState] = {
+    RunStatus.success: "succeeded",
+    RunStatus.success_with_warnings: "succeeded",
+    RunStatus.skipped: "skipped",
+}
+
+
+def _failure_code(status: RunStatus, failed_step: StepName | None) -> str:
+    """The step that failed, as one word. The run's own `error` carries the exception's message,
+    which can quote a source or the model: that stays in the logs and the author's mail."""
+    return status.value if failed_step is None else f"{failed_step.value}_failed"
+
+
+def _event_counts(data: dict[str, object], done: list[StepName], warned: bool) -> dict[str, int]:
+    """A few numbers for the `run` event: how far the run went and what it made. Numbers only —
+    no title, no URL, no reason in words."""
+    counts = {
+        "steps": len(done),
+        "articles": int(StepName.github in done),
+        "episodes": int(isinstance(data.get("podcast"), PodcastArtifact)),
+        "warnings": int(warned),
+    }
+    sources = data.get("sources")
+    if isinstance(sources, SourceSet):
+        counts["sources"] = len(sources.sources)
+        counts["sources_ok"] = sources.ok_count
+    return counts
 
 
 def run_pipeline(
@@ -58,16 +94,21 @@ def run_pipeline(
             steps=[],
         )
 
+    recorder = events.current()
     try:
         run_store.start_run(
             Run(run_id=run_id, date=date, status=RunStatus.running, started_at=started_at, steps=[])
         )
+        # Written now, not with the final state: a run killed halfway leaves at least this.
+        recorder.start_run(config.REGIE_JOB_EDITION, fallback_id=run_id, started_at=started_at)
         log.info("run started")
 
         data: dict[str, object] = {}
         status = RunStatus.success
         run_error: str | None = None
         warning_reason: str | None = None  # first run-level warning, latched
+        done: list[StepName] = []
+        failed_step: StepName | None = None
 
         for step in steps:
             step_log = bind(run_id, step=step.name.value)
@@ -91,9 +132,11 @@ def run_pipeline(
                 step_log.exception("step failed")  # emit the traceback for Cloud Logging
                 status = RunStatus.failure
                 run_error = f"{step.name.value}: {exc}"
+                failed_step = step.name
                 break
 
             data.update(result.payload)
+            done.append(step.name)
             run_store.upsert_step(
                 date,
                 RunStep(
@@ -130,7 +173,16 @@ def run_pipeline(
         # `generate` — e.g. skipped/no_sources or an early-step failure.
         cost_usd = cast("float | None", data.get("cost_usd"))
         tokens = cast("int | None", data.get("tokens"))
-        run_store.finalize_run(date, status, clock.now(), run_error, cost_usd, tokens)
+        ended_at = clock.now()
+        run_store.finalize_run(date, status, ended_at, run_error, cost_usd, tokens)
+        state = _EVENT_STATE.get(status, "failed")
+        recorder.end_run(
+            state,
+            ended_at=ended_at,
+            failure_code=_failure_code(status, failed_step) if state == "failed" else None,
+            noop=state == "skipped",
+            counts=_event_counts(data, done, warning_reason is not None),
+        )
         log.info("run finished", extra={"status": status.value})
 
         if data_out is not None:
@@ -139,5 +191,10 @@ def run_pipeline(
         final = run_store.get_run(date)
         assert final is not None
         return final
+    except BaseException:
+        # Not a step's failure (those are caught above): an interrupt, or a bug here. Does nothing
+        # when the run has already been given its final state.
+        recorder.end_run("failed", ended_at=clock.now(), failure_code=config.REGIE_CRASHED_CODE)
+        raise
     finally:
         lock_store.release(run_id)

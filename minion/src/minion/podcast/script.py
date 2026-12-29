@@ -137,6 +137,7 @@ class ClaudeScriptWriter:
                     _excerpts(sources),
                     cwd=directory,
                     timeout=config.PODCAST_SCRIPT_TIMEOUT,
+                    label="podcast_script",
                 )
         except FileNotFoundError as exc:
             raise PodcastGenerationError("claude binary not found on PATH") from exc

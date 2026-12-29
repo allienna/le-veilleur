@@ -63,6 +63,35 @@ The `podcast` step needs no secret of its own: it authenticates by impersonating
 `podcast-sa` (`infra/podcast.tf`) from `minion-sa`'s own ambient Cloud Run credentials — no key
 material is stored for it.
 
+## Events for the régie
+
+Each pass tells an outside reader (the « régie », which watches several jobs) what it did, as small
+JSON events: a `run` when it starts and another when it ends, and one `llm_call` per attempt of a
+`claude` call, failed ones included. `src/minion/events/` writes them; `claude_cli.py` and the
+orchestrator are the only two places that speak to it.
+
+They carry **metadata only**: job, status, dates, durations, a few counts, a one-word failure code,
+tokens and the CLI's own cost estimate. Never a prompt, an answer, a source, a mail or an error
+message — there is no field for them. And they are never worth a run: a sink that fails or does not
+answer is logged by the kind of its error and then left alone.
+
+| Variable | Effect |
+|---|---|
+| `REGIE_EVENTS_BUCKET` | Bucket the events go to, one object per event, written as it happens: `events/veille/<yyyy-mm-dd>/<run_id>/<nnn>-<run\|llm_call>.json`. Set on both Jobs by `infra/events.tf`. |
+| `REGIE_EVENTS_DIR` | A local directory that gets the same tree. For checking a dry run; use an absolute path. |
+| `REGIE_TRIGGER` | Overrides `trigger`: `schedule` (the default in Cloud Run), `manual` (the default elsewhere), `catchup` or `app`. |
+
+With neither of the first two set, nothing is written. `run_id` is Cloud Run's execution name
+(`CLOUD_RUN_EXECUTION`) when there is one, the run's own ULID otherwise.
+
+```bash
+REGIE_EVENTS_DIR=/tmp/veilleur-events just digest-dry-run 2026-W51   # calls the real `claude`
+find /tmp/veilleur-events -name '*.json' | sort | xargs cat
+```
+
+The shapes are a contract kept outside this repo. `tests/fixtures/regie/` holds a copy of its two
+schemas and of its envelope cases; the tests validate every event emitted against them.
+
 ## Checks
 
 ```bash
