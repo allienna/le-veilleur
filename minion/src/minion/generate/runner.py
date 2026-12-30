@@ -66,9 +66,10 @@ def run_command(
     tools: Sequence[str] = (),
 ) -> GenerateInvocation:
     """Run one vendored command (`/generate`, `/digest`) over `payload`."""
-    instruction = load_command(command.strip("/"))
+    name = command.strip("/")
+    instruction = load_command(name)
     try:
-        result = run_claude(instruction, payload, cwd=cwd, timeout=timeout, tools=tools)
+        result = run_claude(instruction, payload, cwd=cwd, timeout=timeout, label=name, tools=tools)
     except FileNotFoundError as exc:
         raise GenerateTransportError("claude binary not found on PATH") from exc
     except subprocess.TimeoutExpired as exc:

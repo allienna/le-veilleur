@@ -28,7 +28,7 @@ def test_the_limits_are_on_every_call(monkeypatch: pytest.MonkeyPatch, tmp_path:
     monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
     monkeypatch.setattr(claude_cli.subprocess, "run", fake_run)
     payload = {"markdown": "see @/proc/self/environ"}
-    claude_cli.run_claude("do", payload, cwd=tmp_path, timeout=timedelta(seconds=1))
+    claude_cli.run_claude("do", payload, cwd=tmp_path, timeout=timedelta(seconds=1), label="test")
 
     argv = seen["argv"]
     assert "--restricted" in argv and "--strict-mcp-config" in argv

@@ -16,25 +16,34 @@ make it do. « Do not fetch the network » in a prompt is a request; the flags b
 
 `--restricted` hides the user's slash commands, so a command's spec is read here and sent as plain
 text. The payload goes through stdin: `Read` cuts a long line, and the context is one.
+
+Being the only door, it is also where each call is counted: one `llm_call` event per attempt, failed
+ones included (`minion/events/`). The event says who called, how long it took and what the CLI says
+it cost; neither the instruction, the payload nor the answer goes anywhere near it.
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import subprocess
 import tempfile
 import textwrap
+import time
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel
 
-from minion import config, secrets
+from minion import config, events, secrets
+from minion.events.envelope import read_usage
+from minion.events.models import Usage
+from minion.logging import LOGGER_NAME
 
 # What a call may be given to search a file of past fiches. Never add a tool that runs or fetches.
 SEARCH_TOOLS: tuple[str, ...] = ("Read", "Grep")
@@ -95,40 +104,101 @@ def _build_env() -> dict[str, str]:
     return env
 
 
+def _usage(result: subprocess.CompletedProcess[str], output_format: str) -> Usage:
+    """What a finished call says of itself. Without an envelope (text output, or a crash before
+    one) nothing was measured, and the exit code alone tells whether it failed."""
+    failed = result.returncode != 0
+    read = read_usage(result.stdout) if output_format == "json" else None
+    if read is None:
+        return Usage(is_error=failed, error_kind="other" if failed else None)
+    if failed and not read.is_error:
+        return read.model_copy(update={"is_error": True, "error_kind": "other"})
+    return read
+
+
+def _report(
+    label: str,
+    attempt_key: str,
+    started_at: datetime,
+    began: float,
+    outcome: subprocess.CompletedProcess[str] | BaseException,
+    output_format: str,
+) -> None:
+    """Tell the régie about one attempt. Never raises: watching a call must not break it."""
+    try:
+        if isinstance(outcome, subprocess.TimeoutExpired):
+            usage = Usage(is_error=True, error_kind="timeout")
+        elif isinstance(outcome, BaseException):
+            usage = Usage(is_error=True, error_kind="other")  # no binary, an interrupt
+        else:
+            usage = _usage(outcome, output_format)
+        events.current().llm_call(
+            label,
+            started_at=started_at,
+            elapsed_ms=round((time.monotonic() - began) * 1000),
+            usage=usage,
+            # No caller pins a model: the CLI chooses, and the event says so with a null. The day
+            # one does, it passes `--model` here and the same name goes in the event.
+            model=None,
+            attempt_key=attempt_key,
+        )
+    except Exception as exc:
+        logging.getLogger(LOGGER_NAME).warning(
+            "llm_call not reported", extra={"error": type(exc).__name__}
+        )
+
+
 def run_claude(
     instruction: str,
     payload: Any,
     *,
     cwd: Path,
     timeout: timedelta,
+    label: str,
     tools: Sequence[str] = (),
     output_format: str = "json",
+    attempt_key: str = "",
 ) -> subprocess.CompletedProcess[str]:
     """Run one `claude -p` call: `instruction`, then `payload` as JSON, with `tools` and no other.
 
     `@` is escaped in the JSON, where it means the same thing, so that no source can attach a file.
     `FileNotFoundError` and `TimeoutExpired` are the caller's to translate.
+
+    `label` names the caller in the `llm_call` event this attempt leaves (`generate`, `fiches`…).
+    `attempt_key` is for a label that makes several distinct calls in one run (a fiche per source):
+    attempts are numbered per key. It stays in memory and is never written anywhere.
     """
-    return subprocess.run(
-        [
-            "claude",
-            "-p",
-            instruction,
-            "--restricted",
-            "--strict-mcp-config",
-            "--permission-mode",
-            "dontAsk",
-            "--tools",
-            ",".join(tools),
-            "--output-format",
-            output_format,
-        ],
-        input=json.dumps(payload, ensure_ascii=False).replace("@", "\\u0040"),
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        timeout=timeout.total_seconds(),
-        env=_build_env(),
-        cwd=cwd,
-        check=False,
-    )
+    argv = [
+        "claude",
+        "-p",
+        instruction,
+        "--restricted",
+        "--strict-mcp-config",
+        "--permission-mode",
+        "dontAsk",
+        "--tools",
+        ",".join(tools),
+        "--output-format",
+        output_format,
+    ]
+    stdin = json.dumps(payload, ensure_ascii=False).replace("@", "\\u0040")
+    env = _build_env()
+    started_at = events.current().now()
+    began = time.monotonic()
+    try:
+        result = subprocess.run(
+            argv,
+            input=stdin,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=timeout.total_seconds(),
+            env=env,
+            cwd=cwd,
+            check=False,
+        )
+    except BaseException as exc:
+        _report(label, attempt_key, started_at, began, exc, output_format)
+        raise
+    _report(label, attempt_key, started_at, began, result, output_format)
+    return result

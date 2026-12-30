@@ -82,6 +82,7 @@ class ClaudePromptRewriter:
                 {"reason": reason, "prompt": prompt},
                 cwd=directory,
                 timeout=config.CLAUDE_TIMEOUT,
+                label="imagen",
                 output_format="text",
             )
         rewritten = result.stdout.strip()

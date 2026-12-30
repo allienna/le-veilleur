@@ -43,3 +43,14 @@ variable "podcast_budget_amount_eur" {
   type        = number
   default     = 8
 }
+
+variable "regie_events_readers" {
+  description = "IAM members allowed to borrow the read-only `regie-events-reader` service account (roles/iam.serviceAccountTokenCreator), e.g. [\"user:someone@example.com\"]. Empty by default: nobody."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = alltrue([for member in var.regie_events_readers : can(regex("^(user|serviceAccount|group):[^@\\s]+@[^@\\s]+$", member))])
+    error_message = "Each entry must be an IAM member: user:…, serviceAccount:… or group:… followed by an address."
+  }
+}

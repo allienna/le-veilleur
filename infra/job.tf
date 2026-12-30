@@ -42,6 +42,12 @@ resource "google_cloud_run_v2_job" "minion" {
           value = var.podcast_enabled ? "true" : "false"
         }
 
+        # Where the run tells the régie what it did (infra/events.tf). Unset, nothing is told.
+        env {
+          name  = "REGIE_EVENTS_BUCKET"
+          value = google_storage_bucket.regie_events.name
+        }
+
         resources {
           limits = {
             cpu    = "1"

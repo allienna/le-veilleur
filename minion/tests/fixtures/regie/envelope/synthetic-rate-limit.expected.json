@@ -1,0 +1,12 @@
+{
+  "is_error": true,
+  "error_kind": "rate_limit",
+  "duration_ms": 310,
+  "num_turns": 1,
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "cost_usd": 0,
+  "by_model": []
+}

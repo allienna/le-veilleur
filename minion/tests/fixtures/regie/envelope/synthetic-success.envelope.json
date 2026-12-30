@@ -1,0 +1,32 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 4210,
+  "duration_api_ms": 3900,
+  "num_turns": 1,
+  "result": "ok",
+  "stop_reason": "end_turn",
+  "session_id": "REDACTED",
+  "total_cost_usd": 0.0123,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 3400,
+    "cache_read_input_tokens": 15000,
+    "output_tokens": 480,
+    "service_tier": "standard"
+  },
+  "modelUsage": {
+    "claude-example-model": {
+      "inputTokens": 12,
+      "outputTokens": 480,
+      "cacheReadInputTokens": 15000,
+      "cacheCreationInputTokens": 3400,
+      "costUSD": 0.0123
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "api_error_status": null,
+  "uuid": "REDACTED"
+}

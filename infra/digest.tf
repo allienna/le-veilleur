@@ -29,6 +29,11 @@ resource "google_cloud_run_v2_job" "digest" {
           value = var.podcast_enabled ? "true" : "false"
         }
 
+        env {
+          name  = "REGIE_EVENTS_BUCKET"
+          value = google_storage_bucket.regie_events.name
+        }
+
         resources {
           limits = {
             cpu    = "1"

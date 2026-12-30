@@ -82,7 +82,9 @@ def results() -> dict[str, str]:
 def ask(payload: dict, directory: Path, tools: tuple[str, ...]) -> None:
     """One call through the production launcher."""
     requests.clear()
-    done = run_claude("Test.", payload, cwd=directory, timeout=timedelta(seconds=60), tools=tools)
+    done = run_claude(
+        "Test.", payload, cwd=directory, timeout=timedelta(seconds=60), label="smoke", tools=tools
+    )
     if done.returncode != 0 or not requests:
         sys.exit(f"claude failed: {done.returncode} {done.stdout[:500]} {done.stderr[:500]}")
 

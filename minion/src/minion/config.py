@@ -141,6 +141,40 @@ INTAKE_EXCERPT_CHARS: int = 1500
 INTAKE_TIMEOUT: timedelta = timedelta(seconds=30)
 INTAKE_UNAVAILABLE_WARNING: str = "intake_archive_unavailable"
 
+# --- Régie events -------------------------------------------------------------------------
+# What a reader outside this repo is told about a pass: that it started, how it ended, and what
+# each call to a model cost. Metadata only, never a prompt, an answer, a mail or an error message:
+# see minion/events/. The shapes follow a contract kept elsewhere; its schemas are copied in
+# tests/fixtures/regie/ and every event the tests emit is validated against them.
+REGIE_MODULE: str = "veille"
+REGIE_ZONE: str = "perso"
+REGIE_JOB_EDITION: str = "edition"
+REGIE_JOB_DIGEST: str = "digest"
+# One object per event: `<prefix>/<yyyy-mm-dd>/<run_id>/<nnn>-<type>.json`, the day being the one
+# the pass started on (Europe/Paris).
+REGIE_EVENTS_PREFIX: str = f"events/{REGIE_MODULE}"
+# Where the events go. A bucket (infra/events.tf sets it on both Jobs), a local directory with the
+# same tree, both, or neither: then nothing is written.
+REGIE_EVENTS_BUCKET_ENV_VAR: str = "REGIE_EVENTS_BUCKET"
+REGIE_EVENTS_DIR_ENV_VAR: str = "REGIE_EVENTS_DIR"
+# `schedule` in the cloud and `manual` on a laptop, unless this says otherwise (a replay by hand of
+# the deployed Job, a slot caught up late).
+REGIE_TRIGGER_ENV_VAR: str = "REGIE_TRIGGER"
+# Set by Cloud Run on every execution of a Job: where the pass ran, and its identifier.
+CLOUD_RUN_JOB_ENV_VAR: str = "CLOUD_RUN_JOB"
+CLOUD_RUN_EXECUTION_ENV_VAR: str = "CLOUD_RUN_EXECUTION"
+# The code that ran. Stamped into the image by scripts/deploy-minion.sh; unknown anywhere else.
+VERSION_ENV_VAR: str = "MINION_VERSION"
+# Short on purpose: an event is a few hundred bytes, and a bucket that does not answer must not eat
+# the run's own budget. After this many failures in a row the calls are no longer reported; the
+# final state of the run is still tried once.
+REGIE_EVENTS_TIMEOUT: timedelta = timedelta(seconds=5)
+REGIE_EVENTS_MAX_FAILURES: int = 3
+# `failure.code` when a pass dies outside any step (an interrupt, a bug in the orchestrator), and
+# when the digest, which has no steps, fails. A daily run names its step: `generate_failed`.
+REGIE_CRASHED_CODE: str = "crashed"
+REGIE_DIGEST_FAILED_CODE: str = "digest_failed"
+
 # --- Generation / `/generate` ------------------------------------------------------------
 
 # Secret holding the Claude Code OAuth token (`claude setup-token`). The generate subprocess
